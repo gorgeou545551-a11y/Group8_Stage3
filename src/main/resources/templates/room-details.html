@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Room details')}"><title>Room details</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page">
+  <section class="shell room-detail" th:with="room=${details.room()}, dates=${details.dates()}">
+    <a class="back-link" th:href="@{/rooms(checkIn=${dates.checkIn()},checkOut=${dates.checkOut()},guests=${guests})}">← Back to rooms</a>
+    <div th:replace="~{layout :: error}"></div>
+    <p class="eyebrow" th:text="${#strings.capitalize(#strings.toLowerCase(room.type().name()))}"></p>
+    <h1 th:text="${'Room ' + room.number()}">Room details</h1>
+    <div class="detail-layout">
+      <div>
+        <img class="detail-photo" th:src="@{/webjars/group8-resort/{file}.webp(file=${#strings.toLowerCase(room.type().name())})}" alt="Illustrative room category interior" width="1160" height="773">
+        <h2>Room facilities</h2>
+        <p class="note" th:text="${room.facilities()}"></p>
+        <p th:text="${'Sleeps up to ' + room.capacity() + (room.capacity() == 1 ? ' guest' : ' guests')}"></p>
+      </div>
+      <aside class="surface reservation-panel" aria-label="Reservation details">
+        <p class="eyebrow">Nightly rate</p>
+        <p class="display-price" th:text="${'CNY ' + room.nightlyRate().toPlainString()}"></p>
+        <div th:if="${details.memberRate() != null}" class="member-rate">
+          <p>Member nightly rate (10% discount)</p>
+          <strong th:text="${'CNY ' + details.memberRate().toPlainString()}"></strong>
+        </div>
+        <dl class="key-values">
+          <dt>Check-in</dt><dd th:text="${dates.checkIn()}"></dd>
+          <dt>Check-out</dt><dd th:text="${dates.checkOut()}"></dd>
+          <dt>Availability</dt><dd><span class="status-chip" th:attr="data-status=${details.availability()}" th:text="${details.availability()}"></span></dd>
+        </dl>
+        <a th:if="${details.availability() == 'AVAILABLE' and (viewer == null or viewer.role() == 'CUSTOMER')}"
+           class="btn btn-primary w-100" th:href="@{/customer/bookings/new(roomId=${room.id()},checkIn=${dates.checkIn()},checkOut=${dates.checkOut()},guests=${guests})}">Book this room</a>
+        <a class="text-link" th:href="@{/rooms}">Search other dates</a>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

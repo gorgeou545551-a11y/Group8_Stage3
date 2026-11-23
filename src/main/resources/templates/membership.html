@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Membership')}"><title>Membership</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page">
+  <section class="shell page-content">
+    <a class="back-link" th:href="@{/customer}">← My account</a>
+    <p class="eyebrow">Group 8 Resort</p><h1>Membership</h1>
+    <div th:replace="~{layout :: error}"></div>
+    <div class="split-layout">
+      <div class="surface">
+        <h2 class="form-title">Membership status</h2>
+        <p th:if="${membership.active()}" class="alert alert-success" role="status" th:text="${'Active since ' + membership.startDate()}"></p>
+        <p th:unless="${membership.active()}" class="muted">Your membership is inactive.</p>
+        <p>Active members receive a 10% discount on room charges.</p>
+        <form th:unless="${membership.active()}" class="stack membership-form" method="post" th:action="@{/customer/membership}">
+          <p class="fw-semibold mb-0" th:text="${'One-time fee CNY ' + fee.toPlainString()}"></p>
+          <input type="hidden" name="amount" th:value="${fee.toPlainString()}">
+          <div th:replace="~{layout :: methods}"></div>
+          <button class="btn btn-primary">Pay membership fee</button>
+        </form>
+        <a th:if="${membership.active()}" th:href="@{/rooms}" class="btn btn-primary">Search rooms</a>
+      </div>
+      <aside class="membership-benefit"><p class="eyebrow">Member rate</p><p class="benefit-price">10% off</p><p>Applied to room charges when you create a booking with an active membership.</p></aside>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

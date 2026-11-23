@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Rooms')}"><title>Rooms</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="listing-page">
+  <section class="page-banner">
+    <div class="shell">
+      <p class="eyebrow">Rooms &amp; suites</p><h1>Find your room.</h1>
+      <p>Choose your dates and see which rooms fit your stay.</p>
+    </div>
+  </section>
+  <section class="shell search-results">
+    <div th:replace="~{layout :: error}"></div>
+    <form class="search-panel search-grid" method="get" th:action="@{/rooms}">
+      <label>Check-in (required)<input class="form-control" type="date" name="checkIn" th:value="${checkIn}" required></label>
+      <label>Check-out (required)<input class="form-control" type="date" name="checkOut" th:value="${checkOut}" required></label>
+      <div><label for="search-type">Room type</label><select id="search-type" class="form-select" name="type"><option value="">All types</option>
+        <option th:each="item : ${roomTypes}" th:value="${item}" th:text="${#strings.capitalize(#strings.toLowerCase(item.name()))}" th:selected="${item == type}"></option>
+      </select></div>
+      <label>Guests (required)<input class="form-control" type="number" name="guests" min="1" th:value="${guests}" required></label>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    <p class="form-text search-help">Check in tomorrow or later for a stay of 1 to 30 nights.</p>
+    <div th:if="${rooms != null}" class="section-heading result-heading">
+      <h2 th:text="${searched ? 'Rooms available for your stay' : 'Room catalogue'}"></h2>
+      <p th:text="${rooms.size() + (rooms.size() == 1 ? ' room' : ' rooms')}"></p>
+    </div>
+    <p th:if="${rooms != null and rooms.isEmpty()}" class="surface empty-state" role="status">No rooms available</p>
+    <div th:if="${rooms != null and !rooms.isEmpty()}" class="room-grid">
+      <article th:each="room : ${rooms}" class="room-card">
+        <img alt="" width="1160" height="773" loading="lazy"
+             th:src="@{/webjars/group8-resort/{file}.webp(file=${#strings.toLowerCase(room.type().name())})}">
+        <div class="room-card-body">
+          <p class="eyebrow" th:text="${#strings.capitalize(#strings.toLowerCase(room.type().name()))}"></p>
+          <h3><a th:href="@{/rooms/{id}(id=${room.id()},checkIn=${checkIn},checkOut=${checkOut},guests=${guests})}" th:text="${'Room ' + room.number()}"></a></h3>
+          <p class="room-facilities" th:text="${room.facilities()}"></p>
+          <div class="room-card-meta"><span th:text="${'Up to ' + room.capacity() + (room.capacity() == 1 ? ' guest' : ' guests')}"></span>
+            <span><strong th:text="${'CNY ' + room.nightlyRate().toPlainString()}"></strong> / night</span></div>
+        </div>
+      </article>
+    </div>
+    <p th:if="${rooms != null and !rooms.isEmpty()}" class="image-note">Room category images are illustrative.</p>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

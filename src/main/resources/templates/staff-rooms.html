@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Room management')}"><title>Room management</title></head>
+<body class="staff-page">
+<div class="staff-shell">
+  <aside th:replace="~{layout :: staffNav('rooms')}"></aside>
+  <main id="main" class="staff-main">
+    <header class="staff-page-heading">
+      <div><h1>Room management</h1><p>Edit the room catalogue and check occupancy for a selected date.</p></div>
+      <a class="btn btn-primary" th:href="@{/staff/rooms/new}" data-room-editor-link>Add room</a>
+    </header>
+    <div th:replace="~{layout :: error}"></div>
+    <form class="staff-panel staff-filters" method="get" th:action="@{/staff/rooms}">
+      <label>Occupancy date<input class="form-control" type="date" name="date" th:value="${date}" required></label>
+      <button class="btn btn-outline-primary">Show occupancy</button>
+    </form>
+    <p th:if="${rooms.isEmpty()}" class="staff-panel empty-state">No rooms in the catalogue.</p>
+    <div th:unless="${rooms.isEmpty()}" class="staff-panel table-panel">
+      <div class="table-panel-heading">
+        <h2>Room inventory</h2><span th:text="${rooms.size() + (rooms.size() == 1 ? ' room' : ' rooms')}"></span>
+      </div>
+      <div class="table-responsive admin-scroll" role="region" aria-label="Room inventory table" tabindex="0">
+        <table class="table align-middle admin-table room-table">
+          <thead><tr><th scope="col">Room</th><th scope="col">Type</th><th scope="col">Nightly price</th><th scope="col">Capacity</th><th scope="col">Occupancy</th><th scope="col">Manual status</th><th scope="col">Actions</th></tr></thead>
+          <tbody><tr th:each="room : ${rooms}">
+            <th scope="row" th:text="${room.number()}"></th><td th:text="${#strings.capitalize(#strings.toLowerCase(room.type().name()))}"></td>
+            <td class="tabular" th:text="${'CNY ' + room.nightlyRate().toPlainString()}"></td><td th:text="${room.capacity()}"></td>
+            <td><span class="status-chip" th:attr="data-status=${occupied.contains(room.id()) ? 'OCCUPIED' : 'AVAILABLE'}"
+                  th:text="${occupied.contains(room.id()) ? 'OCCUPIED' : 'Unoccupied'}"></span></td>
+            <td><form class="table-form" method="post" th:action="@{/staff/rooms/{id}/status(id=${room.id()})}">
+              <label class="visually-hidden" th:for="${'room-status-' + room.id()}" th:text="${'Status for room ' + room.number()}"></label>
+              <select class="form-select form-select-sm" name="status" th:id="${'room-status-' + room.id()}">
+                <option th:each="option : ${T(group8.resort.domain.RoomStatus).values()}" th:value="${option}" th:text="${#strings.replace(option.name(),'_',' ')}" th:selected="${option == room.status()}"></option>
+              </select><button class="btn btn-outline-primary btn-sm">Save</button>
+            </form></td>
+            <td><div class="table-form">
+              <a class="btn btn-outline-secondary btn-sm" th:href="@{/staff/rooms/{id}(id=${room.id()})}" data-room-editor-link>Edit</a>
+              <form method="post" th:action="@{/staff/rooms/{id}/delete(id=${room.id()})}" th:attr="data-remove-room=${room.number()}">
+                <button class="btn btn-outline-danger btn-sm">Remove</button>
+              </form>
+            </div></td>
+          </tr></tbody>
+        </table>
+      </div>
+    </div>
+    <dialog id="room-editor-dialog" class="admin-dialog" aria-labelledby="room-editor-title">
+      <div class="dialog-heading"><h2 id="room-editor-title">Room record</h2>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-close-dialog>Close</button>
+      </div>
+      <div data-editor-content></div>
+    </dialog>
+    <dialog id="room-remove-dialog" class="admin-dialog" aria-labelledby="room-remove-title">
+      <h2 id="room-remove-title">Remove room?</h2>
+      <p>Room <strong data-remove-number></strong> will be removed from the catalogue.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline-secondary" data-close-dialog autofocus>Cancel</button>
+        <button type="button" class="btn btn-danger" data-confirm-remove>Confirm removal</button>
+      </div>
+    </dialog>
+  </main>
+</div>
+</body>
+</html>
