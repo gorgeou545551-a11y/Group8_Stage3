@@ -89,6 +89,21 @@ class ResortMySqlTest {
     void clearSecurity() { SecurityContextHolder.clearContext(); }
 
     @Test
+    void motionV1_publicExperienceAndAssets() throws Exception {
+        mvc.perform(get("/experience"))
+            .andExpect(status().isOk()).andExpect(view().name("experience"))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("Every escape")));
+        mvc.perform(get("/"))
+            .andExpect(status().is3xxRedirection())
+            .andExpect(redirectedUrl("/webjars/group8-resort/motion-v2/story-full.html"));
+        mvc.perform(get("/home"))
+            .andExpect(status().isOk())
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("/webjars/group8-resort/motion-v2/story-full.html")));
+        mvc.perform(get("/webjars/group8-resort/motion.css")).andExpect(status().isOk());
+        mvc.perform(get("/webjars/group8-resort/motion.js")).andExpect(status().isOk());
+    }
+
+    @Test
     void TC01_searchAndDateBoundaries() {
         assertThat(rooms.search(new SearchCriteria(DATES, RoomType.STANDARD, 3)).rooms()).containsExactly(room);
         assertThat(rooms.search(new SearchCriteria(DATES, RoomType.FAMILY, 1)).rooms()).isEmpty();
@@ -506,7 +521,7 @@ class ResortMySqlTest {
 
     @Test
     void TCNFR04_mvcCorePagesAndForms() throws Exception {
-        mvc.perform(get("/")).andExpect(status().isOk());
+        mvc.perform(get("/home")).andExpect(status().isOk());
         mvc.perform(get("/rooms").param("checkIn",ARRIVAL.toString()).param("checkOut",DATES.checkOut().toString()))
             .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Room 101")));
         mvc.perform(post("/register").with(csrf()).param("name","New Guest")
@@ -608,7 +623,7 @@ class ResortMySqlTest {
 
     private MockHttpSession signIn(String email) throws Exception {
         var result = mvc.perform(post("/login").with(csrf()).param("email",email).param("password",PASSWORD))
-            .andExpect(redirectedUrl("/")).andReturn();
+            .andExpect(redirectedUrl("/home")).andReturn();
         return (MockHttpSession) result.getRequest().getSession(false);
     }
 

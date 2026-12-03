@@ -9,6 +9,14 @@ Stage 3 runnable prototype for RS v2.0. The local app uses Java 17, Spring Boot 
 - [Frontend redesign changelog](docs/FRONTEND_CHANGELOG.md)
 - [Frontend regression and screenshots](docs/FRONTEND_REGRESSION.md)
 
+## Motion V1 UI upgrade
+
+See [Motion V1 notes and verification](docs/MOTION_V1_README.md). New public page: `/experience`.
+
+## Motion V2 Phase 6 — entry and playback
+
+The default `/` redirects to the complete Experience (`/webjars/group8-resort/motion-v2/story-full.html`). The original booking portal remains at `/home`; `/rooms` is unchanged. The legacy `/experience` page is retained for compatibility. Normal sign-in returns to `/home` when no saved request exists. The story auto-plays unless reduced motion, a deep link, or `?autoplay=0` is requested; wheel/touch/key input interrupts. Fictional comments at the end are explicitly labelled. See `delivery/PHASE6_REPORT.md` for test status.
+
 ## First run on Windows
 
 Install a Java 17 JDK, Maven 3.9 and MySQL 8 with its command-line client. Start MySQL on loopback. Run these commands from the project root in PowerShell. The examples use port 3306 for MySQL and 8080 for the website.

@@ -3,17 +3,17 @@
 <head th:replace="~{layout :: head('Membership')}"><title>Membership</title></head>
 <body>
 <header th:replace="~{layout :: siteHeader}"></header>
-<main id="main" class="resort-page">
+<main id="main" class="resort-page membership-page">
   <section class="shell page-content">
     <a class="back-link" th:href="@{/customer}">← My account</a>
     <p class="eyebrow">Group 8 Resort</p><h1>Membership</h1>
-    <div th:replace="~{layout :: error}"></div>
+    <div th:replace="~{layout :: error}"></div><div th:replace="~{layout :: success}"></div>
     <div class="split-layout">
       <div class="surface">
         <h2 class="form-title">Membership status</h2>
         <p th:if="${membership.active()}" class="alert alert-success" role="status" th:text="${'Active since ' + membership.startDate()}"></p>
         <p th:unless="${membership.active()}" class="muted">Your membership is inactive.</p>
-        <p>Active members receive a 10% discount on room charges.</p>
+        <p>Active members receive a 10% discount on room charges.</p><div class="member-comparison"><span>Example room charges</span><strong><s>CNY 1,000</s> → CNY 900</strong><small>Illustrative: CNY 100 saved. With a CNY 99 one-time fee, break-even is CNY 990 in eligible room charges.</small></div>
         <form th:unless="${membership.active()}" class="stack membership-form" method="post" th:action="@{/customer/membership}">
           <p class="fw-semibold mb-0" th:text="${'One-time fee CNY ' + fee.toPlainString()}"></p>
           <input type="hidden" name="amount" th:value="${fee.toPlainString()}">
@@ -22,7 +22,7 @@
         </form>
         <a th:if="${membership.active()}" th:href="@{/rooms}" class="btn btn-primary">Search rooms</a>
       </div>
-      <aside class="membership-benefit"><p class="eyebrow">Member rate</p><p class="benefit-price">10% off</p><p>Applied to room charges when you create a booking with an active membership.</p></aside>
+      <aside class="membership-benefit" th:classappend="${membership.active() ? 'member-active' : 'member-inactive'}"><div class="member-brand"><span>GROUP 8 RESORT</span><span aria-hidden="true">✳</span></div><p class="member-title">The Retreat Club.</p><p class="member-card-state" th:text="${membership.active() ? 'ACTIVE MEMBER' : 'MEMBERSHIP PREVIEW'}"></p><p class="eyebrow">Member rate</p><p class="benefit-price">10% off</p><p>Applied to room charges when you create a booking with an active membership.</p></aside>
     </div>
   </section>
 </main>

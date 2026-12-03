@@ -40,6 +40,23 @@ public class RoomRepository extends JdbcRepository {
             ROOM, criteria.guestCount(), type, type, criteria.dates().checkOut(), criteria.dates().checkIn(), utc(now)));
     }
 
+    public List<RoomOffer> offers(SearchCriteria criteria, Instant now) {
+        String type = criteria.type() == null ? null : criteria.type().name();
+        return sql.query("""
+            SELECT r.*, CASE
+              WHEN r.status <> 'AVAILABLE' THEN r.status
+              WHEN EXISTS (SELECT 1 FROM booking b WHERE b.room_id=r.room_id
+                  AND b.check_in<? AND b.check_out>? AND b.status='CONFIRMED') THEN 'OCCUPIED'
+              WHEN EXISTS (SELECT 1 FROM booking b WHERE b.room_id=r.room_id
+                  AND b.check_in<? AND b.check_out>? AND b.status='PENDING_PAYMENT' AND b.hold_until>?) THEN 'HELD'
+              ELSE 'AVAILABLE' END AS availability
+            FROM room r WHERE r.deleted=FALSE AND r.capacity>=? AND (? IS NULL OR r.room_type=?)
+            ORDER BY r.room_number
+            """, (r,n) -> new RoomOffer(ROOM.mapRow(r,n), r.getString("availability")),
+            criteria.dates().checkOut(), criteria.dates().checkIn(), criteria.dates().checkOut(),
+            criteria.dates().checkIn(), utc(now), criteria.guestCount(), type, type);
+    }
+
     public Room save(Room room) {
         if (room.id() == 0) {
             long id = insert("""

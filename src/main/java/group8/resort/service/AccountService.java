@@ -42,6 +42,10 @@ public class AccountService {
         }
     }
 
+    public String customerName(long id, String email) {
+        return customers.findByEmail(email).filter(c -> c.id() == id).map(Customer::name).orElse(email);
+    }
+
     public Principal authenticate(String email, String password) {
         String key = email.strip().toLowerCase(Locale.ROOT);
         var staffAccount = staff.findByEmail(key);

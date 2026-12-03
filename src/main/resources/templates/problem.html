@@ -3,11 +3,11 @@
 <head th:replace="~{layout :: head('Unable to complete the request')}"><title>Unable to complete the request</title></head>
 <body>
 <header th:replace="~{layout :: siteHeader}"></header>
-<main id="main" class="resort-page">
+<main id="main" class="resort-page problem-page">
   <section class="shell page-content">
     <h1>Unable to complete the request</h1>
     <div th:replace="~{layout :: error}"></div>
-    <a class="btn btn-primary" th:href="@{/}">Return to the home page</a>
+    <p class="muted">You can return to the resort or search again. No new booking is created by this page.</p><div class="recovery-actions"><a class="btn btn-primary" th:href="@{/home}">Return to the home page</a><a class="btn btn-outline-primary" th:href="@{/rooms}">Search rooms</a></div>
   </section>
 </main>
 <footer th:replace="~{layout :: siteFooter}"></footer>

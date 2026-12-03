@@ -1,0 +1,47 @@
+{
+  "version": "6.2.1",
+  "files": [
+    {
+      "path": "src/main/resources/META-INF/resources/webjars/group8-resort/phase62.css",
+      "allowed": [
+        "92364b361c83afc7a59bb4884054fbe80b3d442d365e27b579f129d57fb284b0"
+      ],
+      "target": "86d4252f5d60c70763ec90f7ddf08c6a153aa3413e58f920d9b45004c65b0a61"
+    },
+    {
+      "path": "src/main/resources/META-INF/resources/webjars/group8-resort/phase62.js",
+      "allowed": [
+        "a0df1b0544dd09a98e7c2d8b0c7cfc7a38ba37010b03567588bfdd291da86182"
+      ],
+      "target": "3feccf44ca1aacc3cc47313834c3b8d087f0d85ecda13697d8fa99439fdd3304"
+    },
+    {
+      "path": "src/main/resources/templates/room-details.html",
+      "allowed": [
+        "84019e383b403fd22ae1c8f8afbc701c8133a07bd49d3b4facb60ee0cee62a5c"
+      ],
+      "target": "88f03edfcda8bba1b07d239f924e10ca8a1c1e99a1b85d302cd14369dc1a3a8a"
+    },
+    {
+      "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.html",
+      "allowed": [
+        "9ac35095dbc323eccf5f5d1f5c4e3eba09ac7a821892c25ae1dc168a63a62413"
+      ],
+      "target": "e7722412812a5df4358ef4119d4e5f21d554c555dd232342ed73643a6ed21e9e"
+    },
+    {
+      "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.css",
+      "allowed": [
+        "f5677d9081d14233150a2dd1c0fdf35db9130a9acdc340d6cf10bbfd28445284"
+      ],
+      "target": "0209fd20ee43283f77f96f13d788c41f0388ef8611235ce06fa063b78e515cdb"
+    },
+    {
+      "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.js",
+      "allowed": [
+        "d01e85ee82d82091f3b2c4b5d3716a1a0f6d423655d364ac1b21877ac01f79de"
+      ],
+      "target": "fe8d475d254c79cc63695cb904ef035a71dea7b4fa3c6ea9d8f18f7ab060872b"
+    }
+  ]
+}

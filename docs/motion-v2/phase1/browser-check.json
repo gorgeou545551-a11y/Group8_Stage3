@@ -1,0 +1,349 @@
+[
+  {
+    "engine": "native",
+    "overflow": 0,
+    "images": 0,
+    "staticVisible": false,
+    "viewport": "1440x900",
+    "errors": [],
+    "sequence": [
+      {
+        "p": 6.944444444444444e-05,
+        "photoSame": true,
+        "rect": [
+          706,
+          171,
+          619,
+          585
+        ],
+        "current": [
+          "01 Discover"
+        ]
+      },
+      {
+        "p": 0.22984722222222223,
+        "photoSame": true,
+        "rect": [
+          438,
+          144,
+          919,
+          625
+        ],
+        "current": [
+          "01 Discover"
+        ]
+      },
+      {
+        "p": 0.5000694444444445,
+        "photoSame": true,
+        "rect": [
+          36,
+          104,
+          1368,
+          684
+        ],
+        "current": [
+          "02 Explore"
+        ]
+      },
+      {
+        "p": 0.7400694444444444,
+        "photoSame": true,
+        "rect": [
+          410,
+          146,
+          944,
+          493
+        ],
+        "current": [
+          "02 Explore"
+        ]
+      },
+      {
+        "p": 1,
+        "photoSame": true,
+        "rect": [
+          867,
+          198,
+          426,
+          261
+        ],
+        "current": [
+          "03 Reserve"
+        ]
+      },
+      {
+        "p": 0.5000694444444445,
+        "photoSame": true,
+        "rect": [
+          36,
+          104,
+          1368,
+          684
+        ],
+        "current": [
+          "02 Explore"
+        ]
+      },
+      {
+        "p": 6.944444444444444e-05,
+        "photoSame": true,
+        "rect": [
+          706,
+          171,
+          619,
+          585
+        ],
+        "current": [
+          "01 Discover"
+        ]
+      }
+    ],
+    "resize_destroy_remount_jump": "PASS"
+  },
+  {
+    "engine": "native",
+    "overflow": 0,
+    "images": 0,
+    "staticVisible": false,
+    "viewport": "1366x768",
+    "errors": [],
+    "sequence": [
+      {
+        "p": 0,
+        "photoSame": true,
+        "rect": [
+          669,
+          146,
+          587,
+          499
+        ],
+        "current": [
+          "01 Discover"
+        ]
+      },
+      {
+        "p": 0.23011067708333333,
+        "photoSame": true,
+        "rect": [
+          415,
+          123,
+          872,
+          533
+        ],
+        "current": [
+          "01 Discover"
+        ]
+      },
+      {
+        "p": 0.49990234375,
+        "photoSame": true,
+        "rect": [
+          34,
+          88,
+          1298,
+          584
+        ],
+        "current": [
+          "02 Explore"
+        ]
+      },
+      {
+        "p": 0.7400065104166667,
+        "photoSame": true,
+        "rect": [
+          389,
+          125,
+          896,
+          421
+        ],
+        "current": [
+          "02 Explore"
+        ]
+      },
+      {
+        "p": 0.99990234375,
+        "photoSame": true,
+        "rect": [
+          822,
+          169,
+          404,
+          223
+        ],
+        "current": [
+          "03 Reserve"
+        ]
+      },
+      {
+        "p": 0.49990234375,
+        "photoSame": true,
+        "rect": [
+          34,
+          88,
+          1298,
+          584
+        ],
+        "current": [
+          "02 Explore"
+        ]
+      },
+      {
+        "p": 0,
+        "photoSame": true,
+        "rect": [
+          669,
+          146,
+          587,
+          499
+        ],
+        "current": [
+          "01 Discover"
+        ]
+      }
+    ],
+    "resize_destroy_remount_jump": "PASS"
+  },
+  {
+    "engine": "native",
+    "overflow": 0,
+    "images": 0,
+    "staticVisible": false,
+    "viewport": "1920x1080",
+    "errors": [],
+    "sequence": [
+      {
+        "p": 0,
+        "photoSame": true,
+        "rect": [
+          941,
+          179,
+          826,
+          611
+        ],
+        "current": [
+          "01 Discover"
+        ]
+      },
+      {
+        "p": 0.2299363425925926,
+        "photoSame": true,
+        "rect": [
+          583,
+          150,
+          1225,
+          652
+        ],
+        "current": [
+          "01 Discover"
+        ]
+      },
+      {
+        "p": 0.4999363425925926,
+        "photoSame": true,
+        "rect": [
+          48,
+          108,
+          1824,
+          714
+        ],
+        "current": [
+          "02 Explore"
+        ]
+      },
+      {
+        "p": 0.7399363425925926,
+        "photoSame": true,
+        "rect": [
+          546,
+          152,
+          1259,
+          516
+        ],
+        "current": [
+          "02 Explore"
+        ]
+      },
+      {
+        "p": 0.9999363425925926,
+        "photoSame": true,
+        "rect": [
+          1156,
+          207,
+          568,
+          273
+        ],
+        "current": [
+          "03 Reserve"
+        ]
+      },
+      {
+        "p": 0.4999363425925926,
+        "photoSame": true,
+        "rect": [
+          48,
+          108,
+          1824,
+          714
+        ],
+        "current": [
+          "02 Explore"
+        ]
+      },
+      {
+        "p": 0,
+        "photoSame": true,
+        "rect": [
+          941,
+          179,
+          826,
+          611
+        ],
+        "current": [
+          "01 Discover"
+        ]
+      }
+    ],
+    "resize_destroy_remount_jump": "PASS"
+  },
+  {
+    "engine": "static",
+    "overflow": 0,
+    "images": 0,
+    "staticVisible": true,
+    "viewport": "390x844",
+    "errors": []
+  },
+  {
+    "engine": "static",
+    "overflow": 0,
+    "images": 0,
+    "staticVisible": true,
+    "viewport": "320x640",
+    "errors": []
+  },
+  {
+    "engine": "static",
+    "overflow": 0,
+    "images": 0,
+    "staticVisible": true,
+    "viewport": "844x390",
+    "errors": []
+  },
+  {
+    "mode": {
+      "reduced_motion": "reduce"
+    },
+    "static": "PASS",
+    "articles": 3
+  },
+  {
+    "mode": {
+      "java_script_enabled": false
+    },
+    "static": "PASS",
+    "articles": 3
+  },
+  {
+    "standalone": "PASS"
+  }
+]

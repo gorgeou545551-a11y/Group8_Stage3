@@ -60,6 +60,8 @@ public class BookingService {
             booking.status() == BookingStatus.PENDING_PAYMENT && booking.holdUntil().isAfter(clock.instant()));
     }
 
+    public Instant now() { return clock.instant(); }
+
     public List<Booking> history(long customer) { return bookings.history(customer); }
 
     public int expireDueHolds(Instant now) { return bookings.expireDueHolds(now); }

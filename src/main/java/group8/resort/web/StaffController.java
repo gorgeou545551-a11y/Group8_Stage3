@@ -22,7 +22,14 @@ public class StaffController {
     }
 
     @GetMapping
-    String dashboard() { return "staff"; }
+    String dashboard(Model model) {
+        var states = staff.roomStates(LocalDate.now(clock));
+        model.addAttribute("availableRooms", states.stream().filter(RoomOffer::available).count());
+        model.addAttribute("occupiedRooms", states.stream().filter(o -> "OCCUPIED".equals(o.availability())).count());
+        model.addAttribute("heldRooms", states.stream().filter(o -> "HELD".equals(o.availability())).count());
+        model.addAttribute("pendingRequests", staff.specialRequests().stream().filter(r -> r.status() == RequestStatus.PENDING).count());
+        return "staff";
+    }
 
     @GetMapping("/rooms")
     String rooms(@RequestParam(required = false) LocalDate date, Model model) {
@@ -32,6 +39,7 @@ public class StaffController {
         model.addAttribute("rooms", rooms);
         Set<Long> occupied = staff.occupiedRooms(selected);
         model.addAttribute("occupied", occupied);
+        model.addAttribute("roomStates", staff.roomStates(selected));
         return "staff-rooms";
     }
 
@@ -49,7 +57,7 @@ public class StaffController {
     String save(@PathVariable long id, @RequestParam String number, @RequestParam RoomType type,
                 @RequestParam BigDecimal nightlyRate, @RequestParam int capacity,
                 @RequestParam(defaultValue = "") String facilities,
-                @RequestParam(defaultValue = "AVAILABLE") RoomStatus status, Model model) {
+                @RequestParam(defaultValue = "AVAILABLE") RoomStatus status, Model model, RedirectAttributes redirect) {
         RoomCommand command = new RoomCommand(id, number, type, nightlyRate, capacity, facilities, status);
         try {
             if (id == 0) {
@@ -57,6 +65,7 @@ public class StaffController {
             } else {
                 staff.editRoom(command);
             }
+            redirect.addFlashAttribute("success", "Room saved.");
             return "redirect:/staff/rooms";
         } catch (RuleViolation error) {
             model.addAttribute("error", error.getMessage());
@@ -68,6 +77,7 @@ public class StaffController {
     String status(@PathVariable long id, @RequestParam RoomStatus status, RedirectAttributes redirect) {
         try {
             staff.setRoomStatus(id, status);
+            redirect.addFlashAttribute("success", "Room status updated.");
         } catch (RuleViolation error) {
             redirect.addFlashAttribute("error", error.getMessage());
         }
@@ -78,6 +88,7 @@ public class StaffController {
     String delete(@PathVariable long id, RedirectAttributes redirect) {
         try {
             staff.deleteRoom(id);
+            redirect.addFlashAttribute("success", "Room removed from the catalogue.");
         } catch (RuleViolation error) {
             redirect.addFlashAttribute("error", error.getMessage());
         }
@@ -104,8 +115,13 @@ public class StaffController {
     }
 
     @PostMapping("/requests/{id}")
-    String requestStatus(@PathVariable long id, @RequestParam RequestStatus status) {
-        staff.updateRequestStatus(id, status);
+    String requestStatus(@PathVariable long id, @RequestParam RequestStatus status, RedirectAttributes redirect) {
+        try {
+            staff.updateRequestStatus(id, status);
+            redirect.addFlashAttribute("success", "Request status updated.");
+        } catch (RuleViolation error) {
+            redirect.addFlashAttribute("error", error.getMessage());
+        }
         return "redirect:/staff/requests";
     }
 

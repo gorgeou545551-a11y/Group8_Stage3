@@ -3,18 +3,17 @@
 <head th:replace="~{layout :: head('Room details')}"><title>Room details</title></head>
 <body>
 <header th:replace="~{layout :: siteHeader}"></header>
-<main id="main" class="resort-page">
+<main id="main" class="resort-page detail-page">
   <section class="shell room-detail" th:with="room=${details.room()}, dates=${details.dates()}">
-    <a class="back-link" th:href="@{/rooms(checkIn=${dates.checkIn()},checkOut=${dates.checkOut()},guests=${guests})}">← Back to rooms</a>
+    <a class="back-link" th:href="@{/rooms(checkIn=${dates.checkIn()},checkOut=${dates.checkOut()},guests=${guests},type=${type},availability=${availability},sort=${sort})}">← Back to rooms</a>
     <div th:replace="~{layout :: error}"></div>
     <p class="eyebrow" th:text="${#strings.capitalize(#strings.toLowerCase(room.type().name()))}"></p>
     <h1 th:text="${'Room ' + room.number()}">Room details</h1>
+    <div class="room-facts"><div><span class="eyebrow">CAPACITY</span><span class="capacity-notice"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M10 5.5v5.1m0 3v.1"/></svg><span th:text="${'Sleeps up to ' + room.capacity() + (room.capacity() == 1 ? ' guest' : ' guests')}">Sleeps up to 2 guests</span></span></div><div><span class="eyebrow">ROOM FEATURES</span><ul class="amenity-list" data-amenities><li class="amenity-chip" th:text="${#strings.isEmpty(room.facilities()) ? 'Ask the resort for details' : room.facilities()}">Wi-Fi, twin beds and private bathroom</li></ul></div><div><span class="eyebrow">YOUR STAY</span><strong th:text="${dates.nights() + ' night(s)'}"></strong></div></div>
     <div class="detail-layout">
       <div>
         <img class="detail-photo" th:src="@{/webjars/group8-resort/{file}.webp(file=${#strings.toLowerCase(room.type().name())})}" alt="Illustrative room category interior" width="1160" height="773">
-        <h2>Room facilities</h2>
-        <p class="note" th:text="${room.facilities()}"></p>
-        <p th:text="${'Sleeps up to ' + room.capacity() + (room.capacity() == 1 ? ' guest' : ' guests')}"></p>
+        <p class="image-note">Room category photography is illustrative.</p><section class="room-feature-block"><p class="eyebrow">AT A GLANCE</p><h2>Make yourself at home.</h2><ul class="amenity-list" data-amenities><li class="amenity-chip" th:text="${#strings.isEmpty(room.facilities()) ? 'Ask the resort for details' : room.facilities()}">Wi-Fi, twin beds and private bathroom</li></ul><span class="capacity-notice"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M10 5.5v5.1m0 3v.1"/></svg><span th:text="${'Sleeps up to ' + room.capacity() + (room.capacity() == 1 ? ' guest' : ' guests')}">Sleeps up to 2 guests</span></span></section>
       </div>
       <aside class="surface reservation-panel" aria-label="Reservation details">
         <p class="eyebrow">Nightly rate</p>
@@ -28,9 +27,12 @@
           <dt>Check-out</dt><dd th:text="${dates.checkOut()}"></dd>
           <dt>Availability</dt><dd><span class="status-chip" th:attr="data-status=${details.availability()}" th:text="${details.availability()}"></span></dd>
         </dl>
+        <div class="quote-total"><span>Estimated total</span><strong th:text="${'CNY ' + (memberEstimate == null ? estimate.toPlainString() : memberEstimate.toPlainString())}"></strong><small>Final price confirmed when the hold is created.</small></div>
+        <p th:unless="${details.availability() == 'AVAILABLE'}" class="unavailable-note">This room cannot be reserved for your current selection.</p>
         <a th:if="${details.availability() == 'AVAILABLE' and (viewer == null or viewer.role() == 'CUSTOMER')}"
            class="btn btn-primary w-100" th:href="@{/customer/bookings/new(roomId=${room.id()},checkIn=${dates.checkIn()},checkOut=${dates.checkOut()},guests=${guests})}">Book this room</a>
-        <a class="text-link" th:href="@{/rooms}">Search other dates</a>
+        <details class="date-edit"><summary>Change stay dates</summary><form method="get" th:action="@{/rooms/{id}(id=${room.id()})}" class="stack"><input th:if="${type != null}" type="hidden" name="type" th:value="${type}"><input type="hidden" name="availability" th:value="${availability}"><input type="hidden" name="sort" th:value="${sort}"><label>Check-in<input type="date" name="checkIn" class="form-control" required th:value="${dates.checkIn()}"></label><label>Check-out<input type="date" name="checkOut" class="form-control" required th:value="${dates.checkOut()}"></label><label>Guests<input type="number" name="guests" class="form-control" min="1" required th:value="${guests}"></label><button class="btn btn-outline-primary">Check availability</button></form></details>
+        <a class="text-link" th:href="@{/rooms(checkIn=${dates.checkIn()},checkOut=${dates.checkOut()},guests=${guests},type=${type},availability=${availability},sort=${sort})}">Search other dates</a>
       </aside>
     </div>
   </section>

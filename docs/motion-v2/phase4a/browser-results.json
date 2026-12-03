@@ -1,0 +1,53 @@
+[
+  {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "passed": true,
+    "errors": [],
+    "checks": "images, nav, search fields, room selection, experience href, overflow"
+  },
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "passed": true,
+    "errors": [],
+    "checks": "images, nav, search fields, room selection, experience href, overflow"
+  },
+  {
+    "viewport": [
+      1366,
+      768
+    ],
+    "passed": true,
+    "errors": [],
+    "checks": "images, nav, search fields, room selection, experience href, overflow"
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "passed": true,
+    "errors": [],
+    "checks": "images, nav, search fields, room selection, experience href, overflow"
+  },
+  {
+    "viewport": [
+      320,
+      640
+    ],
+    "passed": true,
+    "errors": [],
+    "checks": "images, nav, search fields, room selection, experience href, overflow"
+  },
+  {
+    "reduced_motion": true
+  },
+  {
+    "no_js": true
+  }
+]

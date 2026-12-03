@@ -1,0 +1,22 @@
+{
+  "main_files": 282,
+  "v1_files": 287,
+  "added": [
+    "docs/MOTION_V1_BROWSER_CHECK.json",
+    "docs/MOTION_V1_README.md",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion.css",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion.js",
+    "src/main/resources/templates/experience.html"
+  ],
+  "removed": [],
+  "modified": [
+    "README.md",
+    "src/main/java/group8/resort/security/SecurityConfig.java",
+    "src/main/java/group8/resort/web/PortalController.java",
+    "src/main/resources/templates/booking-details.html",
+    "src/main/resources/templates/home.html",
+    "src/main/resources/templates/layout.html",
+    "src/test/java/group8/resort/ResortMySqlTest.java"
+  ],
+  "unchanged": 275
+}

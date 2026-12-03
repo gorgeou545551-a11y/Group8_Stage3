@@ -1,0 +1,24 @@
+{
+  "phase5OriginalFiles": 566,
+  "phase5OriginalChanged": [
+    "scripts/export-motion-v2-phase5.py",
+    "README.md",
+    "src/test/java/group8/resort/ResortMySqlTest.java",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.js",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.html",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.css",
+    "src/main/resources/templates/layout.html",
+    "src/main/resources/templates/experience.html",
+    "src/main/resources/templates/problem.html",
+    "src/main/java/group8/resort/web/PortalController.java",
+    "src/main/java/group8/resort/security/SecurityConfig.java"
+  ],
+  "phase5OriginalMissing": [],
+  "patchFiles": 13,
+  "allowedVersions": [
+    "4",
+    "5A",
+    "5B",
+    "5"
+  ]
+}

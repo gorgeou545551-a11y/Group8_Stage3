@@ -1,0 +1,60 @@
+[
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/motion-v2.js",
+    "allowed": [
+      "033cbfaf007826a7643ae3d9e9fb4d605943066bb00bf90632d3971c383683af",
+      "234c6724b0fce58afc0c9205730046f997ef9f1ab30c5eb51bec4c3b1302bec8"
+    ],
+    "target": "033cbfaf007826a7643ae3d9e9fb4d605943066bb00bf90632d3971c383683af"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.css",
+    "allowed": [
+      "2ccbf17ead3947ff9211bfc7e20e540bd0dbf7b74dfa9642b7f72994707392b7",
+      "79cd477b3499ca580fce792bde3aced2b9219ce1cc5180e4a1f7eddc3823e517",
+      "bfa8d7f7e921d62a829c003e8fa614a3ce5396febdf92d50c0a48bbfb6590d52"
+    ],
+    "target": "34be0245d51dab0991954f05dc3443b87d5558425ffea6e5b407b0bf4ca22fb1"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.html",
+    "allowed": [
+      "0866002746db483fd99162d67fb1ed7d189c5cf0509edfdf08ac021c22eeecb2",
+      "3cbc3dbf20415d3955d3bc603139107c10446be3d26f1be7ad12d22b0a54bbb1",
+      "820619c95a0802b0cf12382112deea483dd38b48e571daa868c08099b3a8f97f"
+    ],
+    "target": "3cbc3dbf20415d3955d3bc603139107c10446be3d26f1be7ad12d22b0a54bbb1"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.js",
+    "allowed": [
+      "5d7bc295c6cc5de3d383ee501c3ca71d122d831a3361432c1fbfdb42b016fb52",
+      "eb1a00cefea094a5113d71a727517ceaedf4ba8bb95ac1f4d35d37a145aacbb7",
+      "f77932405e214686cf483448f51a2f72ee48183214cda27cadc2eb51df465765"
+    ],
+    "target": "f1cd0764e4a437e6bf90ee7160c8bf5aca3a69833444348d1a5f6edf47f49710"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion.js",
+    "allowed": [
+      "106dead2138b68e08cfc192f056240558b5576e21234faf30aa7921454a0cb3e"
+    ],
+    "target": "620e8e68a3bf082c421948d1e64e1b158af0064487e0f91e599f21cb2452e9e9"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/phase4.css",
+    "allowed": [
+      "5ce778f858b196b5baace02c592147c61fa040fba5a445452e6eb104c3063e91",
+      "e041749aa83728bd8fefbbd5eba47f81efc7fe7fb06f5362ebfea7a9e1a5ae36"
+    ],
+    "target": "e041749aa83728bd8fefbbd5eba47f81efc7fe7fb06f5362ebfea7a9e1a5ae36"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/phase4.js",
+    "allowed": [
+      "66c451ab88154a9958d1ff328543fea2bf8b677ccb67341445240ae8b4fccf72",
+      "6fb846546e3daa58815bc5b69b44fe42e25874cb9925927d0ca75796afb90762"
+    ],
+    "target": "6fb846546e3daa58815bc5b69b44fe42e25874cb9925927d0ca75796afb90762"
+  }
+]

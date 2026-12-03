@@ -1,0 +1,87 @@
+[
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/deluxe.webp",
+    "bytes": 239434,
+    "sha256": "7a7642441a5e8e323b0a70be50031c21b1f3d594bbc7fce11e740b41c0dc3b26",
+    "dimensions": [
+      1160,
+      773
+    ]
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/facilities.webp",
+    "bytes": 293430,
+    "sha256": "50b2d1037b0dd3244af9b7903140c5238ae3814f42616cb2a9edb5f6a54739cb",
+    "dimensions": [
+      1160,
+      653
+    ]
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/family.webp",
+    "bytes": 261658,
+    "sha256": "8487858bb7082497b9a1111b4af6c2ecc8d5b75a1f38fece4ff6bd2b838661b9",
+    "dimensions": [
+      1160,
+      773
+    ]
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/fonts/OFL-DM-Sans.txt",
+    "bytes": 4389,
+    "sha256": "2af94f4fb533be8fa23282eb33e08ca311ddf47c2f32777e2040b282deeec65c"
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/fonts/OFL-Instrument-Serif.txt",
+    "bytes": 4405,
+    "sha256": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521"
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/fonts/dm-sans.woff2",
+    "bytes": 36932,
+    "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/fonts/instrument-serif-italic.woff2",
+    "bytes": 22128,
+    "sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7"
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/fonts/instrument-serif.woff2",
+    "bytes": 21032,
+    "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31"
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/hero.webp",
+    "bytes": 401590,
+    "sha256": "0a10a68dcad13c901e92a1e3393225d5aec40cea06622fb91d796033c8feeb7c",
+    "dimensions": [
+      1860,
+      846
+    ]
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/motion.css",
+    "bytes": 17346,
+    "sha256": "fa382387a6ad4b0cb30ab580d8e28b55077d5bd094cc932061dd1e0049b09277"
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/motion.js",
+    "bytes": 6317,
+    "sha256": "106dead2138b68e08cfc192f056240558b5576e21234faf30aa7921454a0cb3e"
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/site.js",
+    "bytes": 4075,
+    "sha256": "3301bb18aa7d8c6502d4b2fb7e127dcc8b80f6a05c84e215d1af6c1eca548c8a"
+  },
+  {
+    "file": "src/main/resources/META-INF/resources/webjars/group8-resort/standard.webp",
+    "bytes": 201390,
+    "sha256": "1ad0a5ef61cad51468d208f67d490a3c6381b3b066be64fdd687007efb54449b",
+    "dimensions": [
+      1160,
+      773
+    ]
+  }
+]

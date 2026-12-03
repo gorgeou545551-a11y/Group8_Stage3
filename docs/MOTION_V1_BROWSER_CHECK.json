@@ -1,0 +1,42 @@
+{
+  "1440": {
+    "home": {
+      "overflow": 0,
+      "loaded_images": 5
+    },
+    "experience": {
+      "overflow": 0,
+      "chapters": 8,
+      "sticky": 2,
+      "forward_states": [
+        [
+          "01 / 03",
+          "02 / 03",
+          "03 / 03"
+        ],
+        [
+          "01 / 04",
+          "02 / 04",
+          "03 / 04",
+          "04 / 04"
+        ]
+      ],
+      "reverse": "01 / 03",
+      "reduced_sticky": 0,
+      "reduced_visible_scenes": 7
+    },
+    "errors": []
+  },
+  "390": {
+    "home": {
+      "overflow": 0,
+      "loaded_images": 4
+    },
+    "experience": {
+      "overflow": 0,
+      "chapters": 8,
+      "sticky": 0
+    },
+    "errors": []
+  }
+}

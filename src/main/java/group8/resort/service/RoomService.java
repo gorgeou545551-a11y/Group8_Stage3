@@ -26,6 +26,12 @@ public class RoomService {
         return rooms.findAvailable(criteria, clock.instant());
     }
 
+    public List<RoomOffer> offers(SearchCriteria criteria) {
+        Rules.dates(criteria.dates(), clock);
+        Rules.require(criteria.guestCount() > 0, "Guest count must be positive.");
+        return rooms.offers(criteria, clock.instant());
+    }
+
     public List<Room> catalogue() { return rooms.catalogue(); }
 
     public Room activeRoom(long id) {
@@ -41,11 +47,11 @@ public class RoomService {
         Rules.require(guests > 0, "Guest count must be positive.");
         Rules.dates(dates, clock);
         String availability = room.status().name();
-        if (bookings.occupied(id, dates.checkIn())) {
-            availability = "OCCUPIED";
-        } else if (room.status() == RoomStatus.AVAILABLE
-                && (!room.isBookable(guests) || !bookings.findOverlaps(id, dates, clock.instant(), null).isEmpty())) {
-            availability = "UNAVAILABLE";
+        if (room.status() == RoomStatus.AVAILABLE) {
+            var overlaps = bookings.findOverlaps(id, dates, clock.instant(), null);
+            if (overlaps.stream().anyMatch(b -> b.status() == BookingStatus.CONFIRMED)) availability = "OCCUPIED";
+            else if (!overlaps.isEmpty()) availability = "HELD";
+            else if (!room.isBookable(guests)) availability = "INSUFFICIENT_CAPACITY";
         }
         boolean active = customer != null && "CUSTOMER".equals(customer.role())
             && memberships.findByCustomer(customer.id()).filter(Membership::active).isPresent();

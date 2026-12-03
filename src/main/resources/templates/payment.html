@@ -3,20 +3,24 @@
 <head th:replace="~{layout :: head('Booking payment')}"><title>Booking payment</title></head>
 <body>
 <header th:replace="~{layout :: siteHeader}"></header>
-<main id="main" class="resort-page">
+<main id="main" class="resort-page checkout-page">
   <section class="shell page-content" th:with="booking=${details.booking()}">
     <a class="back-link" th:href="@{/customer/bookings/{id}(id=${booking.id()})}">← Booking details</a>
     <p class="eyebrow">Reservation</p><h1>Booking payment</h1>
     <div th:replace="~{layout :: error}"></div>
-    <div class="split-layout">
+    <nav class="checkout-steps" aria-label="Reservation progress"><ol><li><span>01</span> Guest details</li><li aria-current="step"><span>02</span> Payment</li><li><span>03</span> Confirmation</li></ol></nav>
+    <div class="split-layout checkout-layout">
       <form class="surface stack full-form" method="post" th:action="@{/customer/bookings/{id}/payment(id=${booking.id()})}">
+        <div th:if="${details.payable()}" class="hold-visual" th:attr="data-deadline=${booking.holdUntil()},data-server-now=${serverNow}"><p class="eyebrow">YOUR ROOM IS HELD</p><div class="hold-dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="dial-track"/><circle cx="60" cy="60" r="52" class="dial-progress"/></svg><strong data-hold-display>—</strong></div><p data-hold-message>Complete payment before the deadline.</p><small>Deadline (UTC): <span th:text="${booking.holdUntil()}"></span></small></div>
         <h2 class="form-title">Choose a payment method</h2>
         <p class="form-text m-0">This is a simulated payment. No card or payment credentials are required.</p>
         <input type="hidden" name="amount" th:value="${booking.quotedTotal().toPlainString()}">
         <div th:replace="~{layout :: methods}"></div>
-        <button class="btn btn-primary">Submit payment</button>
+        <button class="btn btn-primary" data-pay-action>Submit payment</button>
+        <p class="form-text" th:text="${'Locked amount: CNY ' + booking.quotedTotal().toPlainString()}"></p><a data-expired-action hidden class="text-link" th:href="@{/rooms(checkIn=${booking.dates().checkIn()},checkOut=${booking.dates().checkOut()},guests=${booking.guestCount()})}">Find another room →</a>
       </form>
       <aside class="surface reservation-panel">
+        <img class="booking-photo" th:src="@{/webjars/group8-resort/{file}.webp(file=${#strings.toLowerCase(booking.roomType().name())})}" alt="Illustrative room interior" width="1160" height="773">
         <p class="eyebrow" th:text="${'Booking #' + booking.id()}"></p>
         <h2 class="form-title">Amount due</h2>
         <p class="display-price" th:text="${'CNY ' + booking.quotedTotal().toPlainString()}"></p>

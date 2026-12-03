@@ -1,0 +1,1456 @@
+{
+  "checks": [
+    {
+      "name": "Phase 1 actual GSAP lifecycle and reverse geometry",
+      "status": "PASS",
+      "details": [
+        {
+          "p": 0,
+          "same": true,
+          "rect": [
+            619,
+            585,
+            706,
+            171
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 0.250222,
+          "same": true,
+          "rect": [
+            994,
+            635,
+            370,
+            137
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 0.5,
+          "same": true,
+          "rect": [
+            1368,
+            684,
+            36,
+            103
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 0.750222,
+          "same": true,
+          "rect": [
+            896,
+            472,
+            452,
+            151
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 1,
+          "same": true,
+          "rect": [
+            426,
+            261,
+            867,
+            198
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 0.5,
+          "same": true,
+          "rect": [
+            1368,
+            684,
+            36,
+            103
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 0,
+          "same": true,
+          "rect": [
+            619,
+            585,
+            706,
+            171
+          ],
+          "triggers": 1
+        }
+      ]
+    },
+    {
+      "name": "Phase 2 actual GSAP lifecycle and reverse geometry",
+      "status": "PASS",
+      "details": [
+        {
+          "p": 0,
+          "same": true,
+          "rect": [
+            418,
+            259,
+            1073,
+            333
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 0.25,
+          "same": true,
+          "rect": [
+            418,
+            259,
+            1073,
+            333
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 0.5,
+          "same": true,
+          "rect": [
+            418,
+            259,
+            1073,
+            333
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 0.75,
+          "same": true,
+          "rect": [
+            420,
+            261,
+            -40,
+            332
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 1,
+          "same": true,
+          "rect": [
+            1440,
+            900,
+            0,
+            0
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 0.5,
+          "same": true,
+          "rect": [
+            418,
+            259,
+            1073,
+            333
+          ],
+          "triggers": 1
+        },
+        {
+          "p": 0,
+          "same": true,
+          "rect": [
+            418,
+            259,
+            1073,
+            333
+          ],
+          "triggers": 1
+        }
+      ]
+    },
+    {
+      "name": "Phase 5 GSAP 1440x900",
+      "status": "PASS",
+      "details": [
+        {
+          "p": 0,
+          "scene": "1",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            461,
+            289,
+            1195,
+            311
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.12,
+          "scene": "2",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            461,
+            289,
+            1195,
+            311
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.223636,
+          "scene": "3",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            461,
+            289,
+            1195,
+            311
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.324545,
+          "scene": "4",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            621,
+            346,
+            61,
+            272
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.447273,
+          "scene": "5",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            1440,
+            900,
+            0,
+            0
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.516364,
+          "scene": "6",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "book-panel next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "summary next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            562,
+            342,
+            108,
+            135
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.589091,
+          "scene": "7",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            562,
+            342,
+            108,
+            135
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "09:57",
+          "method": false
+        },
+        {
+          "p": 0.68,
+          "scene": "8",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "quote-compare next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            562,
+            342,
+            108,
+            135
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "09:12",
+          "method": false
+        },
+        {
+          "p": 0.746364,
+          "scene": "8",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "pay-panel next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            562,
+            342,
+            108,
+            135
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "08:46",
+          "method": true
+        },
+        {
+          "p": 0.805455,
+          "scene": "9",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "receipt next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            151,
+            65,
+            814,
+            284
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.840909,
+          "scene": "9",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "receipt next-panel in-history",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            145,
+            59,
+            1096,
+            253
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.872727,
+          "scene": "10",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "phone next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "staff-demo next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            144,
+            59,
+            1145,
+            248
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.904545,
+          "scene": "10",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "phone next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "staff-demo next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            144,
+            59,
+            1145,
+            248
+          ],
+          "status": "ACKNOWLEDGED",
+          "staff": "ACKNOWLEDGED",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.974545,
+          "scene": "11",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            144,
+            59,
+            1145,
+            248
+          ],
+          "status": "ACKNOWLEDGED",
+          "staff": "ACKNOWLEDGED",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 1,
+          "scene": "11",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            144,
+            59,
+            1145,
+            248
+          ],
+          "status": "ACKNOWLEDGED",
+          "staff": "ACKNOWLEDGED",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.872727,
+          "scene": "10",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "phone next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "staff-demo next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            144,
+            59,
+            1145,
+            248
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.746364,
+          "scene": "8",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "pay-panel next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            562,
+            342,
+            108,
+            135
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "08:46",
+          "method": true
+        },
+        {
+          "p": 0.516364,
+          "scene": "6",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "book-panel next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "summary next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            562,
+            342,
+            108,
+            135
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0,
+          "scene": "1",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            461,
+            289,
+            1195,
+            311
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        }
+      ]
+    },
+    {
+      "name": "Phase 5 GSAP 1366x768",
+      "status": "PASS",
+      "details": [
+        {
+          "p": 0,
+          "scene": "1",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            437,
+            247,
+            1134,
+            265
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.120028,
+          "scene": "2",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            437,
+            247,
+            1134,
+            265
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.223662,
+          "scene": "3",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            437,
+            247,
+            1134,
+            265
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.324574,
+          "scene": "4",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            589,
+            295,
+            57,
+            232
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.447266,
+          "scene": "5",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            1366,
+            768,
+            0,
+            0
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.516335,
+          "scene": "6",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "book-panel next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "summary next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            533,
+            292,
+            102,
+            115
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.589074,
+          "scene": "7",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            533,
+            292,
+            102,
+            115
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "09:57",
+          "method": false
+        },
+        {
+          "p": 0.679983,
+          "scene": "8",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "quote-compare next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            533,
+            292,
+            102,
+            115
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "09:12",
+          "method": false
+        },
+        {
+          "p": 0.74639,
+          "scene": "8",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "pay-panel next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            533,
+            292,
+            102,
+            115
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "08:46",
+          "method": true
+        },
+        {
+          "p": 0.805457,
+          "scene": "9",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "receipt next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            143,
+            55,
+            772,
+            242
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.840909,
+          "scene": "9",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "receipt next-panel in-history",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            138,
+            51,
+            1040,
+            216
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.872751,
+          "scene": "10",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "phone next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "staff-demo next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            137,
+            50,
+            1086,
+            211
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.904534,
+          "scene": "10",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "phone next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "staff-demo next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            137,
+            50,
+            1086,
+            211
+          ],
+          "status": "ACKNOWLEDGED",
+          "staff": "ACKNOWLEDGED",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.97455,
+          "scene": "11",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            137,
+            50,
+            1086,
+            211
+          ],
+          "status": "ACKNOWLEDGED",
+          "staff": "ACKNOWLEDGED",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 1,
+          "scene": "11",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            137,
+            50,
+            1086,
+            211
+          ],
+          "status": "ACKNOWLEDGED",
+          "staff": "ACKNOWLEDGED",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.872751,
+          "scene": "10",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "phone next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "staff-demo next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            137,
+            50,
+            1086,
+            211
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.74639,
+          "scene": "8",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "pay-panel next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            533,
+            292,
+            102,
+            115
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "08:46",
+          "method": true
+        },
+        {
+          "p": 0.516335,
+          "scene": "6",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "book-panel next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "summary next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            533,
+            292,
+            102,
+            115
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0,
+          "scene": "1",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            437,
+            247,
+            1134,
+            265
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        }
+      ]
+    },
+    {
+      "name": "Phase 5 GSAP 1920x1080",
+      "status": "PASS",
+      "details": [
+        {
+          "p": 0,
+          "scene": "1",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            614,
+            347,
+            1594,
+            373
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.119992,
+          "scene": "2",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            614,
+            347,
+            1594,
+            373
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.223653,
+          "scene": "3",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            614,
+            347,
+            1594,
+            373
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.324537,
+          "scene": "4",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            828,
+            415,
+            81,
+            326
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.447264,
+          "scene": "5",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            1920,
+            1080,
+            0,
+            0
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.516372,
+          "scene": "6",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "book-panel next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "summary next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            749,
+            410,
+            144,
+            162
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0.589099,
+          "scene": "7",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            749,
+            410,
+            144,
+            162
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "09:57",
+          "method": false
+        },
+        {
+          "p": 0.680008,
+          "scene": "8",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "quote-compare next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            749,
+            410,
+            144,
+            162
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "09:12",
+          "method": false
+        },
+        {
+          "p": 0.74638,
+          "scene": "8",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "pay-panel next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            749,
+            410,
+            144,
+            162
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "08:46",
+          "method": true
+        },
+        {
+          "p": 0.805471,
+          "scene": "9",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "receipt next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            202,
+            78,
+            1085,
+            340
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.840909,
+          "scene": "9",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "receipt next-panel in-history",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            193,
+            71,
+            1462,
+            303
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.872727,
+          "scene": "10",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "phone next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "staff-demo next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            192,
+            70,
+            1526,
+            297
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.904545,
+          "scene": "10",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "phone next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "staff-demo next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            192,
+            70,
+            1526,
+            297
+          ],
+          "status": "ACKNOWLEDGED",
+          "staff": "ACKNOWLEDGED",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.974537,
+          "scene": "11",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            192,
+            70,
+            1526,
+            297
+          ],
+          "status": "ACKNOWLEDGED",
+          "staff": "ACKNOWLEDGED",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 1,
+          "scene": "11",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            192,
+            70,
+            1526,
+            297
+          ],
+          "status": "ACKNOWLEDGED",
+          "staff": "ACKNOWLEDGED",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.872727,
+          "scene": "10",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "phone next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "staff-demo next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            192,
+            70,
+            1526,
+            297
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "",
+          "method": true
+        },
+        {
+          "p": 0.74638,
+          "scene": "8",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "pay-panel next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            749,
+            410,
+            144,
+            162
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "08:46",
+          "method": true
+        },
+        {
+          "p": 0.516372,
+          "scene": "6",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [
+            {
+              "name": "book-panel next-panel",
+              "overflow": 0
+            },
+            {
+              "name": "summary next-panel",
+              "overflow": 0
+            }
+          ],
+          "rect": [
+            749,
+            410,
+            144,
+            162
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        },
+        {
+          "p": 0,
+          "scene": "1",
+          "triggers": 1,
+          "overflow": false,
+          "same": true,
+          "panels": [],
+          "rect": [
+            614,
+            347,
+            1594,
+            373
+          ],
+          "status": "PENDING",
+          "staff": "PENDING",
+          "time": "10:00",
+          "method": false
+        }
+      ]
+    },
+    {
+      "name": "Static 390x844",
+      "status": "PASS",
+      "details": "11 readable static chapters; no pinned stage"
+    },
+    {
+      "name": "Static 320x640",
+      "status": "PASS",
+      "details": "11 readable static chapters; no pinned stage"
+    },
+    {
+      "name": "Static 844x390",
+      "status": "PASS",
+      "details": "11 readable static chapters; no pinned stage"
+    },
+    {
+      "name": "Reduced motion",
+      "status": "PASS",
+      "details": "11 readable static chapters; no pinned stage"
+    },
+    {
+      "name": "Forced native fallback",
+      "status": "PASS",
+      "details": "native forward and reverse"
+    },
+    {
+      "name": "JavaScript disabled",
+      "status": "PASS",
+      "details": "11 chapters"
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

@@ -1,0 +1,73 @@
+﻿ID,Task,Source implementation status (I/P/O),Evidence / limit
+M01,Logo SVG stroke,I,First-load SVG stroke reveal (CSS); independent of scroll state
+M02,Opening title reveal,I,First-load staggered line reveal and scroll mask exit
+M03,Multilayer parallax,P,Hero photo scale/translate and independently moving copy; no distinct foreground photographic layer
+M04,Camera push,I,hero scale pulse
+M05,Photo to rounded window,I,hero pose interpolation
+M06,Registration panel,I,account pose and opacity
+M07,Form typing,I,fill slices name/email/password
+M08,Register to login,I,Same account panel and collapsing name field
+M09,Auth click,I,auth button scale pulses
+M10,Identity to nav,I,avatar pose and signed state
+M11,Search expand,I,search panel pose
+M12,Calendar expand,I,maxHeight/opacity/padding interpolation
+M13,Date range highlight,I,Progressive coverage of all three dates; reversible
+M14,Guest count change,I,Tweened progress drives integer guest count and vertical feedback
+M15,Filter switch,P,Selection underline pulse; not a shared indicator between actual filter controls
+M16,Search pending,I,button simulated loading/complete labels
+M17,Search dock,I,panel pose to compact
+M18,Results stagger,I,card staggered opacity
+M19,Horizontal gallery,I,galleryTravel and card positions
+M20,Focus card scale,I,focus-based size
+M21,Peripheral brightness,I,distance-dependent brightness
+M22,Room title mask,I,Each room title has a staggered entry clip mask; stable titles are fully visible
+M23,Price/facility sync,I,card content and focus position
+M24,Chapter progress,I,progress meter and chapter label
+M25,Room to detail,I,same Deluxe node expands
+M26,Photo push,I,Deluxe image scale
+M27,Facility appearance,I,feature stagger
+M28,Room to summary,I,same Deluxe node moves
+M29,Booking layout reveal,I,book and summary pose/fade
+M30,Input sync,P,Guest fields type; summary carries the same example values but not every field updates visibly
+M31,Request chip,I,cross-panel and staff handoff
+M32,Dark hold backdrop,I,stage background color interpolation and halo
+M33,SVG timer,I,ring dash offset
+M34,Countdown,I,scroll-derived demo seconds
+M35,Timer to payment,I,ring pose
+M36,Member card flip,I,perspective rotateY
+M37,Metal shine,I,member-shine transform
+M38,Savings animation,I,separate saving number tween; locked quote unchanged
+M39,Payment option Flip,I,actual Flip paused tween
+M40,Payment processing,I,example processing state
+M41,Ring to check,I,ring/tick strokes
+M42,Receipt reveal,I,geometry and clip mask
+M43,Receipt stagger,I,line opacity
+M44,Receipt to history,I,shared receipt geometry
+M45,Phone notification,I,phone and mail visibility
+M46,Shared booking,I,same demo ID and synchronized request states
+M47,Staff stagger,I,staff row opacity/translate
+M48,Data flow,I,three SVG paths
+M49,Return to photo,I,opening asset reused; no separate dusk image
+M50,End text and CTA,I,SplitText words and end copy pulse
+G01,Nav background,I,phase4.js scroll state
+G02,Navigation underline,P,Active and hover underline; no moving shared underline
+G03,Magnetic CTA,I,existing data-magnetic pointer handler on home CTA
+G04,Button press,I,motion.css :active scale
+G05,Arrow shift,I,home and text-link hover
+G06,Room hover,I,card and image transitions
+G07,Spotlight,P,room-card pointer spotlight; deliberately suppressed on editorial home
+G08,Photo reveal,P,homepage hero mask only; other images use simpler reveals
+G09,Search result stagger,I,Explicit per-card capped reveal delay in real listing
+G10,Filter expand,P,native controls; no custom animated expansion
+G11,Input focus,I,focus borders and outline
+G12,Form error,I,existing server alert entry; validation messages retained
+G13,Loading,I,room editor spinner and submit indicator; no artificial delay
+G14,Status transition,P,status-chip CSS; server reload not animated as same node
+G15,Order summary amount,P,real quote remains server-rendered; no numeric tween across server pages
+G16,Membership card,I,"existing pointer tilt now wired, shine"
+G17,Dialog,P,open and backdrop animation; immediate native close retained
+G18,Staff table feedback,P,row hover; real server refresh without invented live updates
+G19,Toast,P,inline server message entrance; no separate floating toast or auto-dismiss
+G20,Page entrance,P,existing reveal and hero; transactional controls immediately available
+G21,Progress line,I,"home progress, story progress"
+G22,Empty state,P,"Small line reveal, not an animated icon outline"

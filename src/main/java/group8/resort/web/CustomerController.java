@@ -17,24 +17,34 @@ public class CustomerController {
     private final RoomService rooms;
     private final PaymentService payments;
     private final MembershipService memberships;
+    private final AccountService accounts;
 
     public CustomerController(BookingService bookings, RoomService rooms, PaymentService payments,
-                              MembershipService memberships) {
+                              MembershipService memberships, AccountService accounts) {
         this.bookings = bookings;
         this.rooms = rooms;
         this.payments = payments;
         this.memberships = memberships;
+        this.accounts = accounts;
     }
 
     @GetMapping
     String dashboard(@AuthenticationPrincipal Principal user, Model model) {
         model.addAttribute("membership", memberships.status(user.id()));
+        var history = bookings.history(user.id());
+        var now = bookings.now();
+        var today = now.atZone(group8.resort.ResortApplication.BUSINESS_ZONE).toLocalDate();
+        model.addAttribute("customerName", accounts.customerName(user.id(), user.email()));
+        model.addAttribute("bookingCount", history.size());
+        model.addAttribute("nextStay", history.stream().filter(b -> b.status() == BookingStatus.CONFIRMED && b.dates().checkOut().isAfter(today)).min(java.util.Comparator.comparing(b -> b.dates().checkIn())).orElse(null));
+        model.addAttribute("pendingStay", history.stream().filter(b -> b.status() == BookingStatus.PENDING_PAYMENT && b.holdUntil().isAfter(now)).findFirst().orElse(null));
         return "customer";
     }
 
     @GetMapping("/bookings")
     String history(@AuthenticationPrincipal Principal user, Model model) {
         model.addAttribute("bookings", bookings.history(user.id()));
+        model.addAttribute("serverNow", bookings.now());
         return "history";
     }
 
@@ -43,8 +53,11 @@ public class CustomerController {
                       @RequestParam LocalDate checkIn, @RequestParam LocalDate checkOut,
                       @RequestParam(defaultValue = "1") int guests, Model model) {
         RoomDetails details = rooms.details(roomId, new StayDates(checkIn, checkOut), user, guests);
-        var form = new BookingRequest(roomId, details.dates(), "", guests, user.email(), "");
-        return bookingForm(model, details.room(), form);
+        if (!"AVAILABLE".equals(details.availability())) {
+            return "redirect:/rooms/" + roomId + "?checkIn=" + checkIn + "&checkOut=" + checkOut + "&guests=" + guests;
+        }
+        var form = new BookingRequest(roomId, details.dates(), accounts.customerName(user.id(), user.email()), guests, user.email(), "");
+        return bookingForm(model, details.room(), form, user.id());
     }
 
     @PostMapping("/bookings")
@@ -60,19 +73,33 @@ public class CustomerController {
             return "redirect:/customer/bookings/" + saved.booking().id();
         } catch (RuleViolation error) {
             model.addAttribute("error", error.getMessage());
-            return bookingForm(model, rooms.activeRoom(roomId), form);
+            return bookingForm(model, rooms.activeRoom(roomId), form, user.id());
         }
     }
 
-    private String bookingForm(Model model, Room room, BookingRequest form) {
+    private String bookingForm(Model model, Room room, BookingRequest form, long customerId) {
         model.addAttribute("room", room);
         model.addAttribute("form", form);
+        boolean activeMember = memberships.status(customerId).active();
+        model.addAttribute("activeMember", activeMember);
+        if (form.dates().checkIn() != null && form.dates().checkOut() != null) {
+            long nights = form.dates().nights();
+            if (nights >= 1 && nights <= 30) {
+                BigDecimal subtotal = room.nightlyRate().multiply(BigDecimal.valueOf(nights));
+                BigDecimal estimate = (activeMember ? subtotal.multiply(new BigDecimal("0.90")) : subtotal).setScale(2, java.math.RoundingMode.HALF_UP);
+                model.addAttribute("estimatedNights", nights);
+                model.addAttribute("estimatedSubtotal", subtotal);
+                model.addAttribute("estimatedTotal", estimate);
+                model.addAttribute("estimatedSavings", subtotal.subtract(estimate));
+            }
+        }
         return "book";
     }
 
     @GetMapping("/bookings/{id}")
     String booking(@AuthenticationPrincipal Principal user, @PathVariable int id, Model model) {
         model.addAttribute("details", bookings.view(user.id(), id));
+        model.addAttribute("serverNow", bookings.now());
         return "booking-details";
     }
 
@@ -83,6 +110,7 @@ public class CustomerController {
             return "redirect:/customer/bookings/" + id;
         }
         model.addAttribute("details", detail);
+        model.addAttribute("serverNow", bookings.now());
         return "payment";
     }
 
@@ -91,6 +119,7 @@ public class CustomerController {
                @RequestParam String method, RedirectAttributes redirect) {
         try {
             payments.pay(user.id(), id, amount, method);
+            redirect.addFlashAttribute("justConfirmed", true);
             return "redirect:/customer/bookings/" + id;
         } catch (RuleViolation | IllegalArgumentException error) {
             redirect.addFlashAttribute("error", error.getMessage());
@@ -110,6 +139,7 @@ public class CustomerController {
                 @RequestParam String method, RedirectAttributes redirect) {
         try {
             memberships.join(user.id(), amount, method);
+            redirect.addFlashAttribute("success", "Membership is active. Your member rate applies to new bookings.");
         } catch (RuleViolation error) {
             redirect.addFlashAttribute("error", error.getMessage());
         }

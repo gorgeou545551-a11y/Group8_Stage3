@@ -34,12 +34,12 @@ public class SecurityConfig {
             }
         });
         return http.authorizeHttpRequests(rules -> rules
-                .requestMatchers("/", "/rooms", "/rooms/*", "/register", "/login", "/webjars/**", "/style.css").permitAll()
+                .requestMatchers("/", "/home", "/experience", "/rooms", "/rooms/*", "/register", "/login", "/webjars/**", "/style.css").permitAll()
                 .requestMatchers("/staff", "/staff/**").hasRole("STAFF")
                 .requestMatchers("/customer", "/customer/**").hasRole("CUSTOMER")
                 .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
                 .anyRequest().denyAll())
-            .formLogin(login -> login.loginPage("/login").usernameParameter("email").defaultSuccessUrl("/"))
+            .formLogin(login -> login.loginPage("/login").usernameParameter("email").defaultSuccessUrl("/home"))
             .logout(logout -> logout.logoutSuccessUrl("/"))
             .build();
     }

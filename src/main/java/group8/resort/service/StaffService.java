@@ -28,6 +28,10 @@ public class StaffService {
 
     public Room room(long id) { return rooms.findById(id).filter(r -> !r.deleted()).orElseThrow(); }
 
+    public List<RoomOffer> roomStates(LocalDate date) {
+        return rooms.offers(new SearchCriteria(new StayDates(date, date.plusDays(1)), null, 1), clock.instant());
+    }
+
     public java.util.Set<Long> occupiedRooms(LocalDate date) { return bookings.occupiedRooms(date); }
 
     public Room addRoom(RoomCommand command) {

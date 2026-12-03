@@ -1,0 +1,22 @@
+# Group 8 Resort — Motion V2 / Phase 5B
+
+**Status:** scoped animation refinement and source inventory complete; Phase 5C and final artistic/functional acceptance remain open. User reports their deployed Phase 4 runs normally; their local Codex changes/test logs were not supplied. All new tests below are independent Chromium tests, not actual Spring Boot/Thymeleaf/MySQL tests.
+
+## Changes
+- Additional actual SplitText word tweens for Collection, Hold and confirmation headings, reversible and reverted on destroy; retained existing Flip indicator and closing SplitText. Explicit current chapter label and accessible names for compact chapter buttons. Subtle concentric Hold halo tied to scroll. No added simulated transactions.
+- Narrow viewport testing found clipped compact search (4px), payment (13–14px), staff (9px) at 900×601. Full story now pins only at >=1000×700 (and no reduced motion); smaller viewport uses unpinned 11-article flow with lightweight entry effects. Shared lifecycle mount accepts optional media query; Phase 1/2 default unchanged.
+- Real business component polish: membership pointer tilt wired to original motion.js, active navigation underline, homepage progress, existing server alert entrance, room editor loading spinner and modal backdrop, valid unprevented form submit visual (not disabled or intercepted, clears on pageshow/timeout), small empty-state line reveal. Reduced-motion CSS disables movement. Persistent inline notices retained instead of duplicating them in a floating toast. Dialog close remains native. No backend state, payload, quote, auth, CSRF or database changes.
+- Inventory all 72 motions: 52 have source implementation (42 scene / 10 global), 20 partial/alternative (8 scene / 12 global). This is a source coverage audit, NOT exhaustive artistic acceptance. See motion-audit.csv. No new dusk photography; many original individual micro-effects are still partial.
+
+## Verification actually run
+- 11/11 existing Chromium regression groups passed, zero page errors (Phase 1/2 lifecycle, three desktop story sizes, three static mobile sizes, reduced motion, native and disabled JS).
+- 663 forward sampled positions across 1440×900, 1366×768, 1920×1080: no detected horizontal page overflow or high-opacity sampled panel overflow >2px, Flip returns to original position, SplitText closing count 4, three SVG paths complete.
+- 333 additional sampled positions across 1440×900, 1280×720, 1024×768: no same-class overflow issues; Hold heading split/halo and reversible chapter label pass; destroy/reboot checked. 900×601 and 1280×650 now fallback with all 11 articles, no horizontal overflow. Component fixture tests verify tilt, reduced motion, notice semantics, submit visual without disabling and pageshow cleanup; not live form submission or modal fetch.
+- 48/48 offline business template projection checks: 16 pages at 1440×900, 390×844 and 320×640; uses Bootstrap 5.3.6 from earlier offline preview, not actual project Bootstrap 5.3.3 or server-side Thymeleaf. No captured JS errors in those checks. Actual screenshots stored in phase5b/business and three story scenes. Visual inspection of key Hold/receipt frames only; tests don't prove every pixel or overlap is correct.
+- No actual frame-rate/memory profiling, full focus/accessibility audit, live transaction regression or deployment performed. No live payment/SMTP. Phase 5C remains.
+
+## Deployment
+Prefer cumulative six-file runtime patch if you already deployed Phase 4 locally. The patch includes Phase 5A changes as well as 5B and checks original hashes before copying; backup is created locally. Windows PowerShell patch script not executed here. Recompile the jar, then use your existing startup script; do not overwrite Codex's deployment config. Full archive is based on the previously supplied Phase 5A archive, not your live local tree.
+
+## Reproduce
+From project root, export with `python scripts/export-motion-v2-phase5.py phase5b-preview.html`. With Python Playwright and Chromium installed run `python scripts/verify-motion-v2-phase5b-regression.py phase5b-preview.html`, `python scripts/verify-motion-v2-phase5b-dense.py phase5b-preview.html`, `python scripts/verify-motion-v2-phase5b.py phase5b-preview.html`. For projection use `python scripts/verify-motion-v2-phase5b-business.py --bootstrap PATH_TO_BOOTSTRAP_CSS` (adjust --chromium). Results under docs/motion-v2/phase5b.

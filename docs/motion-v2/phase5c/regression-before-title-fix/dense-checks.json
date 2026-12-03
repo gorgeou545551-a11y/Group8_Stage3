@@ -1,0 +1,137 @@
+[
+  {
+    "count": 221,
+    "issues": [],
+    "flip": {
+      "a": [
+        507.1937561035156,
+        537.296875
+      ],
+      "b": [
+        507.1937561035156,
+        488.296875
+      ],
+      "c": [
+        507.1937561035156,
+        537.296875
+      ]
+    },
+    "split": 4,
+    "fonts": [
+      {
+        "family": "DM",
+        "status": "loaded"
+      },
+      {
+        "family": "Instrument",
+        "status": "loaded"
+      },
+      {
+        "family": "Instrument",
+        "status": "loaded"
+      }
+    ],
+    "flow": [
+      0,
+      0,
+      0
+    ],
+    "width": 1440,
+    "height": 900,
+    "errors": []
+  },
+  {
+    "count": 221,
+    "issues": [],
+    "flip": {
+      "a": [
+        476.44000244140625,
+        469.1568603515625
+      ],
+      "b": [
+        476.44000244140625,
+        420.1568603515625
+      ],
+      "c": [
+        476.44000244140625,
+        469.1568603515625
+      ]
+    },
+    "split": 4,
+    "fonts": [
+      {
+        "family": "DM",
+        "status": "loaded"
+      },
+      {
+        "family": "Instrument",
+        "status": "loaded"
+      },
+      {
+        "family": "Instrument",
+        "status": "loaded"
+      }
+    ],
+    "flow": [
+      0,
+      0,
+      0
+    ],
+    "width": 1366,
+    "height": 768,
+    "errors": []
+  },
+  {
+    "count": 221,
+    "issues": [],
+    "flip": {
+      "a": [
+        672.7999877929688,
+        598.0999755859375
+      ],
+      "b": [
+        672.7999877929688,
+        549.0999755859375
+      ],
+      "c": [
+        672.7999877929688,
+        598.0999755859375
+      ]
+    },
+    "split": 4,
+    "fonts": [
+      {
+        "family": "DM",
+        "status": "loaded"
+      },
+      {
+        "family": "Instrument",
+        "status": "loaded"
+      },
+      {
+        "family": "Instrument",
+        "status": "loaded"
+      }
+    ],
+    "flow": [
+      0,
+      0,
+      0
+    ],
+    "width": 1920,
+    "height": 1080,
+    "errors": []
+  },
+  {
+    "engine": "static",
+    "entered": 2,
+    "articles": 11,
+    "reduced": "no-preference"
+  },
+  {
+    "engine": "static",
+    "entered": 0,
+    "articles": 11,
+    "reduced": "reduce"
+  }
+]

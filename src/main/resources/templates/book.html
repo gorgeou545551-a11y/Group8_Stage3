@@ -3,12 +3,13 @@
 <head th:replace="~{layout :: head('Reserve a room')}"><title>Reserve a room</title></head>
 <body>
 <header th:replace="~{layout :: siteHeader}"></header>
-<main id="main" class="resort-page">
+<main id="main" class="resort-page checkout-page">
   <section class="shell page-content">
     <a class="back-link" th:href="@{/rooms/{id}(id=${room.id()},checkIn=${form.dates().checkIn()},checkOut=${form.dates().checkOut()},guests=${form.guestCount()})}">← Room details</a>
     <p class="eyebrow">Reservation</p><h1>Reserve a room</h1>
-    <div th:replace="~{layout :: error}"></div>
-    <div class="split-layout">
+    <div th:replace="~{layout :: error}"></div><p th:if="${error != null}"><a class="text-link" th:href="@{/rooms(checkIn=${form.dates().checkIn()},checkOut=${form.dates().checkOut()},guests=${form.guestCount()})}">Check other available rooms →</a></p>
+    <nav class="checkout-steps" aria-label="Reservation progress"><ol><li aria-current="step"><span>01</span> Guest details</li><li><span>02</span> Payment</li><li><span>03</span> Confirmation</li></ol></nav>
+    <div class="split-layout checkout-layout">
       <form class="surface stack full-form" method="post" th:action="@{/customer/bookings}">
         <h2 class="form-title">Guest details</h2>
         <input type="hidden" name="roomId" th:value="${room.id()}">
@@ -27,13 +28,15 @@
         <p id="note-help" class="form-text m-0">Up to 500 characters. Requests are subject to availability and do not change the price.</p>
         <button class="btn btn-primary">Hold room for 10 minutes</button>
       </form>
-      <aside class="summary-card" aria-label="Selected room">
+      <aside class="summary-card" aria-label="Selected room" th:attr="data-rate=${room.nightlyRate()},data-member=${activeMember}">
         <img alt="Illustrative room category interior" th:src="@{/webjars/group8-resort/{file}.webp(file=${#strings.toLowerCase(room.type().name())})}" width="1160" height="773">
         <div class="surface summary-body">
           <p class="eyebrow" th:text="${#strings.capitalize(#strings.toLowerCase(room.type().name()))}"></p>
           <h2 class="form-title" th:text="${'Room ' + room.number()}"></h2>
           <p th:text="${form.dates().checkIn() + ' to ' + form.dates().checkOut()}"></p>
-          <p class="muted mb-0">Your final price, including any member discount, appears after the hold is created.</p>
+          <dl class="key-values"><dt>Stay length</dt><dd data-est-nights th:text="${estimatedNights == null ? '—' : estimatedNights}">—</dd><dt>Room charges</dt><dd data-est-subtotal th:text="${estimatedSubtotal == null ? '—' : 'CNY ' + estimatedSubtotal.toPlainString()}">—</dd><dt th:if="${activeMember}">Member savings</dt><dd th:if="${activeMember}" data-est-saving th:text="${estimatedSavings == null ? '—' : 'CNY ' + estimatedSavings.toPlainString()}">—</dd></dl>
+          <div class="quote-total"><span>Estimated total</span><strong data-est-total th:text="${estimatedTotal == null ? 'Calculated after valid dates are entered' : 'CNY ' + estimatedTotal.toPlainString()}">Calculated after dates are entered</strong></div>
+          <p class="muted mb-0">The server locks your final price when the hold is created.</p><a th:unless="${activeMember}" class="text-link" th:href="@{/customer/membership}">Explore membership before booking (10% off)</a>
         </div>
       </aside>
     </div>

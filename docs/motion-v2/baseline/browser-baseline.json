@@ -1,0 +1,87 @@
+[
+  {
+    "title": "Group 8 Resort | Home · Motion V1 Preview",
+    "overflow": 0,
+    "sections": 5,
+    "sticky": 0,
+    "brokenLoadedImages": 0,
+    "page": "Home",
+    "viewport": "1440x900",
+    "errors": []
+  },
+  {
+    "title": "Group 8 Resort | Experience · Motion V1 Preview",
+    "overflow": 0,
+    "sections": 8,
+    "sticky": 2,
+    "brokenLoadedImages": 0,
+    "page": "Experience",
+    "viewport": "1440x900",
+    "errors": [],
+    "story": [
+      {
+        "forward": [
+          "01 / 03",
+          "02 / 03",
+          "03 / 03"
+        ],
+        "reverse": "01 / 03"
+      },
+      {
+        "forward": [
+          "01 / 04",
+          "02 / 04",
+          "03 / 04",
+          "04 / 04"
+        ],
+        "reverse": "01 / 04"
+      }
+    ]
+  },
+  {
+    "title": "Group 8 Resort | Home · Motion V1 Preview",
+    "overflow": 0,
+    "sections": 5,
+    "sticky": 0,
+    "brokenLoadedImages": 0,
+    "page": "Home",
+    "viewport": "1366x768",
+    "errors": []
+  },
+  {
+    "title": "Group 8 Resort | Experience · Motion V1 Preview",
+    "overflow": 0,
+    "sections": 8,
+    "sticky": 2,
+    "brokenLoadedImages": 0,
+    "page": "Experience",
+    "viewport": "1366x768",
+    "errors": []
+  },
+  {
+    "title": "Group 8 Resort | Home · Motion V1 Preview",
+    "overflow": 0,
+    "sections": 5,
+    "sticky": 0,
+    "brokenLoadedImages": 0,
+    "page": "Home",
+    "viewport": "390x844",
+    "errors": []
+  },
+  {
+    "title": "Group 8 Resort | Experience · Motion V1 Preview",
+    "overflow": 0,
+    "sections": 8,
+    "sticky": 0,
+    "brokenLoadedImages": 0,
+    "page": "Experience",
+    "viewport": "390x844",
+    "errors": []
+  },
+  {
+    "page": "Experience reduced motion",
+    "sticky": 0,
+    "scenes": 7,
+    "visibleScenes": 7
+  }
+]

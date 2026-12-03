@@ -1,0 +1,87 @@
+[
+  {
+    "issues": [],
+    "hold": "07 / 11 \u00b7 HOLD",
+    "words": 5,
+    "halo": "1",
+    "back": "01 / 11 \u00b7 ESCAPE",
+    "hidden": "0",
+    "viewport": [
+      1440,
+      900
+    ],
+    "errors": []
+  },
+  {
+    "issues": [],
+    "hold": "07 / 11 \u00b7 HOLD",
+    "words": 5,
+    "halo": "1",
+    "back": "01 / 11 \u00b7 ESCAPE",
+    "hidden": "0",
+    "viewport": [
+      1280,
+      720
+    ],
+    "errors": []
+  },
+  {
+    "issues": [],
+    "hold": "07 / 11 \u00b7 HOLD",
+    "words": 5,
+    "halo": "1",
+    "back": "01 / 11 \u00b7 ESCAPE",
+    "hidden": "0",
+    "viewport": [
+      1024,
+      768
+    ],
+    "errors": []
+  },
+  {
+    "engine": "static",
+    "articles": 11,
+    "overflow": 0,
+    "viewport": [
+      900,
+      601
+    ],
+    "errors": []
+  },
+  {
+    "engine": "static",
+    "articles": 11,
+    "overflow": 0,
+    "viewport": [
+      1280,
+      650
+    ],
+    "errors": []
+  },
+  {
+    "tilt": "3.3171428571428567deg",
+    "transform": "matrix3d(0.997663, 0.00395333, -0.0682081, 6.20074e-05, 0, 0.998325, 0.0578627, -5.26025e-05, 0.0683226, -0.0577275, 0.995992, -0.000905447, 0, 0, 0, 1)",
+    "notice": true,
+    "noticeRole": "status",
+    "progress": "block",
+    "loadingAnimation": "resort-spin",
+    "submitVisual": true,
+    "buttonDisabled": false,
+    "cleared": true,
+    "reduced": "no-preference",
+    "errors": []
+  },
+  {
+    "tilt": "",
+    "transform": "none",
+    "notice": true,
+    "noticeRole": "status",
+    "progress": "none",
+    "loadingAnimation": "none",
+    "submitVisual": true,
+    "buttonDisabled": false,
+    "cleared": true,
+    "reduced": "reduce",
+    "errors": []
+  }
+]

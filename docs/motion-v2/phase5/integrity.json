@@ -1,0 +1,31 @@
+{
+  "original_files": 427,
+  "unchanged": 423,
+  "modified": [
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.css",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.js",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.html",
+    "docs/motion-v2/PHASE4_BACKLOG.md"
+  ],
+  "missing": [],
+  "new": [
+    "docs/motion-v2/phase5/dense-checks.json",
+    "docs/motion-v2/phase5/legacy-regression.json",
+    "docs/motion-v2/phase5/scene-00.png",
+    "docs/motion-v2/phase5/scene-01.png",
+    "docs/motion-v2/phase5/scene-02.png",
+    "docs/motion-v2/phase5/scene-03.png",
+    "docs/motion-v2/phase5/scene-04.png",
+    "docs/motion-v2/phase5/scene-05.png",
+    "docs/motion-v2/phase5/scene-06.png",
+    "docs/motion-v2/phase5/scene-07.png",
+    "docs/motion-v2/phase5/scene-08.png",
+    "docs/motion-v2/phase5/scene-09.png",
+    "docs/motion-v2/phase5/scene-10.png",
+    "docs/motion-v2/phase5/scene-11.png",
+    "docs/motion-v2/phase5/scene-12.png",
+    "scripts/export-motion-v2-phase5.py",
+    "scripts/verify-motion-v2-phase5-dense.py",
+    "scripts/verify-motion-v2-phase5-regression.py"
+  ]
+}

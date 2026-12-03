@@ -3,14 +3,17 @@
 <head th:replace="~{layout :: head('Booking details')}"><title>Booking details</title></head>
 <body>
 <header th:replace="~{layout :: siteHeader}"></header>
-<main id="main" class="resort-page">
+<main id="main" class="resort-page checkout-page">
   <section class="shell page-content" th:with="booking=${details.booking()}, receipt=${details.receipt()}, request=${details.request()}">
     <a class="back-link" th:href="@{/customer/bookings}">Back to booking history</a>
     <p class="eyebrow">Booking details</p><h1 th:text="${'Booking #' + booking.id()}">Booking details</h1>
     <div th:replace="~{layout :: error}"></div>
-    <div class="split-layout">
+    <div th:if="${booking.status().name() == 'CONFIRMED'}" class="confirmation-banner" th:classappend="${justConfirmed == true ? 'confirmation-fresh' : ''}"><span aria-hidden="true"><svg class="confirm-check" viewBox="0 0 40 40"><path d="M8 20l8 8L32 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><p class="eyebrow">Reservation confirmed</p><h2>Your stay awaits.</h2></div></div>
+    <nav th:if="${booking.status().name() == 'CONFIRMED' or booking.status().name() == 'COMPLETED'}" class="checkout-steps" aria-label="Reservation progress"><ol><li><span>✓</span> Guest details</li><li><span>✓</span> Payment</li><li aria-current="step"><span>03</span> Confirmation</li></ol></nav>
+    <div class="split-layout checkout-layout">
       <div class="content-stack">
         <section class="surface">
+          <img class="booking-photo" th:src="@{/webjars/group8-resort/{file}.webp(file=${#strings.toLowerCase(booking.roomType().name())})}" alt="Illustrative room interior" width="1160" height="773">
           <h2 class="form-title">Your reservation</h2>
           <dl class="detail-facts">
             <div><dt>Room</dt><dd th:text="${booking.roomNumber() + ' · ' + #strings.capitalize(#strings.toLowerCase(booking.roomType().name()))}"></dd></div>
@@ -33,14 +36,15 @@
           <dt>Booking status</dt><dd><span class="status-chip" th:attr="data-status=${booking.status()}" th:text="${booking.status()}"></span></dd>
           <dt>Payment status</dt><dd th:text="${receipt == null ? 'Unpaid' : 'Paid'}"></dd>
           <dt th:if="${details.payable()}">Hold expires (UTC)</dt>
-          <dd th:if="${details.payable()}" class="hold-expiry" th:text="${booking.holdUntil()}"></dd>
+          <dd th:if="${details.payable()}" class="hold-expiry"><span th:text="${booking.holdUntil()}"></span><strong class="hold-countdown" data-hold-display></strong></dd>
         </dl>
         <p th:if="${booking.status().name() == 'PENDING_PAYMENT' and !details.payable()}" class="alert alert-warning">The hold has elapsed.</p>
-        <a th:if="${details.payable()}" class="btn btn-primary w-100" th:href="@{/customer/bookings/{id}/payment(id=${booking.id()})}">Make payment</a>
+        <a th:if="${details.payable()}" data-pay-action th:attr="data-deadline=${booking.holdUntil()},data-server-now=${serverNow}" class="btn btn-primary w-100" th:href="@{/customer/bookings/{id}/payment(id=${booking.id()})}">Make payment</a>
+        <a th:if="${booking.status().name() == 'EXPIRED' or (booking.status().name() == 'PENDING_PAYMENT' and !details.payable())}" class="text-link" th:href="@{/rooms}">Search again →</a><a data-expired-action hidden class="text-link" th:href="@{/rooms}">Find another room →</a>
         <section th:if="${receipt != null}" class="receipt">
           <h2 class="form-title">Payment receipt</h2>
           <p th:text="${'Booking #' + receipt.bookingId() + ' · CNY ' + receipt.amount().toPlainString() + ' · ' + receipt.method()}"></p>
-          <p class="muted mb-0" th:text="${'Paid at (UTC) ' + receipt.paidAt()}"></p>
+          <p class="muted mb-0" th:text="${'Paid at (UTC) ' + receipt.paidAt()}"></p><button type="button" class="btn btn-outline-primary print-receipt" data-print>Print / save receipt</button>
         </section>
       </aside>
     </div>

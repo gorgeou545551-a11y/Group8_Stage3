@@ -9,11 +9,12 @@
       <div><h1>Room management</h1><p>Edit the room catalogue and check occupancy for a selected date.</p></div>
       <a class="btn btn-primary" th:href="@{/staff/rooms/new}" data-room-editor-link>Add room</a>
     </header>
-    <div th:replace="~{layout :: error}"></div>
+    <div th:replace="~{layout :: error}"></div><div th:replace="~{layout :: success}"></div>
     <form class="staff-panel staff-filters" method="get" th:action="@{/staff/rooms}">
       <label>Occupancy date<input class="form-control" type="date" name="date" th:value="${date}" required></label>
       <button class="btn btn-outline-primary">Show occupancy</button>
     </form>
+    <section class="staff-panel occupancy-board" th:unless="${rooms.isEmpty()}"><h2>Room state overview</h2><p>For the selected date. Manual restrictions are shown before booking occupancy.</p><div class="occupancy-grid"><a th:each="offer : ${roomStates}" th:href="@{/staff/rooms/{id}(id=${offer.room().id()})}" th:attr="data-status=${offer.availability()}" data-room-editor-link><strong th:text="${offer.room().number()}"></strong><span th:text="${#strings.replace(offer.availability(),'_',' ')}"></span></a></div></section>
     <p th:if="${rooms.isEmpty()}" class="staff-panel empty-state">No rooms in the catalogue.</p>
     <div th:unless="${rooms.isEmpty()}" class="staff-panel table-panel">
       <div class="table-panel-heading">

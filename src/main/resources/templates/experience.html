@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('The Experience')}"><title>The Experience</title></head>
+<body class="experience-body">
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="experience-page">
+  <div class="experience-progress" aria-hidden="true"><span></span></div>
+  <section class="exp-hero" data-parallax>
+    <img class="exp-hero-image" th:src="@{/webjars/group8-resort/hero.webp}" alt="" width="1860" height="846" fetchpriority="high">
+    <div class="exp-hero-copy shell">
+      <p class="exp-kicker">GROUP 8 RESORT &nbsp; / &nbsp; THE EXPERIENCE</p>
+      <h1>Every escape<br>begins <em>here.</em></h1>
+      <p>Discover a simpler way to find, book and enjoy your stay.</p>
+      <a class="exp-scroll-link" href="#discover">Scroll to discover <span aria-hidden="true">↓</span></a>
+    </div>
+    <span class="exp-caption">01 / 08 &nbsp; · &nbsp; THE JOURNEY</span>
+  </section>
+  <section class="exp-intro shell" id="discover">
+    <div data-reveal><p class="eyebrow">02 / FIND YOUR STAY</p><h2>Less searching.<br><em>More dreaming.</em></h2><p>Choose your dates, room type and guest count. Explore the rooms that match your stay.</p><a class="text-link" th:href="@{/rooms}">Explore rooms →</a></div>
+    <div class="exp-window" data-reveal>
+      <div class="exp-window-bar"><span>● ● ●</span><span>Group 8 / Room search</span><span>DEMO</span></div>
+      <div class="exp-window-inner"><p class="eyebrow">Find your stay</p><h3>Make it yours.</h3><div class="exp-fields"><div><small>CHECK-IN</small><strong>Arrival date</strong></div><div><small>CHECK-OUT</small><strong>Departure date</strong></div><div><small>ROOM TYPE</small><strong>All types</strong></div><div><small>GUESTS</small><strong>2 guests</strong></div></div><div class="exp-demo-button">Check availability <span>→</span></div><div class="exp-mini-results"><div><img th:src="@{/webjars/group8-resort/standard.webp}" alt="" loading="lazy"><span>Standard</span></div><div><img th:src="@{/webjars/group8-resort/deluxe.webp}" alt="" loading="lazy"><span>Deluxe</span></div><div><img th:src="@{/webjars/group8-resort/family.webp}" alt="" loading="lazy"><span>Family</span></div></div><p class="exp-demo-note">Illustrative interface · not live availability</p></div>
+    </div>
+  </section>
+  <section class="exp-room-section" id="collection">
+    <div class="shell exp-chapter-heading" data-reveal><p class="eyebrow">03 / THE COLLECTION</p><h2>A room for every<br><em>kind of escape.</em></h2><p>Three room categories. One place to find the right fit.</p></div>
+    <div class="exp-track exp-room-track" data-story>
+      <div class="exp-stage shell">
+        <div class="exp-scenes">
+          <article class="exp-scene exp-room-scene" data-scene><img th:src="@{/webjars/group8-resort/standard.webp}" alt="Illustrative standard twin room" width="1160" height="773" loading="eager"><div class="exp-room-copy"><p class="exp-kicker">01 / STANDARD</p><h3>Comfort,<br><em>refined.</em></h3><p>A restful retreat with twin beds and a private bathroom.</p><span class="exp-scene-meta">Example · 2 guests</span></div></article>
+          <article class="exp-scene exp-room-scene" data-scene><img th:src="@{/webjars/group8-resort/deluxe.webp}" alt="Illustrative deluxe king room" width="1160" height="773" loading="eager"><div class="exp-room-copy"><p class="exp-kicker">02 / DELUXE</p><h3>A little<br><em>more luxury.</em></h3><p>Settle into a king bed and enjoy a private balcony.</p><span class="exp-scene-meta">Example · 2 guests</span></div></article>
+          <article class="exp-scene exp-room-scene" data-scene><img th:src="@{/webjars/group8-resort/family.webp}" alt="Illustrative family room" width="1160" height="773" loading="eager"><div class="exp-room-copy"><p class="exp-kicker">03 / FAMILY</p><h3>Space to<br><em>be together.</em></h3><p>Two bedrooms and a kitchenette for time with the people you love.</p><span class="exp-scene-meta">Example · 5 guests</span></div></article>
+        </div>
+        <div class="exp-story-ui" aria-hidden="true"><span data-story-count>01 / 03</span><div class="exp-story-meter"><i></i></div><span>SCROLL ↓</span></div>
+      </div>
+    </div>
+    <div class="shell exp-after"><span>Room imagery and amenities are illustrative. Check the current catalogue.</span><a class="text-link" th:href="@{/rooms}">View all rooms →</a></div>
+  </section>
+  <section class="exp-book-section" id="reservation">
+    <div class="shell exp-chapter-heading" data-reveal><p class="exp-kicker">04 / THE RESERVATION</p><h2>From a thought<br>to <em>a getaway.</em></h2><p>Four simple steps from discovery to confirmation.</p></div>
+    <div class="exp-track exp-book-track" data-story>
+      <div class="exp-stage shell">
+        <div class="exp-scenes">
+          <article class="exp-scene exp-book-scene" data-scene><div class="exp-step-copy"><p class="exp-kicker">STEP 01</p><h3>Choose<br>your room.</h3><p>Review the room, dates, current availability and quoted rate.</p></div><div class="exp-ticket"><img th:src="@{/webjars/group8-resort/deluxe.webp}" alt="Illustrative deluxe room"><div class="exp-ticket-content"><p class="eyebrow">YOUR SELECTION</p><h4>Deluxe room</h4><p>Selected dates · 2 guests</p><div class="exp-demo-button">Continue to reservation →</div></div></div></article>
+          <article class="exp-scene exp-book-scene" data-scene><div class="exp-step-copy"><p class="exp-kicker">STEP 02</p><h3>Make it<br>yours.</h3><p>Enter your guest details and optional special request. A successful hold reserves the room for ten minutes.</p></div><div class="exp-ticket exp-ticket-content"><p class="eyebrow">ROOM HOLD · ILLUSTRATION</p><div class="exp-clock">10<span>:00</span></div><div class="exp-ticket-line"><span>Guest details</span><strong>Entered</strong></div><div class="exp-ticket-line"><span>Reservation</span><strong>Pending payment</strong></div><p class="exp-demo-note">Example only · not an active countdown</p></div></article>
+          <article class="exp-scene exp-book-scene" data-scene><div class="exp-step-copy"><p class="exp-kicker">STEP 03</p><h3>Confirm<br>with ease.</h3><p>Select Alipay or Wechat and submit the simulated payment. The server validates the quoted amount and payment method.</p></div><div class="exp-ticket exp-ticket-content"><p class="eyebrow">PAYMENT · ILLUSTRATION</p><h4>Choose a method</h4><div class="exp-pay-method"><span class="exp-pay-icon">A</span> Alipay <span>○</span></div><div class="exp-pay-method"><span class="exp-pay-icon green">W</span> Wechat <span>○</span></div><div class="exp-demo-button">Submit payment →</div><p class="exp-demo-note">Simulated payment · no real charge</p></div></article>
+          <article class="exp-scene exp-book-scene" data-scene><div class="exp-step-copy"><p class="exp-kicker">STEP 04</p><h3>You're<br>on your way.</h3><p>After a successful payment, the booking is confirmed and a receipt is available in your account.</p></div><div class="exp-ticket exp-ticket-content exp-confirm"><div class="exp-confirm-icon" aria-hidden="true">✓</div><p class="eyebrow">ILLUSTRATIVE CONFIRMATION</p><h4>Booking confirmed.</h4><p>Your reservation details and receipt appear in your account.</p><div class="exp-ticket-line"><span>Status</span><strong>CONFIRMED</strong></div></div></article>
+        </div>
+        <div class="exp-story-ui" aria-hidden="true"><span data-story-count>01 / 04</span><div class="exp-story-meter"><i></i></div><span>SCROLL ↓</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="exp-member shell" id="membership">
+    <div data-reveal><p class="eyebrow">05 / MEMBERSHIP</p><h2>More than<br><em>a stay.</em></h2><p>Active members receive 10% off room charges. A one-time CNY 99 membership fee unlocks the member rate.</p><a class="text-link" th:href="@{/customer/membership}">Discover membership →</a></div>
+    <div class="exp-member-wrap" data-reveal><div class="exp-membership-card" data-tilt><div class="exp-card-top"><span>GROUP 8 RESORT</span><span>MEMBER / 08</span></div><div class="exp-member-number">10<span>%</span><small>OFF ROOM CHARGES</small></div><div class="exp-card-bottom"><span>RESORT MEMBERSHIP</span><span>✳</span></div></div></div>
+  </section>
+  <section class="exp-service" id="service"><div class="shell exp-service-grid"><div class="exp-phone" data-reveal><div class="exp-phone-notch"></div><p class="eyebrow">RESORT ARRIVAL REMINDER</p><h3>See you soon.</h3><div class="exp-phone-image"><img th:src="@{/webjars/group8-resort/facilities.webp}" alt="Illustrative resort terrace" loading="lazy"></div><p class="exp-phone-text">Your booking details, arrival dates and front desk contact information.</p><div class="exp-ticket-line"><span>Guest request</span><strong>Under review</strong></div><p class="exp-demo-note">Illustrative message · demo mail is mocked</p></div><div data-reveal><p class="eyebrow">06 / BEFORE YOU ARRIVE</p><h2>Every detail<br><em>matters.</em></h2><p>Submit special requests with your booking and track their handling status. The system schedules arrival reminders for eligible confirmed reservations before check-in.</p><p class="exp-muted">This demonstration uses simulated mail; real delivery is not guaranteed. Requests are subject to availability.</p></div></div></section>
+  <section class="exp-staff shell" id="behind"><div class="exp-chapter-heading" data-reveal><p class="eyebrow">07 / BEHIND THE SCENES</p><h2>Thoughtful service.<br><em>Thoughtful systems.</em></h2><p>A dedicated, staff-only workspace supports the guest experience.</p></div><div class="exp-admin" data-reveal><div class="exp-admin-sidebar"><span>08 / RESORT</span><strong>Staff console</strong><span class="exp-admin-active">Room management</span><span>Booking management</span><span>Special requests</span></div><div class="exp-admin-main"><p class="eyebrow">ILLUSTRATIVE STAFF VIEW</p><h3>Room inventory</h3><div class="exp-admin-row exp-admin-head"><span>ROOM</span><span>CATEGORY</span><span>STATE</span></div><div class="exp-admin-row"><strong>101</strong><span>Standard</span><span class="exp-admin-status">Available</span></div><div class="exp-admin-row"><strong>201</strong><span>Deluxe</span><span class="exp-admin-status">Available</span></div><div class="exp-admin-row"><strong>202</strong><span>Deluxe</span><span class="exp-admin-status maintenance">Maintenance</span></div><p class="exp-demo-note">Sample data · no live customer information</p></div></div></section>
+  <section class="exp-ending" data-parallax><img class="exp-hero-image" th:src="@{/webjars/group8-resort/facilities.webp}" alt="" loading="lazy"><div class="shell" data-reveal><p class="exp-kicker">08 / YOUR NEXT ESCAPE</p><h2>The rest<br>is <em>yours.</em></h2><a class="btn btn-light-outline exp-cta" data-magnetic th:href="@{/rooms}">Book your stay <span aria-hidden="true">→</span></a><a class="exp-back" th:href="@{/home}">Return to resort home</a></div></section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

@@ -10,19 +10,20 @@
       
     </header>
     <div th:replace="~{layout :: error}"></div>
-    <div class="staff-overview">
+    <div class="staff-metrics" aria-label="Today's operational metrics"><div><span>Available today</span><strong th:text="${availableRooms}"></strong></div><div><span>Occupied today</span><strong th:text="${occupiedRooms}"></strong></div><div><span>Active holds for today</span><strong th:text="${heldRooms}"></strong></div><div><span>Pending guest requests</span><strong th:text="${pendingRequests}"></strong></div></div>
+    <p class="staff-kicker">OPERATIONS / WORKSPACE</p><div class="staff-overview">
       <article class="staff-panel staff-task">
-        <h2>Room inventory</h2>
+        <span class="task-index" aria-hidden="true">01 / INVENTORY</span><h2>Room inventory</h2>
         <p>Maintain the room catalogue, rates, capacity and availability.</p>
         <a class="text-link" th:href="@{/staff/rooms}">Manage rooms <span aria-hidden="true">→</span></a>
       </article>
       <article class="staff-panel staff-task">
-        <h2>Reservations</h2>
+        <span class="task-index" aria-hidden="true">02 / BOOKINGS</span><h2>Reservations</h2>
         <p>Find bookings by customer, stay date or confirmation status.</p>
         <a class="text-link" th:href="@{/staff/bookings}">Search bookings <span aria-hidden="true">→</span></a>
       </article>
       <article class="staff-panel staff-task">
-        <h2>Guest requests</h2>
+        <span class="task-index" aria-hidden="true">03 / SERVICE</span><h2>Guest requests</h2>
         <p>Review special requests and update their handling status.</p>
         <a class="text-link" th:href="@{/staff/requests}">Manage special requests <span aria-hidden="true">→</span></a>
       </article>

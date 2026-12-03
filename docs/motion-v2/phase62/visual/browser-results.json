@@ -1,0 +1,100 @@
+[
+  {
+    "page": "rooms",
+    "viewport": [
+      1440,
+      900
+    ],
+    "overflow": 0,
+    "errors": [],
+    "gray": "grayscale(1) brightness(0.88)"
+  },
+  {
+    "page": "rooms",
+    "viewport": [
+      390,
+      844
+    ],
+    "overflow": 0,
+    "errors": [],
+    "gray": "grayscale(1) brightness(0.88)"
+  },
+  {
+    "page": "room-details",
+    "viewport": [
+      1440,
+      900
+    ],
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "room-details",
+    "viewport": [
+      390,
+      844
+    ],
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "book",
+    "viewport": [
+      1440,
+      900
+    ],
+    "overflow": 0,
+    "errors": [],
+    "estimate": "CNY 504.00"
+  },
+  {
+    "page": "book",
+    "viewport": [
+      390,
+      844
+    ],
+    "overflow": 0,
+    "errors": [],
+    "estimate": "CNY 504.00"
+  },
+  {
+    "page": "payment",
+    "viewport": [
+      1440,
+      900
+    ],
+    "overflow": 0,
+    "errors": [],
+    "payment_selection": "Wechat",
+    "timer": "8:00"
+  },
+  {
+    "page": "payment",
+    "viewport": [
+      390,
+      844
+    ],
+    "overflow": 0,
+    "errors": [],
+    "payment_selection": "Wechat",
+    "timer": "8:00"
+  },
+  {
+    "page": "booking-details",
+    "viewport": [
+      1440,
+      900
+    ],
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "booking-details",
+    "viewport": [
+      390,
+      844
+    ],
+    "overflow": 0,
+    "errors": []
+  }
+]

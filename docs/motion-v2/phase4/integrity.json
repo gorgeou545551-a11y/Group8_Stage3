@@ -1,0 +1,20 @@
+{
+  "unchanged": 378,
+  "changed": [
+    "src/main/resources/META-INF/resources/webjars/group8-resort/phase4.css",
+    "src/main/resources/templates/problem.html",
+    "src/main/resources/templates/booking-details.html",
+    "src/main/resources/templates/room-details.html",
+    "src/main/resources/templates/staff.html",
+    "src/main/resources/templates/payment.html",
+    "src/main/resources/templates/rooms.html",
+    "src/main/resources/templates/customer.html",
+    "src/main/resources/templates/membership.html",
+    "src/main/resources/templates/register.html",
+    "src/main/resources/templates/book.html",
+    "src/main/resources/templates/login.html",
+    "src/main/resources/templates/history.html"
+  ],
+  "missing": [],
+  "original_template_bindings_retained": true
+}

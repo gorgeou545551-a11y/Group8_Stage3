@@ -1,0 +1,167 @@
+[
+  {
+    "page": "login",
+    "width": 1440,
+    "height": 900,
+    "details": {
+      "overflow": 0,
+      "heading": [
+        {
+          "text": "Sign in",
+          "clip": "none",
+          "lineHeight": "77.4144px"
+        }
+      ],
+      "chips": [],
+      "capacity": []
+    },
+    "errors": []
+  },
+  {
+    "page": "login",
+    "width": 390,
+    "height": 844,
+    "details": {
+      "overflow": 0,
+      "heading": [
+        {
+          "text": "Sign in",
+          "clip": "none",
+          "lineHeight": "50.176px"
+        }
+      ],
+      "chips": [],
+      "capacity": []
+    },
+    "errors": []
+  },
+  {
+    "page": "login",
+    "width": 320,
+    "height": 640,
+    "details": {
+      "overflow": 0,
+      "heading": [
+        {
+          "text": "Sign in",
+          "clip": "none",
+          "lineHeight": "50.176px"
+        }
+      ],
+      "chips": [],
+      "capacity": []
+    },
+    "errors": []
+  },
+  {
+    "page": "room-details",
+    "width": 1440,
+    "height": 900,
+    "details": {
+      "overflow": 0,
+      "heading": [
+        {
+          "text": "Room 101",
+          "clip": "none",
+          "lineHeight": "112.896px"
+        },
+        {
+          "text": "Make yourself at home.",
+          "clip": "none",
+          "lineHeight": "64.512px"
+        }
+      ],
+      "chips": [
+        [
+          "Wi-Fi",
+          "twin beds",
+          "private bathroom"
+        ],
+        [
+          "Wi-Fi",
+          "twin beds",
+          "private bathroom"
+        ]
+      ],
+      "capacity": [
+        "Sleeps up to 2 guests",
+        "Sleeps up to 2 guests"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "page": "room-details",
+    "width": 390,
+    "height": 844,
+    "details": {
+      "overflow": 0,
+      "heading": [
+        {
+          "text": "Room 101",
+          "clip": "none",
+          "lineHeight": "71.68px"
+        },
+        {
+          "text": "Make yourself at home.",
+          "clip": "none",
+          "lineHeight": "37.632px"
+        }
+      ],
+      "chips": [
+        [
+          "Wi-Fi",
+          "twin beds",
+          "private bathroom"
+        ],
+        [
+          "Wi-Fi",
+          "twin beds",
+          "private bathroom"
+        ]
+      ],
+      "capacity": [
+        "Sleeps up to 2 guests",
+        "Sleeps up to 2 guests"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "page": "room-details",
+    "width": 320,
+    "height": 640,
+    "details": {
+      "overflow": 0,
+      "heading": [
+        {
+          "text": "Room 101",
+          "clip": "none",
+          "lineHeight": "71.68px"
+        },
+        {
+          "text": "Make yourself at home.",
+          "clip": "none",
+          "lineHeight": "37.632px"
+        }
+      ],
+      "chips": [
+        [
+          "Wi-Fi",
+          "twin beds",
+          "private bathroom"
+        ],
+        [
+          "Wi-Fi",
+          "twin beds",
+          "private bathroom"
+        ]
+      ],
+      "capacity": [
+        "Sleeps up to 2 guests",
+        "Sleeps up to 2 guests"
+      ]
+    },
+    "errors": []
+  }
+]

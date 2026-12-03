@@ -1,0 +1,59 @@
+=== CustomerController.java ===
+14: @RequestMapping("/customer")
+29: @GetMapping
+32: return "customer";
+35: @GetMapping("/bookings")
+38: return "history";
+41: @GetMapping("/bookings/new")
+50: @PostMapping("/bookings")
+60: return "redirect:/customer/bookings/" + saved.booking().id();
+70: return "book";
+73: @GetMapping("/bookings/{id}")
+76: return "booking-details";
+79: @GetMapping("/bookings/{id}/payment")
+83: return "redirect:/customer/bookings/" + id;
+86: return "payment";
+89: @PostMapping("/bookings/{id}/payment")
+94: return "redirect:/customer/bookings/" + id;
+97: return "redirect:/customer/bookings/" + id + "/payment";
+101: @GetMapping("/membership")
+105: return "membership";
+108: @PostMapping("/membership")
+116: return "redirect:/customer/membership";
+=== PortalController.java ===
+23: @GetMapping("/")
+24: String home() { return "home"; }
+26: @GetMapping("/experience")
+27: String experience() { return "experience"; }
+29: @GetMapping("/login")
+30: String login() { return "login"; }
+32: @GetMapping("/register")
+33: String registration() { return "register"; }
+35: @PostMapping("/register")
+39: return "redirect:/login?registered";
+44: return "register";
+48: @GetMapping("/rooms")
+66: return "rooms";
+69: @GetMapping("/rooms/{id}")
+80: return "room-details";
+=== StaffController.java ===
+14: @RequestMapping("/staff")
+24: @GetMapping
+25: String dashboard() { return "staff"; }
+27: @GetMapping("/rooms")
+35: return "staff-rooms";
+38: @GetMapping("/rooms/new")
+43: @GetMapping("/rooms/{id}")
+48: @PostMapping("/rooms/{id}")
+60: return "redirect:/staff/rooms";
+67: @PostMapping("/rooms/{id}/status")
+74: return "redirect:/staff/rooms";
+77: @PostMapping("/rooms/{id}/delete")
+84: return "redirect:/staff/rooms";
+87: @GetMapping("/bookings")
+96: return "staff-bookings";
+99: @GetMapping("/requests")
+103: return "staff-requests";
+106: @PostMapping("/requests/{id}")
+109: return "redirect:/staff/requests";
+116: return "staff-room-form";

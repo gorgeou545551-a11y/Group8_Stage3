@@ -1,0 +1,224 @@
+[
+  {
+    "path": "src/main/java/group8/resort/domain/RoomOffer.java",
+    "allowed": [],
+    "target": "d9861537d9151f7549135f888081b6ccb736ca16655540540b7a67bca5b921f2",
+    "allowMissing": true
+  },
+  {
+    "path": "src/main/java/group8/resort/repository/RoomRepository.java",
+    "allowed": [
+      "c32c635394d3f519306ca718caf3e63244196bc1d9355275309129ea0dfbcb5e"
+    ],
+    "target": "f78356006aae1460bb1199639f87cda642e4a4227b6fc7b28098d4c40ca281fd",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/java/group8/resort/service/AccountService.java",
+    "allowed": [
+      "2ac123f22901c22074ce0e7dda9b7332201dc971c43103536c5e57472b21c605"
+    ],
+    "target": "7b7cbd7e2f24289157a14d9856ce96f63dda9385a09fdac3824c243095fdf901",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/java/group8/resort/service/BookingService.java",
+    "allowed": [
+      "e3db3fe3b8d917390dbaed5905279d29520489eafd9d7626d73bc92438ef80bd"
+    ],
+    "target": "9a3fc7d16b187a527cc42163963d026d583530451500f2bd3c86c4349a5fafde",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/java/group8/resort/service/RoomService.java",
+    "allowed": [
+      "01f1f474096a6a80907a5aa6240be1f840bae8a725c62227660d2467f5ea34d9"
+    ],
+    "target": "a63256319b571f4515f9ba558bef427e7d45cda5fb96e224bd92f47dc8b88dc0",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/java/group8/resort/service/StaffService.java",
+    "allowed": [
+      "ce2ee42aa94c3ab23a4dd0843444bf32929225b1e14b0e831c5e10a48cf623dc"
+    ],
+    "target": "2899c6afaaf43d9df1b92a3b41e79c11ce4e418b68a6ec611ad5176b7c299771",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/java/group8/resort/web/CustomerController.java",
+    "allowed": [
+      "eac15a797e5af60df4a622cbdd06e9518a57cbe125a5d2dc6dda6ed50e67a161"
+    ],
+    "target": "2435573a9a484ba268cd0027265c7de1aa641540da25821f0d7a97fa689316d3",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/java/group8/resort/web/PortalController.java",
+    "allowed": [
+      "e3bc39797c39295fab05c0d833bced490e560405895083a726642f33c7768ba6"
+    ],
+    "target": "18833a1037c75dd15d8c223fab3444570a3987981678f4c0a891a9ae97ed5b89",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/java/group8/resort/web/StaffController.java",
+    "allowed": [
+      "96664ae1b627bdca6c0fca71b6c6b74930d180bbf40ed276ad08b466cd875443"
+    ],
+    "target": "391232f3bf9729912aed1acb4ca317139ced0825d4f37530be0cdfa047403002",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.css",
+    "allowed": [
+      "305581e58e74b78dd56ffef3a894670232e056e888efd58521b344e79c653d7c",
+      "f5677d9081d14233150a2dd1c0fdf35db9130a9acdc340d6cf10bbfd28445284"
+    ],
+    "target": "f5677d9081d14233150a2dd1c0fdf35db9130a9acdc340d6cf10bbfd28445284",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.js",
+    "allowed": [
+      "64e5a7dca792b3c043c655251f123d5fa2c9d2a5ee88844aa54791cea5bf7ff1",
+      "d01e85ee82d82091f3b2c4b5d3716a1a0f6d423655d364ac1b21877ac01f79de"
+    ],
+    "target": "d01e85ee82d82091f3b2c4b5d3716a1a0f6d423655d364ac1b21877ac01f79de",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/phase62.css",
+    "allowed": [],
+    "target": "92364b361c83afc7a59bb4884054fbe80b3d442d365e27b579f129d57fb284b0",
+    "allowMissing": true
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/phase62.js",
+    "allowed": [],
+    "target": "a0df1b0544dd09a98e7c2d8b0c7cfc7a38ba37010b03567588bfdd291da86182",
+    "allowMissing": true
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/resort-icon.svg",
+    "allowed": [],
+    "target": "67b8f60664bf4964a7e04bfbeec7bcb54d76d281b318e3f1022f58d4c4ccc831",
+    "allowMissing": true
+  },
+  {
+    "path": "src/main/resources/templates/book.html",
+    "allowed": [
+      "744a0d63b3cf6274067ba3e5d98ef775f0d7e0d6ddbe14721d1d0df9989e0f54"
+    ],
+    "target": "29ff88d7ca12addd59a2099a7930e160b5dbe7f02121bfe6909321c5cef45904",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/booking-details.html",
+    "allowed": [
+      "fd5d611c5ba82eee7f80376eff04eb1e566a10f4b0f2966405e3352d6b10754d"
+    ],
+    "target": "6c0affa256a7c3803dd6a400c1b5d3e2048a55ae101b30d8ed07e3e0ae888807",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/customer.html",
+    "allowed": [
+      "24824631b5c69a2ba44f22c13138afff88da0b17e886147faa55a7c35bbc9647"
+    ],
+    "target": "dd4fcca858f2c6dc53861391d1dda8c63479e39d956b71de123acb5aaf3f7890",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/error/403.html",
+    "allowed": [],
+    "target": "dd622582bb0ee441d2e2e35ea0b81f3125692254cb28dccff708aff9ef43b590",
+    "allowMissing": true
+  },
+  {
+    "path": "src/main/resources/templates/error/404.html",
+    "allowed": [],
+    "target": "ab8e86c2f793b64cbdebfc77bac21e8ba874a2d553bc4d23820c79d3c456e34e",
+    "allowMissing": true
+  },
+  {
+    "path": "src/main/resources/templates/history.html",
+    "allowed": [
+      "9acd994381cbb6dfbddeac6bc8102742a55b031de35d05cfd1b75705f9b0586c"
+    ],
+    "target": "f46b3bba7cba3225a40046ff28bab783130649739e5fe86b56a20cda344dc235",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/layout.html",
+    "allowed": [
+      "85efd7782d77b186e8dff0d2ea5f45c2983d4c0b651fc79bf18ebd436e103059"
+    ],
+    "target": "5061ba874b8f1feb7039b806210dc6717852873bb1e66ff927c305520586b637",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/membership.html",
+    "allowed": [
+      "471797f4e475318d89b87307448484d6a259490274b5ddb6e6c29f6f71ece4d7"
+    ],
+    "target": "fd095f357935a4838914d7954fd5297a747805ab812710689df1febf16e37522",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/payment.html",
+    "allowed": [
+      "47924f53ec0b1cb47fb8b15788627fca7c2150e420de5365dcb899ed6a950dd1"
+    ],
+    "target": "d1198011c825eb6ab0ae135a08dc45b25f2c2e2c3e7422d69ccff3400b180524",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/problem.html",
+    "allowed": [
+      "63bcd0a39c30904e1b2ca2be03afb8fa464de46bab1eb0cb9572dee2eb17b45f"
+    ],
+    "target": "a3d9daa548d9fca62c769ae1174a0358a59377742f87ec3a8b35e79e79023c0f",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/room-details.html",
+    "allowed": [
+      "c61dd04b0acb883244e5e8a0d0f420215940d3aa7dafcb2b6fd6c4423e5ca119"
+    ],
+    "target": "84019e383b403fd22ae1c8f8afbc701c8133a07bd49d3b4facb60ee0cee62a5c",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/rooms.html",
+    "allowed": [
+      "ea6115f67575a057703c56f042ebbf3dbfd9660ba64846b6d4bd4152af5f400f"
+    ],
+    "target": "22f197753dbea3096c94684ddfced875f575eb2c2883fd18875c1ce6ec18a8c9",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/staff-requests.html",
+    "allowed": [
+      "7e814398654585a8953d1b29695d41d587273c07e030f99f1ade91ff75b17f16"
+    ],
+    "target": "3a885d8d6ee508a9a45ec5a40207509321024b962c14740cee3c98efb863010c",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/staff-rooms.html",
+    "allowed": [
+      "a5ec75fc3842b980bb41af92967d3ba3f9b0d51f92d1e0f00c4501c822460110"
+    ],
+    "target": "3ddbcaa94b5986b3e0b9f40b0a7b93d792fca9bba36734a2608c5e1e02bad7f6",
+    "allowMissing": false
+  },
+  {
+    "path": "src/main/resources/templates/staff.html",
+    "allowed": [
+      "fdb3d8371a955b928c90e98d281fcd40c004127d56617f9a71272489433afac7"
+    ],
+    "target": "47768e7b7d148ad518cb7e5a50f829b71ddf4e19608f303bd15e67bf8a85d4e5",
+    "allowMissing": false
+  }
+]

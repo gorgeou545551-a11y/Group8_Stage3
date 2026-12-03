@@ -1,0 +1,946 @@
+[
+  {
+    "file": "src/main/resources/templates/book.html",
+    "h1": [
+      "Reserve a room"
+    ],
+    "forms": [
+      {
+        "method": "POST",
+        "action": "@{/customer/bookings}",
+        "condition": null,
+        "fields": [
+          {
+            "name": "roomId",
+            "tag": "input",
+            "type": "hidden",
+            "required": false,
+            "th:value": "${room.id()}",
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "checkIn",
+            "tag": "input",
+            "type": "date",
+            "required": true,
+            "th:value": "${form.dates().checkIn()}",
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "checkOut",
+            "tag": "input",
+            "type": "date",
+            "required": true,
+            "th:value": "${form.dates().checkOut()}",
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "guestName",
+            "tag": "input",
+            "type": null,
+            "required": true,
+            "th:value": "${form.guestName()}",
+            "maxlength": "100",
+            "th:max": null
+          },
+          {
+            "name": "guestCount",
+            "tag": "input",
+            "type": "number",
+            "required": true,
+            "th:value": "${form.guestCount()}",
+            "maxlength": null,
+            "th:max": "${room.capacity()}"
+          },
+          {
+            "name": "contactEmail",
+            "tag": "input",
+            "type": "email",
+            "required": true,
+            "th:value": "${form.contactEmail()}",
+            "maxlength": "254",
+            "th:max": null
+          },
+          {
+            "name": "specialRequest",
+            "tag": "textarea",
+            "type": null,
+            "required": false,
+            "th:value": null,
+            "maxlength": "500",
+            "th:max": null
+          }
+        ],
+        "included_fragments": []
+      }
+    ],
+    "thymeleaf_links": [
+      {
+        "href": "@{/rooms/{id}(id=${room.id()},checkIn=${form.dates().checkIn()},checkOut=${form.dates().checkOut()},guests=${form.guestCount()})}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Reserve a room')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: error}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/booking-details.html",
+    "h1": [
+      "Booking details"
+    ],
+    "forms": [],
+    "thymeleaf_links": [
+      {
+        "href": "@{/customer/bookings}",
+        "if": null
+      },
+      {
+        "href": "@{/customer/bookings/{id}/payment(id=${booking.id()})}",
+        "if": "${details.payable()}"
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Booking details')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: error}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/customer.html",
+    "h1": [
+      "My account"
+    ],
+    "forms": [],
+    "thymeleaf_links": [
+      {
+        "href": "@{/customer/bookings}",
+        "if": null
+      },
+      {
+        "href": "@{/customer/membership}",
+        "if": null
+      },
+      {
+        "href": "@{/rooms}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('My account')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: error}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/experience.html",
+    "h1": [
+      "Every escape begins here."
+    ],
+    "forms": [],
+    "thymeleaf_links": [
+      {
+        "href": "@{/rooms}",
+        "if": null
+      },
+      {
+        "href": "@{/rooms}",
+        "if": null
+      },
+      {
+        "href": "@{/customer/membership}",
+        "if": null
+      },
+      {
+        "href": "@{/rooms}",
+        "if": null
+      },
+      {
+        "href": "@{/}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('The Experience')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/history.html",
+    "h1": [
+      "Booking history"
+    ],
+    "forms": [],
+    "thymeleaf_links": [
+      {
+        "href": "@{/customer}",
+        "if": null
+      },
+      {
+        "href": "@{/rooms}",
+        "if": null
+      },
+      {
+        "href": "@{/customer/bookings/{id}(id=${booking.id()})}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Booking history')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: error}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/home.html",
+    "h1": [
+      "A little closer to nature."
+    ],
+    "forms": [
+      {
+        "method": "GET",
+        "action": "@{/rooms}",
+        "condition": null,
+        "fields": [
+          {
+            "name": "checkIn",
+            "tag": "input",
+            "type": "date",
+            "required": true,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "checkOut",
+            "tag": "input",
+            "type": "date",
+            "required": true,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "type",
+            "tag": "select",
+            "type": null,
+            "required": false,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "guests",
+            "tag": "input",
+            "type": "number",
+            "required": true,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          }
+        ],
+        "included_fragments": []
+      }
+    ],
+    "thymeleaf_links": [
+      {
+        "href": "@{/experience}",
+        "if": null
+      },
+      {
+        "href": "@{/rooms}",
+        "if": null
+      },
+      {
+        "href": "@{/rooms}",
+        "if": null
+      },
+      {
+        "href": "@{/experience}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Holiday Resort Booking')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/layout.html",
+    "h1": [],
+    "forms": [
+      {
+        "method": "POST",
+        "action": "@{/logout}",
+        "condition": "${viewer != null}",
+        "fields": [],
+        "included_fragments": []
+      },
+      {
+        "method": "POST",
+        "action": "@{/logout}",
+        "condition": null,
+        "fields": [],
+        "included_fragments": []
+      }
+    ],
+    "thymeleaf_links": [
+      {
+        "href": "@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}",
+        "if": null
+      },
+      {
+        "href": "@{/style.css}",
+        "if": null
+      },
+      {
+        "href": "@{/webjars/group8-resort/motion.css}",
+        "if": null
+      },
+      {
+        "href": "@{/}",
+        "if": null
+      },
+      {
+        "href": "@{/rooms}",
+        "if": null
+      },
+      {
+        "href": "@{/experience}",
+        "if": null
+      },
+      {
+        "href": "@{/#facilities}",
+        "if": null
+      },
+      {
+        "href": "@{/customer}",
+        "if": "${viewer != null and viewer.role() == 'CUSTOMER'}"
+      },
+      {
+        "href": "@{/staff}",
+        "if": "${viewer != null and viewer.role() == 'STAFF'}"
+      },
+      {
+        "href": "@{/register}",
+        "if": "${viewer == null}"
+      },
+      {
+        "href": "@{/login}",
+        "if": "${viewer == null}"
+      },
+      {
+        "href": "@{/}",
+        "if": null
+      },
+      {
+        "href": "@{/rooms}",
+        "if": null
+      },
+      {
+        "href": "@{/experience}",
+        "if": null
+      },
+      {
+        "href": "@{/#facilities}",
+        "if": null
+      },
+      {
+        "href": "@{/staff}",
+        "if": null
+      },
+      {
+        "href": "@{/staff}",
+        "if": null
+      },
+      {
+        "href": "@{/staff/rooms}",
+        "if": null
+      },
+      {
+        "href": "@{/staff/bookings}",
+        "if": null
+      },
+      {
+        "href": "@{/staff/requests}",
+        "if": null
+      },
+      {
+        "href": "@{/}",
+        "if": null
+      }
+    ],
+    "fragments": []
+  },
+  {
+    "file": "src/main/resources/templates/login.html",
+    "h1": [
+      "Sign in"
+    ],
+    "forms": [
+      {
+        "method": "POST",
+        "action": "@{/login}",
+        "condition": null,
+        "fields": [
+          {
+            "name": "email",
+            "tag": "input",
+            "type": "email",
+            "required": true,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "password",
+            "tag": "input",
+            "type": "password",
+            "required": true,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          }
+        ],
+        "included_fragments": []
+      }
+    ],
+    "thymeleaf_links": [
+      {
+        "href": "@{/register}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Sign in')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: error}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/membership.html",
+    "h1": [
+      "Membership"
+    ],
+    "forms": [
+      {
+        "method": "POST",
+        "action": "@{/customer/membership}",
+        "condition": "${membership.active()}",
+        "fields": [
+          {
+            "name": "amount",
+            "tag": "input",
+            "type": "hidden",
+            "required": false,
+            "th:value": "${fee.toPlainString()}",
+            "maxlength": null,
+            "th:max": null
+          }
+        ],
+        "included_fragments": [
+          "~{layout :: methods}"
+        ]
+      }
+    ],
+    "thymeleaf_links": [
+      {
+        "href": "@{/customer}",
+        "if": null
+      },
+      {
+        "href": "@{/rooms}",
+        "if": "${membership.active()}"
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Membership')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: error}",
+      "~{layout :: methods}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/payment.html",
+    "h1": [
+      "Booking payment"
+    ],
+    "forms": [
+      {
+        "method": "POST",
+        "action": "@{/customer/bookings/{id}/payment(id=${booking.id()})}",
+        "condition": null,
+        "fields": [
+          {
+            "name": "amount",
+            "tag": "input",
+            "type": "hidden",
+            "required": false,
+            "th:value": "${booking.quotedTotal().toPlainString()}",
+            "maxlength": null,
+            "th:max": null
+          }
+        ],
+        "included_fragments": [
+          "~{layout :: methods}"
+        ]
+      }
+    ],
+    "thymeleaf_links": [
+      {
+        "href": "@{/customer/bookings/{id}(id=${booking.id()})}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Booking payment')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: error}",
+      "~{layout :: methods}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/problem.html",
+    "h1": [
+      "Unable to complete the request"
+    ],
+    "forms": [],
+    "thymeleaf_links": [
+      {
+        "href": "@{/}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Unable to complete the request')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: error}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/register.html",
+    "h1": [
+      "Create a customer account"
+    ],
+    "forms": [
+      {
+        "method": "POST",
+        "action": "@{/register}",
+        "condition": null,
+        "fields": [
+          {
+            "name": "name",
+            "tag": "input",
+            "type": null,
+            "required": true,
+            "th:value": "${name}",
+            "maxlength": "100",
+            "th:max": null
+          },
+          {
+            "name": "email",
+            "tag": "input",
+            "type": "email",
+            "required": true,
+            "th:value": "${email}",
+            "maxlength": "254",
+            "th:max": null
+          },
+          {
+            "name": "password",
+            "tag": "input",
+            "type": "password",
+            "required": true,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          }
+        ],
+        "included_fragments": []
+      }
+    ],
+    "thymeleaf_links": [
+      {
+        "href": "@{/login}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Create a customer account')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: error}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/room-details.html",
+    "h1": [
+      "Room details"
+    ],
+    "forms": [],
+    "thymeleaf_links": [
+      {
+        "href": "@{/rooms(checkIn=${dates.checkIn()},checkOut=${dates.checkOut()},guests=${guests})}",
+        "if": null
+      },
+      {
+        "href": "@{/customer/bookings/new(roomId=${room.id()},checkIn=${dates.checkIn()},checkOut=${dates.checkOut()},guests=${guests})}",
+        "if": "${details.availability() == 'AVAILABLE' and (viewer == null or viewer.role() == 'CUSTOMER')}"
+      },
+      {
+        "href": "@{/rooms}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Room details')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: error}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/rooms.html",
+    "h1": [
+      "Find your room."
+    ],
+    "forms": [
+      {
+        "method": "GET",
+        "action": "@{/rooms}",
+        "condition": null,
+        "fields": [
+          {
+            "name": "checkIn",
+            "tag": "input",
+            "type": "date",
+            "required": true,
+            "th:value": "${checkIn}",
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "checkOut",
+            "tag": "input",
+            "type": "date",
+            "required": true,
+            "th:value": "${checkOut}",
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "type",
+            "tag": "select",
+            "type": null,
+            "required": false,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "guests",
+            "tag": "input",
+            "type": "number",
+            "required": true,
+            "th:value": "${guests}",
+            "maxlength": null,
+            "th:max": null
+          }
+        ],
+        "included_fragments": []
+      }
+    ],
+    "thymeleaf_links": [
+      {
+        "href": "@{/rooms/{id}(id=${room.id()},checkIn=${checkIn},checkOut=${checkOut},guests=${guests})}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Rooms')}",
+      "~{layout :: siteHeader}",
+      "~{layout :: error}",
+      "~{layout :: siteFooter}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/staff-bookings.html",
+    "h1": [
+      "Booking management"
+    ],
+    "forms": [
+      {
+        "method": "GET",
+        "action": "@{/staff/bookings}",
+        "condition": null,
+        "fields": [
+          {
+            "name": "bookingId",
+            "tag": "input",
+            "type": "number",
+            "required": false,
+            "th:value": "${filter.bookingId()}",
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "customer",
+            "tag": "input",
+            "type": null,
+            "required": false,
+            "th:value": "${filter.customer()}",
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "date",
+            "tag": "input",
+            "type": "date",
+            "required": false,
+            "th:value": "${filter.date()}",
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "status",
+            "tag": "select",
+            "type": null,
+            "required": false,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          }
+        ],
+        "included_fragments": []
+      }
+    ],
+    "thymeleaf_links": [],
+    "fragments": [
+      "~{layout :: head('Booking management')}",
+      "~{layout :: staffNav('bookings')}",
+      "~{layout :: error}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/staff-requests.html",
+    "h1": [
+      "Special requests"
+    ],
+    "forms": [
+      {
+        "method": "POST",
+        "action": "@{/staff/requests/{id}(id=${request.id()})}",
+        "condition": null,
+        "fields": [
+          {
+            "name": "status",
+            "tag": "select",
+            "type": null,
+            "required": false,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          }
+        ],
+        "included_fragments": []
+      }
+    ],
+    "thymeleaf_links": [
+      {
+        "href": "@{/staff/bookings(bookingId=${request.bookingId()})}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Special requests')}",
+      "~{layout :: staffNav('requests')}",
+      "~{layout :: error}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/staff-room-form.html",
+    "h1": [
+      "Room record"
+    ],
+    "forms": [
+      {
+        "method": "POST",
+        "action": "@{/staff/rooms/{id}(id=${room.id()})}",
+        "condition": null,
+        "fields": [
+          {
+            "name": "number",
+            "tag": "input",
+            "type": null,
+            "required": true,
+            "th:value": "${room.number()}",
+            "maxlength": "30",
+            "th:max": null
+          },
+          {
+            "name": "type",
+            "tag": "select",
+            "type": null,
+            "required": true,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "nightlyRate",
+            "tag": "input",
+            "type": "number",
+            "required": true,
+            "th:value": "${room.nightlyRate()}",
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "capacity",
+            "tag": "input",
+            "type": "number",
+            "required": true,
+            "th:value": "${room.capacity()}",
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "facilities",
+            "tag": "textarea",
+            "type": null,
+            "required": false,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          },
+          {
+            "name": "status",
+            "tag": "select",
+            "type": null,
+            "required": true,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          }
+        ],
+        "included_fragments": []
+      }
+    ],
+    "thymeleaf_links": [
+      {
+        "href": "@{/staff/rooms}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Room record')}",
+      "~{layout :: staffNav('rooms')}",
+      "~{layout :: error}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/staff-rooms.html",
+    "h1": [
+      "Room management"
+    ],
+    "forms": [
+      {
+        "method": "GET",
+        "action": "@{/staff/rooms}",
+        "condition": null,
+        "fields": [
+          {
+            "name": "date",
+            "tag": "input",
+            "type": "date",
+            "required": true,
+            "th:value": "${date}",
+            "maxlength": null,
+            "th:max": null
+          }
+        ],
+        "included_fragments": []
+      },
+      {
+        "method": "POST",
+        "action": "@{/staff/rooms/{id}/status(id=${room.id()})}",
+        "condition": null,
+        "fields": [
+          {
+            "name": "status",
+            "tag": "select",
+            "type": null,
+            "required": false,
+            "th:value": null,
+            "maxlength": null,
+            "th:max": null
+          }
+        ],
+        "included_fragments": []
+      },
+      {
+        "method": "POST",
+        "action": "@{/staff/rooms/{id}/delete(id=${room.id()})}",
+        "condition": null,
+        "fields": [],
+        "included_fragments": []
+      }
+    ],
+    "thymeleaf_links": [
+      {
+        "href": "@{/staff/rooms/new}",
+        "if": null
+      },
+      {
+        "href": "@{/staff/rooms/{id}(id=${room.id()})}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Room management')}",
+      "~{layout :: staffNav('rooms')}",
+      "~{layout :: error}"
+    ]
+  },
+  {
+    "file": "src/main/resources/templates/staff.html",
+    "h1": [
+      "Staff dashboard"
+    ],
+    "forms": [],
+    "thymeleaf_links": [
+      {
+        "href": "@{/staff/rooms}",
+        "if": null
+      },
+      {
+        "href": "@{/staff/bookings}",
+        "if": null
+      },
+      {
+        "href": "@{/staff/requests}",
+        "if": null
+      }
+    ],
+    "fragments": [
+      "~{layout :: head('Staff dashboard')}",
+      "~{layout :: staffNav('overview')}",
+      "~{layout :: error}"
+    ]
+  }
+]

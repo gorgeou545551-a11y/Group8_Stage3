@@ -1,0 +1,29 @@
+{
+  "phase5b_regular_files": 493,
+  "unchanged": 490,
+  "changed": [
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion.js",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.js",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.css"
+  ],
+  "missing": [],
+  "runtime_patch_files": [
+    "src/main/resources/META-INF/resources/webjars/group8-resort/phase4.js",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/phase4.css",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion.js",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/motion-v2.js",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.css",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.js",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.html"
+  ],
+  "patch_hash_compatible": {
+    "4": true,
+    "5A": true,
+    "5B": true
+  },
+  "audit_counts": {
+    "I": 58,
+    "P": 14,
+    "O": 0
+  }
+}

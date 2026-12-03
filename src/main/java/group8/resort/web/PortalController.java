@@ -21,7 +21,13 @@ public class PortalController {
     }
 
     @GetMapping("/")
+    String entry() { return "redirect:/webjars/group8-resort/motion-v2/story-full.html"; }
+
+    @GetMapping("/home")
     String home() { return "home"; }
+
+    @GetMapping("/experience")
+    String experience() { return "experience"; }
 
     @GetMapping("/login")
     String login() { return "login"; }
@@ -44,7 +50,9 @@ public class PortalController {
 
     @GetMapping("/rooms")
     String rooms(@RequestParam(required = false) LocalDate checkIn, @RequestParam(required = false) LocalDate checkOut,
-                 @RequestParam(required = false) RoomType type, @RequestParam(defaultValue = "1") int guests, Model model) {
+                 @RequestParam(required = false) RoomType type, @RequestParam(defaultValue = "1") int guests,
+                 @RequestParam(defaultValue = "all") String availability,
+                 @RequestParam(defaultValue = "default") String sort, Model model) {
         boolean searched = checkIn != null || checkOut != null || type != null || guests != 1;
         LocalDate tomorrow = LocalDate.now(clock).plusDays(1);
         model.addAttribute("checkIn", searched ? checkIn : tomorrow);
@@ -54,9 +62,17 @@ public class PortalController {
         model.addAttribute("roomTypes", RoomType.values());
         model.addAttribute("searched", searched);
         try {
-            model.addAttribute("rooms", searched
-                ? rooms.search(new SearchCriteria(new StayDates(checkIn, checkOut), type, guests)).rooms()
-                : rooms.catalogue());
+            StayDates dates = new StayDates(searched ? checkIn : tomorrow, searched ? checkOut : tomorrow.plusDays(1));
+            var offers = rooms.offers(new SearchCriteria(dates, type, guests));
+            model.addAttribute("availableCount", offers.stream().filter(RoomOffer::available).count());
+            model.addAttribute("offerCount", offers.size());
+            model.addAttribute("nights", dates.nights());
+            model.addAttribute("availability", availability);
+            model.addAttribute("sort", sort);
+            var visible = offers.stream().filter(o -> !"available".equals(availability) || o.available());
+            if ("price".equals(sort)) visible = visible.sorted(java.util.Comparator.comparing(o -> o.room().nightlyRate()));
+            else if ("capacity".equals(sort)) visible = visible.sorted(java.util.Comparator.comparingInt(o -> o.room().capacity()));
+            model.addAttribute("offers", visible.toList());
         } catch (RuleViolation error) {
             model.addAttribute("error", error.getMessage());
         }
@@ -66,6 +82,9 @@ public class PortalController {
     @GetMapping("/rooms/{id}")
     String details(@PathVariable long id, @RequestParam(required = false) LocalDate checkIn,
                    @RequestParam(required = false) LocalDate checkOut, @RequestParam(defaultValue = "1") int guests,
+                   @RequestParam(required = false) RoomType type,
+                   @RequestParam(defaultValue = "all") String availability,
+                   @RequestParam(defaultValue = "default") String sort,
                    @AuthenticationPrincipal Principal principal, Model model) {
         if (checkIn == null && checkOut == null) {
             checkIn = LocalDate.now(clock).plusDays(1);
@@ -73,6 +92,11 @@ public class PortalController {
         }
         RoomDetails details = rooms.details(id, new StayDates(checkIn, checkOut), principal, guests);
         model.addAttribute("details", details);
+        model.addAttribute("type", type);
+        model.addAttribute("availability", availability);
+        model.addAttribute("sort", sort);
+        model.addAttribute("estimate", details.room().nightlyRate().multiply(java.math.BigDecimal.valueOf(details.dates().nights())));
+        model.addAttribute("memberEstimate", details.memberRate() == null ? null : details.room().nightlyRate().multiply(java.math.BigDecimal.valueOf(details.dates().nights())).multiply(new java.math.BigDecimal("0.90")).setScale(2, java.math.RoundingMode.HALF_UP));
         model.addAttribute("guests", guests);
         return "room-details";
     }

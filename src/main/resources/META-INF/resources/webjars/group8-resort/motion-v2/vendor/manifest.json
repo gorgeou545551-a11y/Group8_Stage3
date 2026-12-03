@@ -1,0 +1,12 @@
+{
+  "version": "3.13.0",
+  "source": "https://registry.npmjs.org/gsap/-/gsap-3.13.0.tgz",
+  "integrity": "sha512-QL7MJ2WMjm1PHWsoFrAQH/J8wUeqZvMtHO58qdekHpCfhvhSL4gSiz6vJf5EeMP0LOn3ZCprL2ki/gjED8ghVw==",
+  "license": "Standard 'no charge' license: https://gsap.com/standard-license.",
+  "files": {
+    "gsap.min.js": "96c01b81f44a3290e2b4532f55e2c9534b2adc43273a19f3756b2cb41f0fd0b6",
+    "ScrollTrigger.min.js": "308219390e5e3b84cda0c481e70caa9820883ae10bda44e6e9a149a81aac4b3f",
+    "Flip.min.js": "d2d2f30a8771f814c8002c0c868efe9810640f13a693647297cfd8430c069c79",
+    "SplitText.min.js": "5e519ea2470faa15ca4d4f27e9263e5906c07c034a9b4771164dee108136563a"
+  }
+}

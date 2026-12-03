@@ -1,0 +1,14 @@
+{
+  "original": 447,
+  "unchanged": 440,
+  "changed": [
+    "src/main/resources/META-INF/resources/webjars/group8-resort/phase4.js",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/phase4.css",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/motion-v2.js",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.css",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.js",
+    "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.html",
+    "docs/motion-v2/PHASE4_BACKLOG.md"
+  ],
+  "missing": []
+}

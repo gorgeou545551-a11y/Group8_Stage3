@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('My account')}"><title>My account</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page customer-page">
+  <section class="shell page-content">
+    <p class="eyebrow">Your stay</p><h1>My account</h1><p class="account-welcome" th:text="${'Welcome back, ' + customerName + '.'}"></p>
+    <div th:replace="~{layout :: error}"></div>
+    <div th:if="${pendingStay != null}" class="surface pending-account"><strong>Complete your reservation</strong><p th:text="${'Room ' + pendingStay.roomNumber() + ' · CNY ' + pendingStay.quotedTotal().toPlainString()}"></p><a class="text-link" th:href="@{/customer/bookings/{id}/payment(id=${pendingStay.id()})}">Continue payment →</a></div>
+    <div class="account-feature">
+      <div>
+        <h2>Your reservations</h2>
+        <p th:text="${bookingCount + ' reservation(s) · Booking history, receipts and special requests'}"></p><div th:if="${nextStay != null}"><p class="eyebrow">YOUR NEXT STAY</p><h3 th:text="${'Room ' + nextStay.roomNumber()}"></h3><p th:text="${nextStay.dates().checkIn() + ' to ' + nextStay.dates().checkOut()}"></p><a class="text-link" th:href="@{/customer/bookings/{id}(id=${nextStay.id()})}">View next stay →</a></div>
+        <a class="btn btn-light-outline" th:href="@{/customer/bookings}">Booking history and special requests</a>
+      </div>
+      <img th:src="@{/webjars/group8-resort/{file}.webp(file=${nextStay == null ? 'deluxe' : #strings.toLowerCase(nextStay.roomType().name())})}" alt="Illustrative guest room" width="1160" height="773">
+    </div>
+    <div class="account-grid">
+      <article class="surface">
+        <h2 class="form-title">Membership</h2>
+        <p class="status-chip" th:attr="data-status=${membership.active() ? 'AVAILABLE' : 'INACTIVE'}"
+           th:text="${membership.active() ? 'Membership active' : 'Membership inactive'}"></p>
+        <p th:if="${membership.active()}" th:text="${'Active since ' + membership.startDate()}"></p>
+        <p>Members receive 10% off room charges.</p>
+        <a class="text-link" th:href="@{/customer/membership}">Membership <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="surface">
+        <h2 class="form-title">Plan another stay</h2>
+        <p>Search available rooms by date and guest count.</p>
+        <a class="text-link" th:href="@{/rooms}">Search rooms <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

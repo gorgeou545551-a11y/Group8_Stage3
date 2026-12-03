@@ -1,0 +1,105 @@
+[
+  {
+    "path": "src/main/java/group8/resort/security/SecurityConfig.java",
+    "allowed": [
+      "8de734883f7954530495006f6756e9e36f871877815bbae09c8d5c4dbdf5e3d5"
+    ],
+    "target": "c5a0b538d3484775f6018865577dd18b9162c87e2361717b3d6001a6905df980"
+  },
+  {
+    "path": "src/main/java/group8/resort/web/PortalController.java",
+    "allowed": [
+      "8625ac78e9669168db12519025b785c8aec68f7133c5bbb9bf809a619aebd9a0"
+    ],
+    "target": "e3bc39797c39295fab05c0d833bced490e560405895083a726642f33c7768ba6"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/motion-v2.js",
+    "allowed": [
+      "033cbfaf007826a7643ae3d9e9fb4d605943066bb00bf90632d3971c383683af",
+      "234c6724b0fce58afc0c9205730046f997ef9f1ab30c5eb51bec4c3b1302bec8"
+    ],
+    "target": "033cbfaf007826a7643ae3d9e9fb4d605943066bb00bf90632d3971c383683af"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.css",
+    "allowed": [
+      "2ccbf17ead3947ff9211bfc7e20e540bd0dbf7b74dfa9642b7f72994707392b7",
+      "34be0245d51dab0991954f05dc3443b87d5558425ffea6e5b407b0bf4ca22fb1",
+      "79cd477b3499ca580fce792bde3aced2b9219ce1cc5180e4a1f7eddc3823e517",
+      "bfa8d7f7e921d62a829c003e8fa614a3ce5396febdf92d50c0a48bbfb6590d52"
+    ],
+    "target": "305581e58e74b78dd56ffef3a894670232e056e888efd58521b344e79c653d7c"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.html",
+    "allowed": [
+      "0866002746db483fd99162d67fb1ed7d189c5cf0509edfdf08ac021c22eeecb2",
+      "3cbc3dbf20415d3955d3bc603139107c10446be3d26f1be7ad12d22b0a54bbb1",
+      "820619c95a0802b0cf12382112deea483dd38b48e571daa868c08099b3a8f97f"
+    ],
+    "target": "9ac35095dbc323eccf5f5d1f5c4e3eba09ac7a821892c25ae1dc168a63a62413"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.js",
+    "allowed": [
+      "5d7bc295c6cc5de3d383ee501c3ca71d122d831a3361432c1fbfdb42b016fb52",
+      "eb1a00cefea094a5113d71a727517ceaedf4ba8bb95ac1f4d35d37a145aacbb7",
+      "f1cd0764e4a437e6bf90ee7160c8bf5aca3a69833444348d1a5f6edf47f49710",
+      "f77932405e214686cf483448f51a2f72ee48183214cda27cadc2eb51df465765"
+    ],
+    "target": "64e5a7dca792b3c043c655251f123d5fa2c9d2a5ee88844aa54791cea5bf7ff1"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/motion.js",
+    "allowed": [
+      "106dead2138b68e08cfc192f056240558b5576e21234faf30aa7921454a0cb3e",
+      "620e8e68a3bf082c421948d1e64e1b158af0064487e0f91e599f21cb2452e9e9"
+    ],
+    "target": "620e8e68a3bf082c421948d1e64e1b158af0064487e0f91e599f21cb2452e9e9"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/phase4.css",
+    "allowed": [
+      "5ce778f858b196b5baace02c592147c61fa040fba5a445452e6eb104c3063e91",
+      "e041749aa83728bd8fefbbd5eba47f81efc7fe7fb06f5362ebfea7a9e1a5ae36"
+    ],
+    "target": "e041749aa83728bd8fefbbd5eba47f81efc7fe7fb06f5362ebfea7a9e1a5ae36"
+  },
+  {
+    "path": "src/main/resources/META-INF/resources/webjars/group8-resort/phase4.js",
+    "allowed": [
+      "66c451ab88154a9958d1ff328543fea2bf8b677ccb67341445240ae8b4fccf72",
+      "6fb846546e3daa58815bc5b69b44fe42e25874cb9925927d0ca75796afb90762"
+    ],
+    "target": "6fb846546e3daa58815bc5b69b44fe42e25874cb9925927d0ca75796afb90762"
+  },
+  {
+    "path": "src/main/resources/templates/experience.html",
+    "allowed": [
+      "e7278d696b3ee967f6166a4da87586f015fac4917f79b002e2ac54fe0683666f"
+    ],
+    "target": "28dfbf5317dd2c9764315344c0c64ea92e0a8c7df4f76df348926e51430c4969"
+  },
+  {
+    "path": "src/main/resources/templates/layout.html",
+    "allowed": [
+      "4c4c7aa081287784039a4ea9f0b2f8eec4ba5c743646282fc6003fa091339e4f"
+    ],
+    "target": "85efd7782d77b186e8dff0d2ea5f45c2983d4c0b651fc79bf18ebd436e103059"
+  },
+  {
+    "path": "src/main/resources/templates/problem.html",
+    "allowed": [
+      "0c8ed44e09cbd1220742fd2f0d6c714c561cdf70b54c9848a68a6d6922903059"
+    ],
+    "target": "63bcd0a39c30904e1b2ca2be03afb8fa464de46bab1eb0cb9572dee2eb17b45f"
+  },
+  {
+    "path": "src/test/java/group8/resort/ResortMySqlTest.java",
+    "allowed": [
+      "bed6a003dda015b9559f99c0d81d48d1017b50464eb3222a4910783ffc58f403"
+    ],
+    "target": "78e69aa0eb3f589d1be7e7fb245d9f3c45fa54b5e7284137a42adf0cd776ff29"
+  }
+]

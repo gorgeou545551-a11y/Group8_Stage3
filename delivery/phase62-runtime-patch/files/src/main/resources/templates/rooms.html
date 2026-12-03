@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Rooms')}"><title>Rooms</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="listing-page collection-page">
+  <section class="page-banner collection-banner">
+    <div class="shell">
+      <p class="eyebrow">Rooms &amp; suites</p><h1>Find your room.</h1>
+      <p>Choose your dates and see which rooms fit your stay.</p>
+    </div>
+  </section>
+  <section class="shell search-results">
+    <div th:replace="~{layout :: error}"></div>
+    <form class="search-panel search-grid" method="get" th:action="@{/rooms}">
+      <label>Check-in (required)<input class="form-control" type="date" name="checkIn" th:value="${checkIn}" required></label>
+      <label>Check-out (required)<input class="form-control" type="date" name="checkOut" th:value="${checkOut}" required></label>
+      <div><label for="search-type">Room type</label><select id="search-type" class="form-select" name="type"><option value="">All types</option>
+        <option th:each="item : ${roomTypes}" th:value="${item}" th:text="${#strings.capitalize(#strings.toLowerCase(item.name()))}" th:selected="${item == type}"></option>
+      </select></div>
+      <label>Guests (required)<input class="form-control" type="number" name="guests" min="1" th:value="${guests}" required></label>
+      <button class="btn btn-primary" type="submit">Search</button>
+      <div class="search-secondary"><label>Availability<select class="form-select" name="availability"><option value="all" th:selected="${availability != 'available'}">All matching rooms</option><option value="available" th:selected="${availability == 'available'}">Available only</option></select></label><label>Sort by<select class="form-select" name="sort"><option value="default">Room number</option><option value="price" th:selected="${sort == 'price'}">Price: low to high</option><option value="capacity" th:selected="${sort == 'capacity'}">Capacity</option></select></label></div>
+    </form>
+    <p class="form-text search-help">Check in tomorrow or later for a stay of 1 to 30 nights.</p>
+    <div th:if="${offers != null}" class="section-heading result-heading">
+      <h2 th:text="${searched ? 'Rooms available for your stay' : 'Room catalogue'}"></h2>
+      <p th:text="${availableCount + ' available · ' + offerCount + ' matching rooms'}"></p>
+    </div>
+    <p th:if="${offers != null and offers.isEmpty()}" class="surface empty-state" role="status">No rooms match these filters. <a th:href="@{/rooms}">Reset search</a></p>
+    <div th:if="${offers != null and !offers.isEmpty()}" class="room-grid collection-results">
+      <article th:each="offer : ${offers}" th:with="room=${offer.room()}" class="room-card" th:classappend="${offer.available() ? '' : 'room-unavailable'}" th:attr="data-room-state=${offer.availability()}">
+        <img alt="" width="1160" height="773" loading="lazy"
+             th:src="@{/webjars/group8-resort/{file}.webp(file=${#strings.toLowerCase(room.type().name())})}">
+        <div class="room-card-body">
+          <p class="eyebrow" th:text="${#strings.capitalize(#strings.toLowerCase(room.type().name()))}"></p>
+          <h3><a th:href="@{/rooms/{id}(id=${room.id()},checkIn=${checkIn},checkOut=${checkOut},guests=${guests},type=${type},availability=${availability},sort=${sort})}" th:text="${'Room ' + room.number()}"></a></h3>
+          <span class="status-chip room-state" th:attr="data-status=${offer.availability()}" th:text="${#strings.replace(offer.availability(),'_',' ')}"></span>
+          <p class="room-facilities" th:text="${room.facilities()}"></p>
+          <div class="room-card-meta"><span th:text="${'Up to ' + room.capacity() + (room.capacity() == 1 ? ' guest' : ' guests')}"></span>
+            <span><strong th:text="${'CNY ' + room.nightlyRate().toPlainString()}"></strong> / night</span></div>
+          <p class="estimate-line" th:text="${nights + ' night(s) · Est. CNY ' + #numbers.formatDecimal(room.nightlyRate() * nights,1,2)}"></p>
+          <p th:unless="${offer.available()}" class="unavailable-note">Not bookable for the selected dates. View details or change dates.</p>
+          <a class="text-link room-discover" th:href="@{/rooms/{id}(id=${room.id()},checkIn=${checkIn},checkOut=${checkOut},guests=${guests},type=${type},availability=${availability},sort=${sort})}">Explore room <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+    <p th:if="${offers != null and !offers.isEmpty()}" class="image-note">Room category images are illustrative.</p>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

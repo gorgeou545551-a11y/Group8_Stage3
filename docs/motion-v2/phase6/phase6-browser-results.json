@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "name": "desktop autoplay and user takeover",
+      "status": "PASS",
+      "details": {
+        "autoFirstScroll": 149,
+        "wheelDownUpAndKey": "paused"
+      }
+    },
+    {
+      "name": "footer 1440x900",
+      "status": "PASS",
+      "details": {
+        "overflow": 0,
+        "groups": [
+          2448,
+          2448
+        ],
+        "track": 4896,
+        "animation": "running",
+        "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 11%, rgb(0, 0, 0) 85%, rgba(0, 0, 0, 0) 100%)",
+        "cardH": 288,
+        "titleH": 246,
+        "cardOverflow": false,
+        "label": "POSTCARDS FROM A STAY\n\nAI-generated fictional guest comments \u00b7 not actual reviews\nPause"
+      }
+    },
+    {
+      "name": "footer 1920x1080",
+      "status": "PASS",
+      "details": {
+        "overflow": 0,
+        "groups": [
+          2624,
+          2624
+        ],
+        "track": 5248,
+        "animation": "running",
+        "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 11%, rgb(0, 0, 0) 85%, rgba(0, 0, 0, 0) 100%)",
+        "cardH": 305,
+        "titleH": 276,
+        "cardOverflow": false,
+        "label": "POSTCARDS FROM A STAY\n\nAI-generated fictional guest comments \u00b7 not actual reviews\nPause"
+      }
+    },
+    {
+      "name": "footer 1366x768",
+      "status": "PASS",
+      "details": {
+        "overflow": 0,
+        "groups": [
+          2330,
+          2330
+        ],
+        "track": 4659,
+        "animation": "running",
+        "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 11%, rgb(0, 0, 0) 85%, rgba(0, 0, 0, 0) 100%)",
+        "cardH": 273,
+        "titleH": 234,
+        "cardOverflow": false,
+        "label": "POSTCARDS FROM A STAY\n\nAI-generated fictional guest comments \u00b7 not actual reviews\nPause"
+      }
+    },
+    {
+      "name": "footer 390x844",
+      "status": "PASS",
+      "details": {
+        "overflow": 0,
+        "groups": [
+          2104,
+          2104
+        ],
+        "track": 4208,
+        "animation": "running",
+        "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 11%, rgb(0, 0, 0) 85%, rgba(0, 0, 0, 0) 100%)",
+        "cardH": 225,
+        "titleH": 133,
+        "cardOverflow": false,
+        "label": "POSTCARDS FROM A STAY\n\nAI-generated fictional guest comments \u00b7 not actual reviews\nPause"
+      }
+    },
+    {
+      "name": "footer 320x640",
+      "status": "PASS",
+      "details": {
+        "overflow": 0,
+        "groups": [
+          2104,
+          2104
+        ],
+        "track": 4208,
+        "animation": "running",
+        "mask": "linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 11%, rgb(0, 0, 0) 85%, rgba(0, 0, 0, 0) 100%)",
+        "cardH": 225,
+        "titleH": 133,
+        "cardOverflow": false,
+        "label": "POSTCARDS FROM A STAY\n\nAI-generated fictional guest comments \u00b7 not actual reviews\nPause"
+      }
+    },
+    {
+      "name": "reduced motion",
+      "status": "PASS",
+      "details": "autoplay off; static scrollable review list"
+    },
+    {
+      "name": "disabled JavaScript",
+      "status": "PASS",
+      "details": "11 chapters and 8 original cards"
+    },
+    {
+      "name": "completion and replay",
+      "status": "PASS",
+      "details": "auto stops at bottom; replay restarts"
+    }
+  ],
+  "pageErrors": []
+}

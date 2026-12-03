@@ -1,0 +1,1 @@
+Phase 6.2 -> 6.2.1. Stop the website first. Run apply-phase621.ps1 -ProjectRoot <existing project path>. Only six front-end files are updated. Rebuild with mvn clean -DskipTests package, then use existing start-resort.ps1. No database changes.
