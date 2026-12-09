@@ -15,10 +15,13 @@
     <div th:unless="${bookings.isEmpty()}" class="history-list">
       <article th:each="booking : ${bookings}" class="surface history-item" th:attr="data-booking-status=${booking.status().name() == 'PENDING_PAYMENT' and !booking.holdUntil().isAfter(serverNow) ? 'EXPIRED' : booking.status().name()}">
         <img class="history-photo" th:src="@{/webjars/group8-resort/{file}.webp(file=${#strings.toLowerCase(booking.roomType().name())})}" width="1160" height="773" alt="Illustrative room interior">
-        <div><p class="eyebrow" th:text="${'Room ' + booking.roomNumber()}"></p>
+        <div><p class="eyebrow" th:text="${bookingRooms.get(booking.id()).size() == 1 ? 'Room ' + booking.roomNumber() : bookingRooms.get(booking.id()).size() + ' rooms'}"></p>
           <h2 class="form-title"><a th:href="@{/customer/bookings/{id}(id=${booking.id()})}" th:text="${'#' + booking.id()}"></a></h2></div>
         <div><span class="mini-label">Stay</span><p th:text="${booking.dates().checkIn() + ' to ' + booking.dates().checkOut()}"></p></div>
         <div><span class="mini-label">Total</span><p th:text="${'CNY ' + booking.quotedTotal().toPlainString()}"></p></div>
+        <ul th:if="${bookingRooms.get(booking.id()).size() > 1}" class="booking-unit-list">
+          <li th:each="unit : ${bookingRooms.get(booking.id())}" th:text="${'Room ' + unit.number() + ' · ' + unit.guestCount() + ' guest(s)'}"></li>
+        </ul>
         <div><span class="status-chip" th:attr="data-status=${booking.status().name() == 'PENDING_PAYMENT' and !booking.holdUntil().isAfter(serverNow) ? 'EXPIRED' : booking.status().name()}" th:text="${booking.status().name() == 'PENDING_PAYMENT' and !booking.holdUntil().isAfter(serverNow) ? 'Hold elapsed' : booking.status()}"></span><a th:if="${booking.status().name() == 'PENDING_PAYMENT' and booking.holdUntil().isAfter(serverNow)}" class="text-link" th:href="@{/customer/bookings/{id}/payment(id=${booking.id()})}">Continue payment →</a><a th:if="${booking.status().name() == 'EXPIRED' or (booking.status().name() == 'PENDING_PAYMENT' and !booking.holdUntil().isAfter(serverNow))}" class="text-link" th:href="@{/rooms}">Search again →</a></div>
       </article>
     </div>

@@ -45,7 +45,9 @@ public class CustomerController {
 
     @GetMapping("/bookings")
     String history(@AuthenticationPrincipal Principal user, Model model) {
-        model.addAttribute("bookings", bookings.history(user.id()));
+        var history = bookings.history(user.id());
+        model.addAttribute("bookings", history);
+        model.addAttribute("bookingRooms", bookings.roomsFor(history));
         model.addAttribute("serverNow", bookings.now());
         return "history";
     }

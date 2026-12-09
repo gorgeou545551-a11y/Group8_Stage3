@@ -4,6 +4,7 @@ import group8.resort.domain.*;
 import group8.resort.repository.*;
 import java.time.*;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -31,6 +32,26 @@ public class StaffService {
 
     public List<RoomOffer> roomStates(LocalDate date) {
         return rooms.offers(new SearchCriteria(new StayDates(date, date.plusDays(1)), null, 1), clock.instant());
+    }
+
+    public record DailyInventory(LocalDate date, long available, long held, long occupied, long offline) {
+        public long reserved() { return held + occupied; }
+        public long total() { return reserved() + available + offline; }
+    }
+
+    public List<DailyInventory> inventory(LocalDate first) {
+        var now = clock.instant();
+        return first.datesUntil(first.plusDays(7)).map(date -> {
+            var states = rooms.offers(new SearchCriteria(new StayDates(date, date.plusDays(1)), null, 1), now);
+            long available = states.stream().filter(RoomOffer::available).count();
+            long held = states.stream().filter(o -> "HELD".equals(o.availability())).count();
+            long occupied = states.stream().filter(o -> "OCCUPIED".equals(o.availability())).count();
+            return new DailyInventory(date, available, held, occupied, states.size() - available - held - occupied);
+        }).toList();
+    }
+
+    public Map<Integer, List<BookingRoom>> bookingRooms(BookingList orders) {
+        return bookings.roomsFor(orders.bookings().stream().map(BookingSummary::booking).toList());
     }
 
     public java.util.Set<Long> occupiedRooms(LocalDate date) { return bookings.occupiedRooms(date); }

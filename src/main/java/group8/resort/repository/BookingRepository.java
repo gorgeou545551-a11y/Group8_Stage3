@@ -17,7 +17,7 @@ public class BookingRepository extends JdbcRepository {
         new StayDates(r.getObject("check_in", LocalDate.class), r.getObject("check_out", LocalDate.class)),
         r.getString("guest_name"), r.getInt("guest_count"), r.getString("contact_email"), r.getBigDecimal("quoted_total"),
         instant(r,"hold_until"), BookingStatus.valueOf(r.getString("status")), r.getString("room_number_snapshot"),
-        RoomType.valueOf(r.getString("room_type_snapshot")), r.getBigDecimal("rate_snapshot"));
+        RoomType.valueOf(r.getString("room_type_snapshot")), r.getBigDecimal("rate_snapshot"), r.getString("contact_phone"));
 
     public BookingRepository(JdbcTemplate sql) { super(sql); }
 
@@ -63,10 +63,6 @@ public class BookingRepository extends JdbcRepository {
 
     public Optional<Booking> findRequest(long customer, UUID token) {
         return one("SELECT * FROM booking WHERE customer_id=? AND request_token=?", BOOKING, customer, token.toString());
-    }
-
-    public String contactPhone(int bookingId) {
-        return sql.queryForObject("SELECT contact_phone FROM booking WHERE booking_id=?", String.class, bookingId);
     }
 
     public Optional<BigDecimal> findQuotedTotalById(int id) {

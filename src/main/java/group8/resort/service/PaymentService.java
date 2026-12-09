@@ -47,7 +47,7 @@ public class PaymentService {
             && bookings.recheckAvailability(bookingId, now),
             "The room is no longer available for this stay.");
         BigDecimal submitted = Rules.money(amount);
-        Payment payment = new Payment(bookingId, bookingId, submitted.doubleValue(), method);
+        Payment payment = new Payment(bookingId, bookingId, submitted, method);
         Rules.require(payment.processPayment(), "The simulated payment failed. You can retry before the hold expires.");
         Instant paidAt = clock.instant();
         Rules.require(booking.holdUntil().isAfter(paidAt), "The booking hold has expired.");

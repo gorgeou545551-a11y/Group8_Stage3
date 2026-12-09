@@ -24,11 +24,13 @@
       <div class="table-panel-heading"><h2>Reservations</h2><span th:text="${bookings.size() + (bookings.size() == 1 ? ' booking' : ' bookings')}"></span></div>
       <div class="table-responsive admin-scroll" role="region" aria-label="Reservations table" tabindex="0">
         <table class="table align-middle admin-table bookings-table">
-          <thead><tr><th scope="col">ID</th><th scope="col">Customer</th><th scope="col">Room</th><th scope="col">Check-in</th><th scope="col">Check-out</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+          <thead><tr><th scope="col">ID</th><th scope="col">Customer</th><th scope="col">Rooms and guests</th><th scope="col">Check-in</th><th scope="col">Check-out</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
           <tbody><tr th:each="row : ${bookings}" th:with="booking=${row.booking()}">
             <th scope="row" th:text="${booking.id()}"></th>
             <td><strong th:text="${row.customerName()}"></strong><span class="cell-secondary" th:text="${row.customerEmail()}"></span></td>
-            <td th:text="${booking.roomNumber()}"></td><td class="tabular" th:text="${booking.dates().checkIn()}"></td>
+            <td><ul class="booking-unit-list"><li th:each="unit : ${bookingRooms.get(booking.id())}"
+              th:text="${unit.number() + ' · ' + unit.guestName() + ' · ' + unit.guestCount() + ' guest(s)'}"></li></ul>
+              <small th:if="${booking.contactPhone() != null}" th:text="${booking.contactPhone()}"></small></td><td class="tabular" th:text="${booking.dates().checkIn()}"></td>
             <td class="tabular" th:text="${booking.dates().checkOut()}"></td><td class="tabular" th:text="${'CNY ' + booking.quotedTotal().toPlainString()}"></td>
             <td><span class="status-chip" th:attr="data-status=${booking.status()}" th:text="${#strings.replace(booking.status().name(),'_',' ')}"></span></td>
           </tr></tbody>

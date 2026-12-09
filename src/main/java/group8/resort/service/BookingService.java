@@ -107,7 +107,7 @@ public class BookingService {
         var receipt = payments.findSuccess(id).map(PaymentRecord::receipt).orElse(null);
         return new BookingDetails(booking, receipt, requests.findByBooking(id).orElse(null),
             booking.status() == BookingStatus.PENDING_PAYMENT && booking.holdUntil().isAfter(clock.instant()),
-            bookings.rooms(id), bookings.contactPhone(id));
+            bookings.rooms(id), booking.contactPhone());
     }
 
     public Map<Integer, List<BookingRoom>> roomsFor(List<Booking> orders) { return bookings.roomsFor(orders); }

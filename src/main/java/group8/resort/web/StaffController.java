@@ -37,9 +37,13 @@ public class StaffController {
         model.addAttribute("date", selected);
         var rooms = staff.rooms();
         model.addAttribute("rooms", rooms);
-        Set<Long> occupied = staff.occupiedRooms(selected);
-        model.addAttribute("occupied", occupied);
-        model.addAttribute("roomStates", staff.roomStates(selected));
+        var states = staff.roomStates(selected);
+        model.addAttribute("roomStates", states);
+        model.addAttribute("stateByRoom", states.stream().collect(
+            java.util.stream.Collectors.toMap(o -> o.room().id(), RoomOffer::availability)));
+        var inventory = staff.inventory(selected);
+        model.addAttribute("inventory", inventory);
+        model.addAttribute("peakReserved", inventory.stream().mapToLong(StaffService.DailyInventory::reserved).max().orElse(0));
         return "staff-rooms";
     }
 
@@ -108,7 +112,9 @@ public class StaffController {
             date, status);
         model.addAttribute("filter", filter);
         model.addAttribute("statuses", BookingStatus.values());
-        model.addAttribute("bookings", staff.searchBookings(filter).bookings());
+        var orders = staff.searchBookings(filter);
+        model.addAttribute("bookings", orders.bookings());
+        model.addAttribute("bookingRooms", staff.bookingRooms(orders));
         return "staff-bookings";
     }
 

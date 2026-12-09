@@ -191,6 +191,49 @@ class ResortMySqlTest {
         }
     }
 
+    @Test
+    void groupQuoteLockAndStaffPagesShareConfirmedAssignments() throws Exception {
+        Room second = additionalRoom(RoomType.FAMILY, 4);
+        memberships.join(customer.id(), new BigDecimal("99.00"), "Wechat");
+        var held = bookings.createGroup(customer.id(), group(DATES, UUID.randomUUID(),
+            new GroupBookingRequest.GuestRoom(room.id(), "Jin", 2),
+            new GroupBookingRequest.GuestRoom(second.id(), "Mai", 4)));
+        assertThat(held.memberSavings()).isEqualByComparingTo("66.00");
+        assertThat(held.booking().quotedTotal()).isEqualByComparingTo("594.00");
+        asStaff();
+        staff.editRoom(new RoomCommand(second.id(), second.number(), second.type(), new BigDecimal("250.00"),
+            second.capacity(), second.facilities(), second.status()));
+        assertThatThrownBy(() -> staff.editRoom(new RoomCommand(second.id(), second.number(), second.type(),
+            second.nightlyRate(), 3, second.facilities(), second.status()))).isInstanceOf(RuleViolation.class);
+        assertThat(staff.inventory(ARRIVAL)).first().satisfies(day -> assertThat(day.held()).isEqualTo(2));
+        clearSecurity();
+        assertThatThrownBy(() -> payments.pay(customer.id(), held.booking().id(), new BigDecimal("666.00"), "Alipay"))
+            .isInstanceOf(IllegalArgumentException.class);
+        payments.pay(customer.id(), held.booking().id(), held.booking().quotedTotal(), "Alipay");
+        MockHttpSession staffSession = signIn("staff@example.test");
+        mvc.perform(get("/staff/bookings").session(staffSession))
+            .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("202 · Mai · 4 guest(s)")));
+        mvc.perform(get("/staff/rooms").session(staffSession).param("date", ARRIVAL.toString()))
+            .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Peak rooms reserved: 2")));
+        var session = signIn(customer.email());
+        mvc.perform(get("/customer/bookings").session(session))
+            .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("2 rooms")));
+        mvc.perform(get("/customer/bookings/" + held.booking().id()).session(session))
+            .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Mai · 4 guest(s)")));
+    }
+
+    @Test
+    void dailyPeakDoesNotInventAUnitAvailableForTheWholeStay() {
+        Room second = additionalRoom(RoomType.STANDARD, 2);
+        var firstNight = new StayDates(ARRIVAL, ARRIVAL.plusDays(1));
+        var secondNight = new StayDates(ARRIVAL.plusDays(1), ARRIVAL.plusDays(2));
+        bookings.create(customer.id(), new BookingRequest(room.id(), firstNight, "Jin", 2, customer.email(), ""));
+        bookings.create(other.id(), new BookingRequest(second.id(), secondNight, "Other", 2, other.email(), ""));
+        assertThat(rooms.search(new SearchCriteria(DATES, RoomType.STANDARD, 1)).rooms()).isEmpty();
+        asStaff();
+        assertThat(staff.inventory(ARRIVAL).stream().mapToLong(StaffService.DailyInventory::reserved).max()).hasValue(1);
+    }
+
     private boolean reserveAfter(CountDownLatch start, Runnable action) throws InterruptedException {
         start.await();
         try {

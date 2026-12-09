@@ -14,6 +14,21 @@
       <label>Occupancy date<input class="form-control" type="date" name="date" th:value="${date}" required></label>
       <button class="btn btn-outline-primary">Show occupancy</button>
     </form>
+    <section class="staff-panel" aria-labelledby="daily-inventory-heading">
+      <div class="table-panel-heading"><h2 id="daily-inventory-heading">Seven-day inventory</h2>
+        <span th:text="${'Peak rooms reserved: ' + peakReserved}"></span></div>
+      <div class="table-responsive admin-scroll" role="region" aria-label="Seven-day inventory table" tabindex="0">
+        <table class="table align-middle admin-table">
+          <thead><tr><th scope="col">Date</th><th scope="col">Total</th><th scope="col">Available</th>
+            <th scope="col">Held</th><th scope="col">Occupied</th><th scope="col">Offline</th></tr></thead>
+          <tbody><tr th:each="day : ${inventory}">
+            <th scope="row" th:text="${day.date()}"></th><td th:text="${day.total()}"></td>
+            <td th:text="${day.available()}"></td><td th:text="${day.held()}"></td>
+            <td th:text="${day.occupied()}"></td><td th:text="${day.offline()}"></td>
+          </tr></tbody>
+        </table>
+      </div>
+    </section>
     <section class="staff-panel occupancy-board" th:unless="${rooms.isEmpty()}"><h2>Room state overview</h2><p>For the selected date. Manual restrictions are shown before booking occupancy.</p><div class="occupancy-grid"><a th:each="offer : ${roomStates}" th:href="@{/staff/rooms/{id}(id=${offer.room().id()})}" th:attr="data-status=${offer.availability()}" data-room-editor-link><strong th:text="${offer.room().number()}"></strong><span th:text="${#strings.replace(offer.availability(),'_',' ')}"></span></a></div></section>
     <p th:if="${rooms.isEmpty()}" class="staff-panel empty-state">No rooms in the catalogue.</p>
     <div th:unless="${rooms.isEmpty()}" class="staff-panel table-panel">
@@ -26,8 +41,8 @@
           <tbody><tr th:each="room : ${rooms}">
             <th scope="row" th:text="${room.number()}"></th><td th:text="${#strings.capitalize(#strings.toLowerCase(room.type().name()))}"></td>
             <td class="tabular" th:text="${'CNY ' + room.nightlyRate().toPlainString()}"></td><td th:text="${room.capacity()}"></td>
-            <td><span class="status-chip" th:attr="data-status=${occupied.contains(room.id()) ? 'OCCUPIED' : 'AVAILABLE'}"
-                  th:text="${occupied.contains(room.id()) ? 'OCCUPIED' : 'Unoccupied'}"></span></td>
+            <td><span class="status-chip" th:attr="data-status=${stateByRoom.get(room.id())}"
+                  th:text="${#strings.replace(stateByRoom.get(room.id()), '_', ' ')}"></span></td>
             <td><form class="table-form" method="post" th:action="@{/staff/rooms/{id}/status(id=${room.id()})}">
               <label class="visually-hidden" th:for="${'room-status-' + room.id()}" th:text="${'Status for room ' + room.number()}"></label>
               <select class="form-select form-select-sm" name="status" th:id="${'room-status-' + room.id()}">
