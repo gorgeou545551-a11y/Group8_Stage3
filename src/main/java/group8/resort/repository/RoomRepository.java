@@ -34,7 +34,7 @@ public class RoomRepository extends JdbcRepository {
             WHERE r.deleted=FALSE AND r.status='AVAILABLE' AND r.capacity>=?
               AND (? IS NULL OR r.room_type=?)
               AND NOT EXISTS (
-                SELECT 1 FROM booking b WHERE b.room_id=r.room_id
+                SELECT 1 FROM booking_room_all br JOIN booking b ON b.booking_id=br.booking_id WHERE br.room_id=r.room_id
                   AND b.check_in<? AND b.check_out>? AND
             """ + BookingRepository.ACTIVE + ") ORDER BY r.room_number",
             ROOM, criteria.guestCount(), type, type, criteria.dates().checkOut(), criteria.dates().checkIn(), utc(now)));
@@ -45,9 +45,9 @@ public class RoomRepository extends JdbcRepository {
         return sql.query("""
             SELECT r.*, CASE
               WHEN r.status <> 'AVAILABLE' THEN r.status
-              WHEN EXISTS (SELECT 1 FROM booking b WHERE b.room_id=r.room_id
+              WHEN EXISTS (SELECT 1 FROM booking_room_all br JOIN booking b ON b.booking_id=br.booking_id WHERE br.room_id=r.room_id
                   AND b.check_in<? AND b.check_out>? AND b.status='CONFIRMED') THEN 'OCCUPIED'
-              WHEN EXISTS (SELECT 1 FROM booking b WHERE b.room_id=r.room_id
+              WHEN EXISTS (SELECT 1 FROM booking_room_all br JOIN booking b ON b.booking_id=br.booking_id WHERE br.room_id=r.room_id
                   AND b.check_in<? AND b.check_out>? AND b.status='PENDING_PAYMENT' AND b.hold_until>?) THEN 'HELD'
               ELSE 'AVAILABLE' END AS availability
             FROM room r WHERE r.deleted=FALSE AND r.capacity>=? AND (? IS NULL OR r.room_type=?)

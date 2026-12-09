@@ -85,6 +85,98 @@ class ResortMySqlTest {
             RoomStatus.AVAILABLE,false));
     }
 
+    private Room additionalRoom(RoomType type, int capacity) {
+        return roomRows.save(new Room(0, "202", type, new BigDecimal("210.00"), capacity,
+            "Wi-Fi", RoomStatus.AVAILABLE, false));
+    }
+
+    private GroupBookingRequest group(StayDates dates, UUID key, GroupBookingRequest.GuestRoom... selections) {
+        return new GroupBookingRequest(dates, List.of(selections), "jin@example.test", "+86 123 456 7890", "", key);
+    }
+
+    @Test
+    void groupHoldTracksBothRoomsAndUsesHalfOpenDates() {
+        var groupDates = new StayDates(ARRIVAL.plusDays(1), ARRIVAL.plusDays(3));
+        Room second = additionalRoom(RoomType.FAMILY, 5);
+        var request = group(groupDates, UUID.randomUUID(), new GroupBookingRequest.GuestRoom(room.id(), "Jin", 2),
+            new GroupBookingRequest.GuestRoom(second.id(), "Mai", 4));
+        var held = bookings.createGroup(customer.id(), request);
+        assertThat(held.booking().quotedTotal()).isEqualByComparingTo("660.00");
+        assertThat(held.rooms()).extracting(BookingRoom::guestCount).containsExactly(2, 4);
+        assertThat(bookings.view(customer.id(), held.booking().id()).contactPhone()).isEqualTo("+86 123 456 7890");
+        assertThat(bookings.createGroup(customer.id(), request).booking().id()).isEqualTo(held.booking().id());
+        assertThat(count("booking")).isEqualTo(1);
+        assertThat(rooms.offers(new SearchCriteria(groupDates, null, 1))).extracting(RoomOffer::availability)
+            .containsExactly("HELD", "HELD");
+        assertThatThrownBy(() -> bookings.create(other.id(),
+            new BookingRequest(second.id(), groupDates, "Other", 1, other.email(), ""))).isInstanceOf(RuleViolation.class);
+        var next = new StayDates(groupDates.checkOut(), groupDates.checkOut().plusDays(1));
+        assertThat(rooms.search(new SearchCriteria(next, null, 1)).rooms()).hasSize(2);
+        time.set(START.plusSeconds(600));
+        assertThat(rooms.search(new SearchCriteria(groupDates, null, 1)).rooms()).hasSize(2);
+        assertThat(bookings.expireDueHolds(time.get())).isEqualTo(1);
+    }
+
+    @Test
+    void groupReservationRejectsCapacityAndDuplicateUnitsWithoutWriting() {
+        Room second = additionalRoom(RoomType.FAMILY, 4);
+        var first = new GroupBookingRequest.GuestRoom(room.id(), "Jin", 2);
+        assertThatThrownBy(() -> bookings.createGroup(customer.id(), group(DATES, UUID.randomUUID(), first, first)))
+            .isInstanceOf(RuleViolation.class);
+        assertThatThrownBy(() -> bookings.createGroup(customer.id(), group(DATES, UUID.randomUUID(), first,
+            new GroupBookingRequest.GuestRoom(second.id(), "Mai", 5)))).isInstanceOf(RuleViolation.class);
+        assertThat(count("booking")).isZero();
+        assertThat(count("booking_extra_room")).isZero();
+    }
+
+    @Test
+    void groupPaymentFailureKeepsBothRoomsHeldThenRetryConfirmsOnce() {
+        Room second = additionalRoom(RoomType.DELUXE, 2);
+        var held = bookings.createGroup(customer.id(), group(DATES, UUID.randomUUID(),
+            new GroupBookingRequest.GuestRoom(room.id(), "Jin", 2),
+            new GroupBookingRequest.GuestRoom(second.id(), "Mai", 2))).booking();
+        when(simulator.process("Alipay")).thenReturn(false, true);
+        assertThatThrownBy(() -> payments.pay(customer.id(), held.id(), held.quotedTotal(), "Alipay"))
+            .isInstanceOf(RuleViolation.class);
+        assertThat(count("payment")).isZero();
+        assertThat(rooms.search(new SearchCriteria(DATES, null, 1)).rooms()).isEmpty();
+        var paid = payments.pay(customer.id(), held.id(), held.quotedTotal(), "Alipay");
+        assertThat(payments.pay(customer.id(), held.id(), held.quotedTotal(), "Alipay")).isEqualTo(paid);
+        assertThat(count("payment")).isEqualTo(1);
+        assertThat(bookingRows.occupiedRooms(DATES.checkIn())).containsExactlyInAnyOrder(room.id(), second.id());
+        assertThat(bookingRows.occupiedRooms(DATES.checkOut())).isEmpty();
+    }
+
+    @Test
+    void groupAndSingleCompetingForLastUnitCannotOversell() throws Exception {
+        Room second = additionalRoom(RoomType.DELUXE, 2);
+        var group = group(DATES, UUID.randomUUID(), new GroupBookingRequest.GuestRoom(room.id(), "Jin", 2),
+            new GroupBookingRequest.GuestRoom(second.id(), "Mai", 2));
+        var single = new BookingRequest(second.id(), DATES, "Other", 2, other.email(), "");
+        var workers = Executors.newFixedThreadPool(2);
+        var start = new CountDownLatch(1);
+        try {
+            var left = workers.submit(() -> reserveAfter(start, () -> bookings.createGroup(customer.id(), group)));
+            var right = workers.submit(() -> reserveAfter(start, () -> bookings.create(other.id(), single)));
+            start.countDown();
+            assertThat(List.of(left.get(5, TimeUnit.SECONDS), right.get(5, TimeUnit.SECONDS)))
+                .containsExactlyInAnyOrder(true, false);
+            assertThat(count("booking")).isEqualTo(1);
+        } finally {
+            workers.shutdownNow();
+        }
+    }
+
+    private boolean reserveAfter(CountDownLatch start, Runnable action) throws InterruptedException {
+        start.await();
+        try {
+            action.run();
+            return true;
+        } catch (RuleViolation conflict) {
+            return false;
+        }
+    }
+
     @AfterEach
     void clearSecurity() { SecurityContextHolder.clearContext(); }
 

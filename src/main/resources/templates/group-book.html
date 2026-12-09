@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Reserve multiple rooms')}"><title>Reserve multiple rooms</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page checkout-page">
+  <section class="shell page-content">
+    <a class="back-link" th:href="@{/rooms(checkIn=${dates.checkIn()},checkOut=${dates.checkOut()})}">← Change dates</a>
+    <p class="eyebrow">Reservation</p>
+    <h1>Reserve multiple rooms</h1>
+    <p th:text="${dates.checkIn() + ' to ' + dates.checkOut()}"></p>
+    <div th:replace="~{layout :: error}"></div>
+    <p th:if="${choices.isEmpty()}">No rooms are available for these dates.</p>
+    <form th:unless="${choices.isEmpty()}" class="surface stack" method="post" th:action="@{/customer/bookings/group}">
+      <input type="hidden" name="checkIn" th:value="${dates.checkIn()}">
+      <input type="hidden" name="checkOut" th:value="${dates.checkOut()}">
+      <input type="hidden" name="requestToken" th:value="${requestToken}">
+      <p>Select up to 20 rooms. Enter a guest name and guest count for each selection.</p>
+      <fieldset class="surface" th:each="room : ${choices}">
+        <legend class="form-title" th:text="${'Room ' + room.number()}"></legend>
+        <label>
+          <input class="form-check-input" type="checkbox" name="selectedRoom" th:value="${room.id()}"
+                 th:checked="${selected.contains(room.id())}">
+          Select this room
+        </label>
+        <p th:text="${room.type() + ' · Up to ' + room.capacity() + ' guests · CNY ' + room.nightlyRate() + ' / night'}"></p>
+        <div class="field-pair">
+          <label>Guest name<input class="form-control" th:name="${'guestName-' + room.id()}" maxlength="100"
+            th:value="${fields.getFirst('guestName-' + room.id())}"></label>
+          <label>Guest count<input class="form-control" type="number" min="1" th:max="${room.capacity()}"
+            th:name="${'guestCount-' + room.id()}"
+            th:value="${fields.getFirst('guestCount-' + room.id()) ?: 1}"></label>
+        </div>
+      </fieldset>
+      <div class="field-pair">
+        <label>Contact email<input class="form-control" type="email" name="contactEmail" th:value="${contactEmail}" maxlength="254" required></label>
+        <label>Contact phone<input class="form-control" type="tel" name="contactPhone" th:value="${contactPhone}" maxlength="32" autocomplete="tel" required></label>
+      </div>
+      <label>Special request (optional)<textarea class="form-control" name="specialRequest" maxlength="500" th:text="${specialRequest}"></textarea></label>
+      <p th:if="${activeMember}">Your 10% member discount applies to the rooms in this reservation.</p>
+      <button class="btn btn-primary" type="submit">Hold selected rooms for 10 minutes</button>
+    </form>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

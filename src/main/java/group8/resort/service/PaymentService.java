@@ -30,8 +30,10 @@ public class PaymentService {
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public Receipt pay(long customerId, int bookingId, BigDecimal amount, String method) {
-        long roomId = bookings.findRoomIdByBookingAndCustomer(bookingId, customerId).orElseThrow();
-        Room room = rooms.lockRoom(roomId);
+        bookings.findRoomIdByBookingAndCustomer(bookingId, customerId).orElseThrow();
+        var assignments = bookings.rooms(bookingId);
+        var locked = new java.util.HashMap<Long, Room>();
+        assignments.stream().map(BookingRoom::roomId).sorted().forEach(id -> locked.put(id, rooms.lockRoom(id)));
         Booking booking = bookings.lockOwnedBooking(bookingId, customerId).orElseThrow();
         var prior = payments.findSuccess(bookingId);
         if (prior.isPresent()) {
@@ -41,7 +43,8 @@ public class PaymentService {
         Rules.require(booking.status() == BookingStatus.PENDING_PAYMENT && booking.holdUntil().isAfter(now),
             "The booking hold has expired.");
         // Recheck the current capacity against the held guest count before invoking the simulator.
-        Rules.require(room.isBookable(booking.guestCount()) && bookings.recheckAvailability(bookingId, now),
+        Rules.require(assignments.stream().allMatch(room -> locked.get(room.roomId()).isBookable(room.guestCount()))
+            && bookings.recheckAvailability(bookingId, now),
             "The room is no longer available for this stay.");
         BigDecimal submitted = Rules.money(amount);
         Payment payment = new Payment(bookingId, bookingId, submitted.doubleValue(), method);

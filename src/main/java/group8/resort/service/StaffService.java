@@ -91,8 +91,7 @@ public class StaffService {
     }
 
     private void checkCapacityConflicts(long id, int newCapacity) {
-        boolean exceedsNewCapacity = bookings.findConflicts(id, clock.instant()).stream()
-            .anyMatch(booking -> booking.guestCount() > newCapacity);
+        boolean exceedsNewCapacity = bookings.maxActiveGuestCount(id, clock.instant()) > newCapacity;
         Rules.require(!exceedsNewCapacity,
             "The new capacity is below the guest count of an active hold or confirmed stay.");
     }

@@ -7,12 +7,14 @@
   <section class="shell page-content">
     <a class="back-link" th:href="@{/rooms/{id}(id=${room.id()},checkIn=${form.dates().checkIn()},checkOut=${form.dates().checkOut()},guests=${form.guestCount()})}">← Room details</a>
     <p class="eyebrow">Reservation</p><h1>Reserve a room</h1>
+    <p><a class="text-link" th:href="@{/customer/bookings/group(roomId=${room.id()},checkIn=${form.dates().checkIn()},checkOut=${form.dates().checkOut()},guests=${form.guestCount()})}">Reserve multiple rooms</a></p>
     <div th:replace="~{layout :: error}"></div><p th:if="${error != null}"><a class="text-link" th:href="@{/rooms(checkIn=${form.dates().checkIn()},checkOut=${form.dates().checkOut()},guests=${form.guestCount()})}">Check other available rooms →</a></p>
     <nav class="checkout-steps" aria-label="Reservation progress"><ol><li aria-current="step"><span>01</span> Guest details</li><li><span>02</span> Payment</li><li><span>03</span> Confirmation</li></ol></nav>
     <div class="split-layout checkout-layout">
       <form class="surface stack full-form" method="post" th:action="@{/customer/bookings}">
         <h2 class="form-title">Guest details</h2>
         <input type="hidden" name="roomId" th:value="${room.id()}">
+        <input type="hidden" name="requestToken" th:value="${requestToken}">
         <div class="field-pair">
           <label>Check-in (required)<input class="form-control" type="date" name="checkIn" th:value="${form.dates().checkIn()}" required></label>
           <label>Check-out (required)<input class="form-control" type="date" name="checkOut" th:value="${form.dates().checkOut()}" required></label>

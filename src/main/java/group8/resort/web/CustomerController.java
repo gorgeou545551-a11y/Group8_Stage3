@@ -4,6 +4,8 @@ import group8.resort.domain.*;
 import group8.resort.service.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.*;
+import org.springframework.util.MultiValueMap;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -57,6 +59,7 @@ public class CustomerController {
             return "redirect:/rooms/" + roomId + "?checkIn=" + checkIn + "&checkOut=" + checkOut + "&guests=" + guests;
         }
         var form = new BookingRequest(roomId, details.dates(), accounts.customerName(user.id(), user.email()), guests, user.email(), "");
+        model.addAttribute("requestToken", UUID.randomUUID());
         return bookingForm(model, details.room(), form, user.id());
     }
 
@@ -65,16 +68,80 @@ public class CustomerController {
                 @RequestParam LocalDate checkIn, @RequestParam LocalDate checkOut,
                 @RequestParam String guestName, @RequestParam int guestCount,
                 @RequestParam String contactEmail, @RequestParam(required = false) String specialRequest,
-                Model model) {
+                @RequestParam(required = false) UUID requestToken, Model model) {
         var form = new BookingRequest(roomId, new StayDates(checkIn, checkOut),
             guestName, guestCount, contactEmail, specialRequest);
         try {
-            BookingDetails saved = bookings.create(user.id(), form);
+            BookingDetails saved = bookings.create(user.id(), form, requestToken);
             return "redirect:/customer/bookings/" + saved.booking().id();
         } catch (RuleViolation error) {
             model.addAttribute("error", error.getMessage());
+            model.addAttribute("requestToken", requestToken == null ? UUID.randomUUID() : requestToken);
             return bookingForm(model, rooms.activeRoom(roomId), form, user.id());
         }
+    }
+
+    @GetMapping("/bookings/group")
+    String group(@AuthenticationPrincipal Principal user, @RequestParam LocalDate checkIn,
+                 @RequestParam LocalDate checkOut, @RequestParam(defaultValue = "1") int guests,
+                 @RequestParam(required = false) Long roomId, Model model) {
+        var names = new org.springframework.util.LinkedMultiValueMap<String, String>();
+        var selected = roomId == null ? List.<Long>of() : List.of(roomId);
+        if (roomId != null) {
+            names.set("guestName-" + roomId, accounts.customerName(user.id(), user.email()));
+            names.set("guestCount-" + roomId, Integer.toString(guests));
+        }
+        return groupForm(user, model, new StayDates(checkIn, checkOut), selected, names,
+            user.email(), "", "", UUID.randomUUID());
+    }
+
+    @PostMapping("/bookings/group")
+    String holdGroup(@AuthenticationPrincipal Principal user, @RequestParam LocalDate checkIn,
+                     @RequestParam LocalDate checkOut, @RequestParam(name = "selectedRoom", required = false) List<Long> selected,
+                     @RequestParam String contactEmail, @RequestParam String contactPhone,
+                     @RequestParam(defaultValue = "") String specialRequest,
+                     @RequestParam UUID requestToken, @RequestParam MultiValueMap<String, String> fields, Model model) {
+        var dates = new StayDates(checkIn, checkOut);
+        var ids = selected == null ? List.<Long>of() : selected;
+        try {
+            if (ids.size() > GroupBookingRequest.MAX_ROOMS) throw new RuleViolation("Choose between 1 and 20 rooms.");
+            var guests = ids.stream().map(id -> new GroupBookingRequest.GuestRoom(id,
+                fields.getFirst("guestName-" + id), parseGuests(fields.getFirst("guestCount-" + id)))).toList();
+            var saved = bookings.createGroup(user.id(),
+                new GroupBookingRequest(dates, guests, contactEmail, contactPhone, specialRequest, requestToken));
+            return "redirect:/customer/bookings/" + saved.booking().id();
+        } catch (RuleViolation error) {
+            model.addAttribute("error", error.getMessage());
+            return groupForm(user, model, dates, ids, fields, contactEmail, contactPhone, specialRequest, requestToken);
+        }
+    }
+
+    private int parseGuests(String value) {
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException error) {
+            throw new RuleViolation("Enter a guest count for every selected room.");
+        }
+    }
+
+    private String groupForm(Principal user, Model model, StayDates dates, List<Long> selected,
+                             MultiValueMap<String, String> fields, String email, String phone, String note, UUID token) {
+        var choices = new ArrayList<Room>();
+        try {
+            choices.addAll(rooms.search(new SearchCriteria(dates, null, 1)).rooms());
+        } catch (RuleViolation error) {
+            model.addAttribute("error", error.getMessage());
+        }
+        model.addAttribute("choices", choices);
+        model.addAttribute("dates", dates);
+        model.addAttribute("selected", new HashSet<>(selected));
+        model.addAttribute("fields", fields);
+        model.addAttribute("contactEmail", email);
+        model.addAttribute("contactPhone", phone);
+        model.addAttribute("specialRequest", note);
+        model.addAttribute("requestToken", token);
+        model.addAttribute("activeMember", memberships.status(user.id()).active());
+        return "group-book";
     }
 
     private String bookingForm(Model model, Room room, BookingRequest form, long customerId) {

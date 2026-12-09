@@ -38,6 +38,37 @@ public class BookingRepository extends JdbcRepository {
             (r,n) -> r.getLong(1), id, customer);
     }
 
+    private static final RowMapper<BookingRoom> BOOKING_ROOM = (r,n) -> new BookingRoom(
+        r.getLong("room_id"), r.getString("room_number_snapshot"),
+        RoomType.valueOf(r.getString("room_type_snapshot")), r.getString("guest_name"),
+        r.getInt("guest_count"), r.getBigDecimal("rate_snapshot"));
+
+    public List<BookingRoom> rooms(int bookingId) {
+        return sql.query("""
+            SELECT * FROM booking_room_all WHERE booking_id=? ORDER BY primary_room DESC, room_id
+            """, BOOKING_ROOM, bookingId);
+    }
+
+    public Map<Integer, List<BookingRoom>> roomsFor(List<Booking> orders) {
+        if (orders.isEmpty()) return Map.of();
+        var result = new HashMap<Integer, List<BookingRoom>>();
+        var ids = orders.stream().map(Booking::id).toList();
+        new org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate(sql).query("""
+            SELECT * FROM booking_room_all WHERE booking_id IN (:ids) ORDER BY primary_room DESC, room_id
+            """, Map.of("ids", ids), r -> {
+                result.computeIfAbsent(r.getInt("booking_id"), key -> new ArrayList<>()).add(BOOKING_ROOM.mapRow(r, 0));
+            });
+        return result;
+    }
+
+    public Optional<Booking> findRequest(long customer, UUID token) {
+        return one("SELECT * FROM booking WHERE customer_id=? AND request_token=?", BOOKING, customer, token.toString());
+    }
+
+    public String contactPhone(int bookingId) {
+        return sql.queryForObject("SELECT contact_phone FROM booking WHERE booking_id=?", String.class, bookingId);
+    }
+
     public Optional<BigDecimal> findQuotedTotalById(int id) {
         return one("SELECT quoted_total FROM booking WHERE booking_id=?", (r,n) -> r.getBigDecimal(1), id);
     }
@@ -48,7 +79,8 @@ public class BookingRepository extends JdbcRepository {
 
     public List<Booking> findOverlaps(long room, StayDates dates, Instant now, Integer exclude) {
         return sql.query("""
-            SELECT b.* FROM booking b WHERE b.room_id=? AND b.check_in<? AND b.check_out>?
+            SELECT b.* FROM booking_room_all br JOIN booking b ON b.booking_id=br.booking_id
+            WHERE br.room_id=? AND b.check_in<? AND b.check_out>?
             AND (? IS NULL OR b.booking_id<>?) AND
             """ + ACTIVE, BOOKING, room, dates.checkOut(), dates.checkIn(), exclude, exclude, utc(now));
     }
@@ -56,20 +88,23 @@ public class BookingRepository extends JdbcRepository {
     public List<Booking> findConflicts(long room, Instant now) {
         LocalDate today = now.atZone(group8.resort.ResortApplication.BUSINESS_ZONE).toLocalDate();
         return sql.query("""
-            SELECT b.* FROM booking b WHERE b.room_id=? AND
+            SELECT b.* FROM booking_room_all br JOIN booking b ON b.booking_id=br.booking_id
+            WHERE br.room_id=? AND
              ((b.status='CONFIRMED' AND b.check_out>?) OR (b.status='PENDING_PAYMENT' AND b.hold_until>?))
             """, BOOKING, room, today, utc(now));
     }
 
     public boolean occupied(long room, LocalDate date) {
         return one("""
-            SELECT 1 FROM booking WHERE room_id=? AND status='CONFIRMED' AND check_in<=? AND check_out>? LIMIT 1
+            SELECT 1 FROM booking_room_all br JOIN booking b ON b.booking_id=br.booking_id
+            WHERE br.room_id=? AND b.status='CONFIRMED' AND b.check_in<=? AND b.check_out>? LIMIT 1
             """, (r,n) -> true, room, date, date).orElse(false);
     }
 
     public Set<Long> occupiedRooms(LocalDate date) {
         return new HashSet<>(sql.query("""
-            SELECT DISTINCT room_id FROM booking WHERE status='CONFIRMED' AND check_in<=? AND check_out>?
+            SELECT DISTINCT br.room_id FROM booking_room_all br JOIN booking b ON b.booking_id=br.booking_id
+            WHERE b.status='CONFIRMED' AND b.check_in<=? AND b.check_out>?
             """, (r,n) -> r.getLong(1), date, date));
     }
 
@@ -89,21 +124,41 @@ public class BookingRepository extends JdbcRepository {
             filter.date(), filter.date(), filter.date(), status, status));
     }
 
-    public Booking save(Booking booking) {
+    public int maxActiveGuestCount(long room, Instant now) {
+        LocalDate today = now.atZone(group8.resort.ResortApplication.BUSINESS_ZONE).toLocalDate();
+        return sql.queryForObject("""
+            SELECT COALESCE(MAX(br.guest_count), 0)
+            FROM booking_room_all br JOIN booking b ON b.booking_id=br.booking_id
+            WHERE br.room_id=? AND
+              ((b.status='CONFIRMED' AND b.check_out>?) OR (b.status='PENDING_PAYMENT' AND b.hold_until>?))
+            """, Integer.class, room, today, utc(now));
+    }
+
+    public Booking save(Booking booking) { return save(booking, null, null); }
+
+    public Booking save(Booking booking, String phone, UUID token) {
         int id = Math.toIntExact(insert("""
             INSERT INTO booking(customer_id,room_id,check_in,check_out,guest_name,guest_count,contact_email,
-             quoted_total,hold_until,status,room_number_snapshot,room_type_snapshot,rate_snapshot)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
+             quoted_total,hold_until,status,room_number_snapshot,room_type_snapshot,rate_snapshot,contact_phone,request_token)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             """, booking.customerId(), booking.roomId(), booking.dates().checkIn(), booking.dates().checkOut(),
             booking.guestName(), booking.guestCount(), booking.contactEmail(), booking.quotedTotal(),
             utc(booking.holdUntil()), booking.status().name(), booking.roomNumber(),
-            booking.roomType().name(), booking.nightlyRate()));
+            booking.roomType().name(), booking.nightlyRate(), phone, token == null ? null : token.toString()));
         return findById(id).orElseThrow();
+    }
+
+    public void addRoom(int bookingId, BookingRoom room) {
+        sql.update("""
+            INSERT INTO booking_extra_room(booking_id,room_id,guest_name,guest_count,
+             room_number_snapshot,room_type_snapshot,rate_snapshot) VALUES(?,?,?,?,?,?,?)
+            """, bookingId, room.roomId(), room.guestName(), room.guestCount(),
+            room.number(), room.type().name(), room.nightlyRate());
     }
 
     public boolean recheckAvailability(int id, Instant now) {
         Booking booking = findById(id).orElseThrow();
-        return findOverlaps(booking.roomId(), booking.dates(), now, id).isEmpty();
+        return rooms(id).stream().allMatch(room -> findOverlaps(room.roomId(), booking.dates(), now, id).isEmpty());
     }
 
     public Booking confirm(int id, Instant now) {
