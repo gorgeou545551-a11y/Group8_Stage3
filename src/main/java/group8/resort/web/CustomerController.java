@@ -88,6 +88,7 @@ public class CustomerController {
                  @RequestParam LocalDate checkOut, @RequestParam(defaultValue = "1") int guests,
                  @RequestParam(required = false) Long roomId, Model model) {
         var names = new org.springframework.util.LinkedMultiValueMap<String, String>();
+        model.addAttribute("defaultGuests", Math.max(1, guests));
         var selected = roomId == null ? List.<Long>of() : List.of(roomId);
         if (roomId != null) {
             names.set("guestName-" + roomId, accounts.customerName(user.id(), user.email()));
@@ -135,6 +136,8 @@ public class CustomerController {
             model.addAttribute("error", error.getMessage());
         }
         model.addAttribute("choices", choices);
+        model.addAttribute("themesByCode", rooms.themesByCode());
+        if (!model.containsAttribute("defaultGuests")) model.addAttribute("defaultGuests", 1);
         model.addAttribute("dates", dates);
         model.addAttribute("selected", new HashSet<>(selected));
         model.addAttribute("fields", fields);
@@ -149,6 +152,7 @@ public class CustomerController {
     private String bookingForm(Model model, Room room, BookingRequest form, long customerId) {
         model.addAttribute("room", room);
         model.addAttribute("form", form);
+        model.addAttribute("roomTheme", room.themeCode() == null ? null : rooms.theme(room.themeCode()));
         boolean activeMember = memberships.status(customerId).active();
         model.addAttribute("activeMember", activeMember);
         if (form.dates().checkIn() != null && form.dates().checkOut() != null) {

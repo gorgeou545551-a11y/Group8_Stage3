@@ -16,3 +16,5 @@ target/
 Thumbs.db
 
 *.pid
+
+/node_modules/

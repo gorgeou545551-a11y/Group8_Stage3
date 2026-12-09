@@ -1,0 +1,9 @@
+{
+  "name": "group8-motion-v3-browser",
+  "private": true,
+  "scripts": { "test:browser": "node scripts/motion-v3-browser.cjs" },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.61.0"
+  }
+}

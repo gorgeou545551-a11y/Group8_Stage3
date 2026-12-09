@@ -84,3 +84,7 @@ html,body{max-width:100%;overflow-x:clip}
 .motion-enabled .collection-copy{width:59%;top:9%}.motion-enabled .collection-copy h2{line-height:1.1}.motion-enabled .gallery-body h3{line-height:1.1}
 .motion-enabled .end-copy h2{overflow:visible;line-height:1.05}
 @media(max-height:780px) and (min-width:1000px){.motion-enabled .search-panel:not(.compact){padding:10px 14px}.motion-enabled .search-fields>div{padding-bottom:5px;gap:2px}.motion-enabled .search-panel:not(.compact) .fake-button{padding:7px 10px}.motion-enabled .collection-copy{top:8.5%}.stay-caption{top:9.5%}}
+
+.gallery-concept .gallery-body { grid-template-columns: 1fr; }
+.gallery-concept .gallery-body h3 { font-size: clamp(23px, 3vw, 43px); }
+.static-rooms { grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); }

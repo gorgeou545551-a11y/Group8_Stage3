@@ -39,7 +39,7 @@
         </fieldset>
       </details>
     </form>
-    <a th:if="${availableCount != null and availableCount > 0}" class="text-link"
+    <a th:if="${availableCount != null and availableCount > 0 and (viewer == null or viewer.role() == 'CUSTOMER')}" class="text-link"
        th:href="@{/customer/bookings/group(checkIn=${checkIn},checkOut=${checkOut},guests=${guests})}">Reserve multiple rooms →</a>
     <p class="form-text search-help">Check in tomorrow or later for a stay of 1 to 30 nights.</p>
     <div th:if="${offers != null}" class="section-heading result-heading">

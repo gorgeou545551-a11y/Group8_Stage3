@@ -19,7 +19,11 @@
  const tweenProgress=(motion,value)=>{if(motion&&Math.abs(motion.progress()-value)>0.00001)motion.progress(value);};
  const imageHero=hero.querySelector('img'),imageDeluxe=deluxe.querySelector('img'),heroShade=hero.querySelector('.hero-shade'),deluxeShade=deluxe.querySelector('.deluxe-shade');
  const payPose=[.34,.27,.32,.54,12], receiptCenter=[.31,.27,.38,.51,10];
- const galleryTravel=t=>t<3.79?mix(0,2,ramp(t,3.12,3.79)):mix(2,1,ramp(t,3.84,4.12));
+ const deluxeIndex=cards.findIndex(card=>card.dataset.room==='1');
+ const captions=cards.map(card=>card.classList.contains('gallery-concept')
+  ? 'Original room concept · AI-generated imagery'
+  : card.querySelector('.gallery-body p').textContent);
+ const galleryTravel=t=>mix(0,deluxeIndex,clamp((t-3.10)/.98));
  function render(p){
   const t=p*11; const {W,H}=dimensions??={W:stage.clientWidth,H:stage.clientHeight};
   const pose=(el,v,extra='')=>{put(el,'transform',`translate3d(${Math.round(v[0]*W*100)/100}px,${Math.round(v[1]*H*100)/100}px,0)${extra}`);put(el,'width',`${Math.round(v[2]*W*100)/100}px`);put(el,'height',`${Math.round(v[3]*H*100)/100}px`);put(el,'borderRadius',`${v[4]||0}px`);};
@@ -50,11 +54,14 @@
   qa('[data-day]').forEach(el=>{const day=Number(el.dataset.day),amount=ramp(t,2.32+(day-15)*.055,2.38+(day-15)*.055);el.classList.toggle('active',amount>=.999);custom(el,'--date-fill',`${amount*100}%`);});
   const sb=q('[data-search-button]');text(sb,t>=2.84?'3 sample rooms found ✓':t>=2.75?'Searching…':'Check availability ↗');put(sb,'opacity',String(1-shrink));put(sb,'transform',`scale(${1-.035*pulse(t,2.70,2.74,2.74,2.79)})`);search.classList.remove('compact');
   const gOpacity=pulse(t,2.86,3.07,4.09,4.48),gTravel=galleryTravel(t);fade(gallery,gOpacity);
-  const cap=t>=4.06?'Deluxe 201 — selected for Alex.':['Standard — twin beds, space for two.','Deluxe — a king bed and balcony.','Family — more space to be together.'][Math.round(gTravel)];
+  const cap=t>=4.08?'Deluxe 201 — selected for Alex.':captions[Math.round(gTravel)];
   text(q('[data-gallery-caption]'),cap);fade(q('[data-collection]'),pulse(t,2.93,3.12,4.04,4.36),20);
   let deluxePose;
-  cards.forEach((card,i)=>{const distance=i-gTravel,focus=1-clamp(Math.abs(distance)),w=mix(.32,.54,focus),h=mix(.44,.61,focus),x=.5+distance*.49-w/2,y=.26+(.61-h)/2;pose(card,[x,y,w,h,4]);put(card,'opacity',String(mix(.56,1,focus)*ramp(t,2.84+i*.045,3.02+i*.045)));put(card,'filter',`brightness(${mix(.78,1,focus)})`);const titleReveal=ramp(t,2.84+i*.045,3.10+i*.045);put(card.querySelector('h3'),'clipPath',titleReveal>=1?'none':`inset(-.15em -.1em ${mix(100,-30,titleReveal)}% -.1em)`);if(i===1)deluxePose=[x,y,w,h*.73,4];});
-  const expand=ramp(t,4.12,4.52);const summaryPose=[.075,.15,.39,.38,6], receiptPose=[.565,.315,.105,.072,5];let roomPose=interpolate(deluxePose,full,expand);if(t>=5)roomPose=interpolate(full,summaryPose,ramp(t,5,5.36));if(t>=8.15)roomPose=interpolate(summaryPose,receiptPose,ramp(t,8.28,8.67));if(t>=9.03)roomPose=interpolate(receiptPose,[.795,.275,.10,.065,4],ramp(t,9.03,9.32));pose(deluxe,roomPose);put(deluxe,'zIndex',t>=5?9:4);fade(deluxe,ramp(t,2.91,3.10)*(1-ramp(t,5.84,6.15))+pulse(t,8.40,8.70,9.25,9.44));put(deluxe,'filter',`brightness(${mix(.84,1,Math.max(1-clamp(Math.abs(1-gTravel)),expand))})`);put(deluxeShade,'opacity',String(expand*.9*(1-ramp(t,5,5.35))));put(imageDeluxe,'transform',`scale(${1+.06*ramp(t,4.52,5)})`);
+  cards.forEach((card,i)=>{const distance=i-gTravel,visible=Math.abs(distance)<2.25;
+  put(card,'visibility',visible?'visible':'hidden');
+  if(!visible&&i!==deluxeIndex)return;
+  const focus=1-clamp(Math.abs(distance)),w=mix(.32,.54,focus),h=mix(.44,.61,focus),x=.5+distance*.49-w/2,y=.26+(.61-h)/2;pose(card,[x,y,w,h,4]);put(card,'opacity',String(mix(.56,1,focus)*ramp(t,2.84+i*.045,3.02+i*.045)));put(card,'filter',`brightness(${mix(.78,1,focus)})`);const titleReveal=ramp(t,2.84+i*.045,3.10+i*.045);put(card.querySelector('h3'),'clipPath',titleReveal>=1?'none':`inset(-.15em -.1em ${mix(100,-30,titleReveal)}% -.1em)`);if(i===deluxeIndex)deluxePose=[x,y,w,h*.73,4];});
+  const expand=ramp(t,4.12,4.52);const summaryPose=[.075,.15,.39,.38,6], receiptPose=[.565,.315,.105,.072,5];let roomPose=interpolate(deluxePose,full,expand);if(t>=5)roomPose=interpolate(full,summaryPose,ramp(t,5,5.36));if(t>=8.15)roomPose=interpolate(summaryPose,receiptPose,ramp(t,8.28,8.67));if(t>=9.03)roomPose=interpolate(receiptPose,[.795,.275,.10,.065,4],ramp(t,9.03,9.32));pose(deluxe,roomPose);put(deluxe,'zIndex',t>=5?9:4);fade(deluxe,ramp(t,2.91,3.10)*(1-ramp(t,5.84,6.15))+pulse(t,8.40,8.70,9.25,9.44));put(deluxe,'filter',`brightness(${mix(.84,1,Math.max(1-clamp(Math.abs(deluxeIndex-gTravel)),expand))})`);put(deluxeShade,'opacity',String(expand*.9*(1-ramp(t,5,5.35))));put(imageDeluxe,'transform',`scale(${1+.06*ramp(t,4.52,5)})`);
   fade(q('[data-detail]'),ramp(t,4.44,4.75)*(1-ramp(t,5.0,5.25)),24);qa('[data-feature]').forEach((e,i)=>{const f=ramp(t,4.55+i*.08,4.72+i*.08);put(e,'opacity',String(f));put(e,'transform',`translateY(${(1-f)*14}px)`);});
   // Lower story: all states derived from scroll position, reversible without side effects.
   const show=(name,o,y=0)=>fade(q(`[data-${name}]`),o,y);

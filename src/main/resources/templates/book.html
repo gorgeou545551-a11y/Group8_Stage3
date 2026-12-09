@@ -31,7 +31,7 @@
         <button class="btn btn-primary">Hold room for 10 minutes</button>
       </form>
       <aside class="summary-card" aria-label="Selected room" th:attr="data-rate=${room.nightlyRate()},data-member=${activeMember}">
-        <img alt="Illustrative room category interior" th:src="@{/webjars/group8-resort/{file}.webp(file=${#strings.toLowerCase(room.type().name())})}" width="1160" height="773">
+        <img alt="Illustrative room category interior" th:src="@{/webjars/group8-resort/{file}(file=${roomTheme == null ? #strings.toLowerCase(room.type().name()) + '.webp' : roomTheme.imageFile()})}" width="1160" height="773">
         <div class="surface summary-body">
           <p class="eyebrow" th:text="${#strings.capitalize(#strings.toLowerCase(room.type().name()))}"></p>
           <h2 class="form-title" th:text="${'Room ' + room.number()}"></h2>

@@ -32,6 +32,8 @@
         <p th:unless="${details.availability() == 'AVAILABLE'}" class="unavailable-note">This room cannot be reserved for your current selection.</p>
         <a th:if="${details.availability() == 'AVAILABLE' and (viewer == null or viewer.role() == 'CUSTOMER')}"
            class="btn btn-primary w-100" th:href="@{/customer/bookings/new(roomId=${room.id()},checkIn=${dates.checkIn()},checkOut=${dates.checkOut()},guests=${guests})}">Book this room</a>
+        <a th:if="${details.availability() == 'AVAILABLE' and (viewer == null or viewer.role() == 'CUSTOMER')}"
+           class="text-link" th:href="@{/customer/bookings/group(roomId=${room.id()},checkIn=${dates.checkIn()},checkOut=${dates.checkOut()},guests=${guests})}">Add this room to a group reservation →</a>
         <details class="date-edit"><summary>Change stay dates</summary><form method="get" th:action="@{/rooms/{id}(id=${room.id()})}" class="stack"><input th:if="${type != null}" type="hidden" name="type" th:value="${type}"><input type="hidden" name="availability" th:value="${availability}"><input type="hidden" name="sort" th:value="${sort}"><label>Check-in<input type="date" name="checkIn" class="form-control" required th:value="${dates.checkIn()}"></label><label>Check-out<input type="date" name="checkOut" class="form-control" required th:value="${dates.checkOut()}"></label><label>Guests<input type="number" name="guests" class="form-control" min="1" required th:value="${guests}"></label><button class="btn btn-outline-primary">Check availability</button></form></details>
         <a class="text-link" th:href="@{/rooms(checkIn=${dates.checkIn()},checkOut=${dates.checkOut()},guests=${guests},type=${type},availability=${availability},sort=${sort})}">Search other dates</a>
       </aside>
