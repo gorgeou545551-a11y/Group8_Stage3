@@ -10,16 +10,16 @@
 
 | 验收类别 | 命令与结果 |
 |---|---|
-| Maven / 真实 MySQL | 为两个独立测试库设置环境变量后执行 \`mvn -B clean verify\`。37 项通过，0 失败、0 错误、0 跳过。 |
+| Maven / 真实 MySQL | 为两个独立测试库设置环境变量后执行 `mvn -B clean verify`。37 项通过，0 失败、0 错误、0 跳过。 |
 | MySQL 业务集成 | ResortMySqlTest 36 项。覆盖账号与权限、Hold、分房名单、容量、重叠与退房边界、不同日期、并发最后一间房、并发同令牌、逐房复核、折扣、付款幂等、历史和员工同步。 |
 | Mock 测试 | 上述业务集成套件包含 Spring MockMvc 和 Clock、PaymentSimulator、MailSender 的测试替代件，数据库使用 MySQL 8.4.9。未另行计数独立的纯单元测试。 |
 | Flyway 迁移 | FlywayMigrationMySqlTest 1 项。独立库从 V2 含数据升级至 V4，完整对比旧字段和 V1/V2 校验和，第二次 migrate 为 0 项。 |
-| 独立应用部署 | 在 Windows 11 用 Java 17 启动同一个 JAR 的两个进程，分别配置模拟支付成功及失败，两者的应用 HTTP 端点可访问。JAR SHA-256 为 \`721baa33066cd8369215b559cbf349435f10ca80f304a34482cb6f1fd1e0b8cd\`。 |
-| 浏览器 | \`npm run test:browser\` 和 \`node scripts/verify-phase6-live.cjs msedge\` 均通过。真实浏览器访问上线形态的 Windows 测试进程及隔离数据库。验证 11 场景、自动播放打断、六个主题、筛选、注册、单房与多房的 guestCount、改动表单后的容量校验、模拟支付成功与失败、员工同步。 |
+| 独立应用部署 | 在 Windows 11 用 Java 17 启动同一个 JAR 的两个进程，分别配置模拟支付成功及失败，两者的应用 HTTP 端点可访问。JAR SHA-256 为 `721baa33066cd8369215b559cbf349435f10ca80f304a34482cb6f1fd1e0b8cd`。 |
+| 浏览器 | `npm run test:browser` 和 `node scripts/verify-phase6-live.cjs msedge` 均通过。真实浏览器访问上线形态的 Windows 测试进程及隔离数据库。验证 11 场景、自动播放打断、六个主题、筛选、注册、单房与多房的 guestCount、改动表单后的容量校验、模拟支付成功与失败、员工同步。 |
 | 移动端与无障碍 | 1440×900 桌面与 390×844 移动视口通过，涵盖 Reduced Motion、页面宽度以及主题概念页。axe WCAG A/AA 扫描 5 个采样页面，均无违规。 |
 | 动效性能 | Edge Chromium 无头模式对横向画廊采样 59 个帧间隔，p95 约 18.1 ms。截图核对了桌面画廊、多房报价与手机主题详情。没有跨设备性能基准。 |
-| Docker | Docker Compose v2.40.3 的 \`config --quiet\` 退出码 0。\`up -d --build\` 退出码 1，Windows Docker Engine 命名管道不存在。镜像构建、容器启动及持久化重启仍待实际验证。 |
-| 依赖安全 | \`npm audit --audit-level=high\` 返回 0 项。生成 Maven 运行时依赖树并调用 OSV 批量查询，54 个依赖坐标及版本全部返回。 |
+| Docker | Docker Compose v2.40.3 的 `config --quiet` 退出码 0。`up -d --build` 退出码 1，Windows Docker Engine 命名管道不存在。镜像构建、容器启动及持久化重启仍待实际验证。 |
+| 依赖安全 | `npm audit --audit-level=high` 返回 0 项。生成 Maven 运行时依赖树并调用 OSV 批量查询，54 个依赖坐标及版本全部返回。 |
 
 ## 库存与迁移核对
 
@@ -51,76 +51,76 @@ V3 新增订单联系电话、客户级重复提交令牌、额外实体房关�
 
 ### 修改（33）
 
-- \`.gitignore\`
-- \`README.md\`
-- \`pom.xml\`
-- \`src/main/java/group8/resort/domain/Booking.java\`
-- \`src/main/java/group8/resort/domain/BookingDetails.java\`
-- \`src/main/java/group8/resort/domain/Payment.java\`
-- \`src/main/java/group8/resort/domain/Room.java\`
-- \`src/main/java/group8/resort/domain/RoomCommand.java\`
-- \`src/main/java/group8/resort/repository/BookingRepository.java\`
-- \`src/main/java/group8/resort/repository/RoomRepository.java\`
-- \`src/main/java/group8/resort/security/SecurityConfig.java\`
-- \`src/main/java/group8/resort/service/BookingService.java\`
-- \`src/main/java/group8/resort/service/PaymentService.java\`
-- \`src/main/java/group8/resort/service/RoomService.java\`
-- \`src/main/java/group8/resort/service/StaffService.java\`
-- \`src/main/java/group8/resort/web/CustomerController.java\`
-- \`src/main/java/group8/resort/web/PortalController.java\`
-- \`src/main/java/group8/resort/web/StaffController.java\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.css\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.html\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.js\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/phase62.js\`
-- \`src/main/resources/templates/book.html\`
-- \`src/main/resources/templates/booking-details.html\`
-- \`src/main/resources/templates/history.html\`
-- \`src/main/resources/templates/layout.html\`
-- \`src/main/resources/templates/payment.html\`
-- \`src/main/resources/templates/room-details.html\`
-- \`src/main/resources/templates/rooms.html\`
-- \`src/main/resources/templates/staff-bookings.html\`
-- \`src/main/resources/templates/staff-room-form.html\`
-- \`src/main/resources/templates/staff-rooms.html\`
-- \`src/test/java/group8/resort/ResortMySqlTest.java\`
+- `.gitignore`
+- `README.md`
+- `pom.xml`
+- `src/main/java/group8/resort/domain/Booking.java`
+- `src/main/java/group8/resort/domain/BookingDetails.java`
+- `src/main/java/group8/resort/domain/Payment.java`
+- `src/main/java/group8/resort/domain/Room.java`
+- `src/main/java/group8/resort/domain/RoomCommand.java`
+- `src/main/java/group8/resort/repository/BookingRepository.java`
+- `src/main/java/group8/resort/repository/RoomRepository.java`
+- `src/main/java/group8/resort/security/SecurityConfig.java`
+- `src/main/java/group8/resort/service/BookingService.java`
+- `src/main/java/group8/resort/service/PaymentService.java`
+- `src/main/java/group8/resort/service/RoomService.java`
+- `src/main/java/group8/resort/service/StaffService.java`
+- `src/main/java/group8/resort/web/CustomerController.java`
+- `src/main/java/group8/resort/web/PortalController.java`
+- `src/main/java/group8/resort/web/StaffController.java`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.css`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.html`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/motion-v2/story-full.js`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/phase62.js`
+- `src/main/resources/templates/book.html`
+- `src/main/resources/templates/booking-details.html`
+- `src/main/resources/templates/history.html`
+- `src/main/resources/templates/layout.html`
+- `src/main/resources/templates/payment.html`
+- `src/main/resources/templates/room-details.html`
+- `src/main/resources/templates/rooms.html`
+- `src/main/resources/templates/staff-bookings.html`
+- `src/main/resources/templates/staff-room-form.html`
+- `src/main/resources/templates/staff-rooms.html`
+- `src/test/java/group8/resort/ResortMySqlTest.java`
 
 ### 新增（34）
 
-- \`.dockerignore\`
-- \`Dockerfile\`
-- \`compose.yaml\`
-- \`db/motion-v3-demo-themes.sql\`
-- \`docs/MOTION_V3_ARCHITECTURE.md\`
-- \`docs/MOTION_V3_DATABASE_DESIGN.md\`
-- \`docs/MOTION_V3_DEPLOYMENT.md\`
-- \`docs/MOTION_V3_FINAL_ACCEPTANCE.md\`
-- \`docs/MOTION_V3_PHASE10_REPORT.md\`
-- \`docs/MOTION_V3_PHASE11_REPORT.md\`
-- \`docs/MOTION_V3_PHASE7_AUDIT.md\`
-- \`docs/MOTION_V3_PHASE8_REPORT.md\`
-- \`docs/MOTION_V3_PHASE9_REPORT.md\`
-- \`package-lock.json\`
-- \`package.json\`
-- \`scripts/motion-v3-browser.cjs\`
-- \`src/main/java/group8/resort/domain/Amenity.java\`
-- \`src/main/java/group8/resort/domain/BookingRoom.java\`
-- \`src/main/java/group8/resort/domain/GroupBookingRequest.java\`
-- \`src/main/java/group8/resort/domain/RoomFilter.java\`
-- \`src/main/java/group8/resort/domain/RoomTheme.java\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/motion-v3.css\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/motion-v3.js\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/theme-coral.webp\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/theme-explorers.webp\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/theme-moonlit.webp\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/theme-starlight.webp\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/theme-summer.webp\`
-- \`src/main/resources/META-INF/resources/webjars/group8-resort/theme-woodland.webp\`
-- \`src/main/resources/db/migration/V3__physical_room_reservations.sql\`
-- \`src/main/resources/db/migration/V4__room_themes_and_amenities.sql\`
-- \`src/main/resources/templates/group-book.html\`
-- \`src/main/resources/templates/room-theme.html\`
-- \`src/test/java/group8/resort/FlywayMigrationMySqlTest.java\`
+- `.dockerignore`
+- `Dockerfile`
+- `compose.yaml`
+- `db/motion-v3-demo-themes.sql`
+- `docs/MOTION_V3_ARCHITECTURE.md`
+- `docs/MOTION_V3_DATABASE_DESIGN.md`
+- `docs/MOTION_V3_DEPLOYMENT.md`
+- `docs/MOTION_V3_FINAL_ACCEPTANCE.md`
+- `docs/MOTION_V3_PHASE10_REPORT.md`
+- `docs/MOTION_V3_PHASE11_REPORT.md`
+- `docs/MOTION_V3_PHASE7_AUDIT.md`
+- `docs/MOTION_V3_PHASE8_REPORT.md`
+- `docs/MOTION_V3_PHASE9_REPORT.md`
+- `package-lock.json`
+- `package.json`
+- `scripts/motion-v3-browser.cjs`
+- `src/main/java/group8/resort/domain/Amenity.java`
+- `src/main/java/group8/resort/domain/BookingRoom.java`
+- `src/main/java/group8/resort/domain/GroupBookingRequest.java`
+- `src/main/java/group8/resort/domain/RoomFilter.java`
+- `src/main/java/group8/resort/domain/RoomTheme.java`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/motion-v3.css`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/motion-v3.js`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/theme-coral.webp`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/theme-explorers.webp`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/theme-moonlit.webp`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/theme-starlight.webp`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/theme-summer.webp`
+- `src/main/resources/META-INF/resources/webjars/group8-resort/theme-woodland.webp`
+- `src/main/resources/db/migration/V3__physical_room_reservations.sql`
+- `src/main/resources/db/migration/V4__room_themes_and_amenities.sql`
+- `src/main/resources/templates/group-book.html`
+- `src/main/resources/templates/room-theme.html`
+- `src/test/java/group8/resort/FlywayMigrationMySqlTest.java`
 
 ### 删除（0）
 
