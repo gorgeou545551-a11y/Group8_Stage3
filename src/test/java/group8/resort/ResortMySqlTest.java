@@ -234,6 +234,40 @@ class ResortMySqlTest {
         assertThat(staff.inventory(ARRIVAL).stream().mapToLong(StaffService.DailyInventory::reserved).max()).hasValue(1);
     }
 
+    @Test
+    void concurrentGroupRetriesReturnTheSameOrder() throws Exception {
+        var request = group(DATES, UUID.randomUUID(), new GroupBookingRequest.GuestRoom(room.id(), "Jin", 2));
+        var workers = Executors.newFixedThreadPool(2);
+        var start = new CountDownLatch(1);
+        Callable<Integer> submit = () -> {
+            assertThat(start.await(5, TimeUnit.SECONDS)).isTrue();
+            return bookings.createGroup(customer.id(), request).booking().id();
+        };
+        try {
+            var left = workers.submit(submit);
+            var right = workers.submit(submit);
+            start.countDown();
+            assertThat(left.get(5, TimeUnit.SECONDS)).isEqualTo(right.get(5, TimeUnit.SECONDS));
+            assertThat(count("booking")).isEqualTo(1);
+        } finally {
+            workers.shutdownNow();
+        }
+    }
+
+    @Test
+    void paymentRechecksEachHeldRoomBeforeInvokingSimulator() {
+        Room second = additionalRoom(RoomType.FAMILY, 4);
+        var held = bookings.createGroup(customer.id(), group(DATES, UUID.randomUUID(),
+            new GroupBookingRequest.GuestRoom(room.id(), "Jin", 2),
+            new GroupBookingRequest.GuestRoom(second.id(), "Mai", 4))).booking();
+        sql.update("UPDATE room SET capacity=2 WHERE room_id=?", second.id());
+        assertThatThrownBy(() -> payments.pay(customer.id(), held.id(), held.quotedTotal(), "Alipay"))
+            .isInstanceOf(RuleViolation.class).hasMessageContaining("no longer available");
+        verifyNoInteractions(simulator);
+        assertThat(count("payment")).isZero();
+        assertThat(bookings.view(customer.id(), held.id()).booking().status()).isEqualTo(BookingStatus.PENDING_PAYMENT);
+    }
+
     private boolean reserveAfter(CountDownLatch start, Runnable action) throws InterruptedException {
         start.await();
         try {

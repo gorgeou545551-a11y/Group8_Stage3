@@ -1,4 +1,8 @@
-# Group 8 Holiday Resort Booking System
+# Group 8 Holiday Resort Booking System — Motion V3
+
+From a dream to a destination.
+
+See [Motion V3 deployment](docs/MOTION_V3_DEPLOYMENT.md) and [final acceptance](docs/MOTION_V3_FINAL_ACCEPTANCE.md) for the integration branch.
 
 Stage 3 runnable prototype for RS v2.0. The local app uses Java 17, Spring Boot 3.5.8, Spring MVC, Spring Security, Thymeleaf, Bootstrap 5, Maven and MySQL 8. Spring JDBC and Flyway implement the Stage 2 relational design.
 

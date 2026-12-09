@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${RESORT_HTTP_PORT:-8080}:8080"
+    environment:
+      RESORT_DB_URL: "jdbc:mysql://db:3306/group8_resort?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&allowPublicKeyRetrieval=true"
+      RESORT_DB_USER: group8_app
+      RESORT_DB_PASSWORD: "${RESORT_DB_PASSWORD:?Set a password for the application database account}"
+      RESORT_MAIL_MODE: mock
+      RESORT_PAYMENT_SUCCESS: "${RESORT_PAYMENT_SUCCESS:-true}"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: group8_resort
+      MYSQL_USER: group8_app
+      MYSQL_PASSWORD: "${RESORT_DB_PASSWORD:?Set a password for the application database account}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?Set a separate MySQL root password}"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    volumes:
+      - resort-db:/var/lib/mysql
+volumes:
+  resort-db:
