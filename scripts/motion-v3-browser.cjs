@@ -162,6 +162,7 @@ async function run() {
     await scan(mobile, 'mobile catalogue');
     await mobile.getByRole('link', { name: 'Moonlit Soak', exact: true }).click();
     await mobile.getByText('AI-generated concept imagery.', { exact: true }).waitFor();
+    assert.equal(await mobile.locator('.mobile-book-bar').count(), 0);
     await fit(mobile);
     await mobile.screenshot({ path: resolve(output, 'theme-mobile.png'), fullPage: true });
 
