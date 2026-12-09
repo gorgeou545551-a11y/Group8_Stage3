@@ -57,8 +57,12 @@ public class StaffController {
     String save(@PathVariable long id, @RequestParam String number, @RequestParam RoomType type,
                 @RequestParam BigDecimal nightlyRate, @RequestParam int capacity,
                 @RequestParam(defaultValue = "") String facilities,
-                @RequestParam(defaultValue = "AVAILABLE") RoomStatus status, Model model, RedirectAttributes redirect) {
-        RoomCommand command = new RoomCommand(id, number, type, nightlyRate, capacity, facilities, status);
+                @RequestParam(defaultValue = "AVAILABLE") RoomStatus status,
+                @RequestParam(defaultValue = "false") boolean catalogueFields,
+                @RequestParam(required = false) String themeCode, @RequestParam(required = false) Set<Amenity> amenity,
+                Model model, RedirectAttributes redirect) {
+        Set<Amenity> selected = catalogueFields ? (amenity == null ? Set.of() : amenity) : null;
+        RoomCommand command = new RoomCommand(id, number, type, nightlyRate, capacity, facilities, status, themeCode, selected);
         try {
             if (id == 0) {
                 staff.addRoom(command);
@@ -69,7 +73,8 @@ public class StaffController {
             return "redirect:/staff/rooms";
         } catch (RuleViolation error) {
             model.addAttribute("error", error.getMessage());
-            return form(model, new Room(id, number, type, nightlyRate, capacity, facilities, status, false));
+            model.addAttribute("selectedAmenities", selected == null ? Set.of() : selected);
+            return form(model, new Room(id, number, type, nightlyRate, capacity, facilities, status, false, themeCode));
         }
     }
 
@@ -128,6 +133,11 @@ public class StaffController {
     private String form(Model model, Room room) {
         model.addAttribute("room", room);
         model.addAttribute("types", RoomType.values());
+        model.addAttribute("themes", staff.themes());
+        model.addAttribute("amenityOptions", Amenity.values());
+        if (!model.containsAttribute("selectedAmenities")) {
+            model.addAttribute("selectedAmenities", room.id() == 0 ? Set.of() : staff.amenities(room.id()));
+        }
         model.addAttribute("statuses", RoomStatus.values());
         return "staff-room-form";
     }

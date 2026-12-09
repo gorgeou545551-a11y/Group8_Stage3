@@ -85,6 +85,30 @@ class ResortMySqlTest {
             RoomStatus.AVAILABLE,false));
     }
 
+    @Test
+    void themeCatalogueUsesStaffVerifiedUnitData() throws Exception {
+        assertThat(rooms.themes()).extracting(RoomTheme::name).containsExactly("Coral Sunrise", "Summer in Bloom",
+            "Woodland Hideaway", "Starlight Retreat", "Little Explorers", "Moonlit Soak");
+        var staffSession = signIn("staff@example.test");
+        mvc.perform(post("/staff/rooms/" + room.id()).session(staffSession).with(csrf())
+                .param("number", room.number()).param("type", room.type().name()).param("nightlyRate", "120.00")
+                .param("capacity", "3").param("facilities", "Original room fixtures")
+                .param("catalogueFields", "true").param("themeCode", "coral-sunrise").param("amenity", "WIFI", "BALCONY"))
+            .andExpect(redirectedUrl("/staff/rooms"));
+        assertThat(rooms.amenities(room.id())).containsExactlyInAnyOrder(Amenity.WIFI, Amenity.BALCONY);
+        assertThat(rooms.offers(new SearchCriteria(DATES, RoomType.STANDARD, 2),
+            new RoomFilter("coral-sunrise", new BigDecimal("100.00"), new BigDecimal("120.00"), Set.of(Amenity.WIFI), "price")))
+            .extracting(o -> o.room().id()).containsExactly(room.id());
+        assertThat(rooms.offers(new SearchCriteria(DATES, null, 2),
+            new RoomFilter(null, null, null, Set.of(Amenity.WIFI, Amenity.KITCHENETTE), "default"))).isEmpty();
+        mvc.perform(get("/rooms/theme/coral-sunrise")).andExpect(status().isOk())
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("AI-generated concept imagery")));
+        mvc.perform(get("/rooms").param("theme", "coral-sunrise").param("amenity", "WIFI", "BALCONY"))
+            .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Room 101")));
+        mvc.perform(get("/rooms/" + room.id())).andExpect(status().isOk())
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("theme-coral.webp")));
+    }
+
     private Room additionalRoom(RoomType type, int capacity) {
         return roomRows.save(new Room(0, "202", type, new BigDecimal("210.00"), capacity,
             "Wi-Fi", RoomStatus.AVAILABLE, false));

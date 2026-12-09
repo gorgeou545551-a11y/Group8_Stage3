@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${theme.name()})}"><title>Room concept</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page detail-page">
+  <section class="shell room-detail">
+    <a class="back-link" th:href="@{/rooms#theme-heading}">← The themed collection</a>
+    <p class="eyebrow">Room concept</p>
+    <h1 th:text="${theme.name()}"></h1>
+    <div class="detail-layout">
+      <div>
+        <img class="detail-photo" th:src="@{/webjars/group8-resort/{file}(file=${theme.imageFile()})}" th:alt="${'AI-generated concept for ' + theme.name()}" width="1160" height="773">
+        <p class="image-note">AI-generated concept imagery.</p>
+      </div>
+      <aside class="surface reservation-panel">
+        <p th:text="${theme.description()}"></p>
+        <p th:text="${'Design capacity: up to ' + theme.conceptCapacity() + ' guests.'}"></p>
+        <a class="btn btn-primary" th:href="@{/rooms(theme=${theme.code()})}">Search rooms in this theme</a>
+        <p>Bookable rooms show their current availability, capacity and facilities.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

@@ -34,7 +34,7 @@ public class SecurityConfig {
             }
         });
         return http.authorizeHttpRequests(rules -> rules
-                .requestMatchers("/", "/home", "/experience", "/rooms", "/rooms/*", "/register", "/login", "/webjars/**", "/style.css").permitAll()
+                .requestMatchers("/", "/home", "/experience", "/rooms", "/rooms/*", "/rooms/theme/*", "/register", "/login", "/webjars/**", "/style.css").permitAll()
                 .requestMatchers("/staff", "/staff/**").hasRole("STAFF")
                 .requestMatchers("/customer", "/customer/**").hasRole("CUSTOMER")
                 .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()

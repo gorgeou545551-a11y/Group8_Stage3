@@ -4,6 +4,7 @@ import group8.resort.domain.*;
 import group8.resort.repository.*;
 import java.time.*;
 import java.util.List;
+import java.util.Set;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
@@ -34,9 +35,14 @@ public class StaffService {
 
     public java.util.Set<Long> occupiedRooms(LocalDate date) { return bookings.occupiedRooms(date); }
 
+    public List<RoomTheme> themes() { return rooms.themes(); }
+
+    public Set<Amenity> amenities(long id) { return rooms.amenities(id); }
+
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public Room addRoom(RoomCommand command) {
         Rules.require(command.status() != null, "Select a room status.");
-        return save(command, 0, command.status());
+        return save(command, 0, command.status(), null);
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -46,7 +52,7 @@ public class StaffService {
         if (command.capacity() < room.capacity()) {
             checkCapacityConflicts(room.id(), command.capacity());
         }
-        return save(command, room.id(), room.status());
+        return save(command, room.id(), room.status(), room.themeCode());
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -96,16 +102,21 @@ public class StaffService {
             "The new capacity is below the guest count of an active hold or confirmed stay.");
     }
 
-    private Room save(RoomCommand command, long id, RoomStatus status) {
+    private Room save(RoomCommand command, long id, RoomStatus status, String priorTheme) {
         String number = Rules.text(command.number(), 30, "Room number");
         String facilities = command.facilities() == null ? "" : command.facilities().strip();
         Rules.require(facilities.getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= 65535,
             "Facilities text is too long.");
         Rules.require(command.type() != null, "Select a room type.");
         Rules.require(command.capacity() > 0, "Capacity must be positive.");
+        String theme = command.amenities() == null ? priorTheme : command.themeCode();
+        if (theme != null && theme.isBlank()) theme = null;
+        Rules.require(theme == null || rooms.theme(theme).isPresent(), "Select a valid room theme.");
         try {
-            return rooms.save(new Room(id, number, command.type(), Rules.money(command.nightlyRate()),
-                command.capacity(), facilities, status, false));
+            Room saved = rooms.save(new Room(id, number, command.type(), Rules.money(command.nightlyRate()),
+                command.capacity(), facilities, status, false, theme));
+            if (command.amenities() != null) rooms.replaceAmenities(saved.id(), command.amenities());
+            return saved;
         } catch (DuplicateKeyException ex) {
             throw new RuleViolation("That room number already exists.");
         }

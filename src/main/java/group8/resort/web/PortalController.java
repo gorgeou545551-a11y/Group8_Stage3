@@ -3,6 +3,8 @@ package group8.resort.web;
 import group8.resort.domain.*;
 import group8.resort.service.*;
 import java.time.*;
+import java.math.BigDecimal;
+import java.util.Set;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -52,31 +54,50 @@ public class PortalController {
     String rooms(@RequestParam(required = false) LocalDate checkIn, @RequestParam(required = false) LocalDate checkOut,
                  @RequestParam(required = false) RoomType type, @RequestParam(defaultValue = "1") int guests,
                  @RequestParam(defaultValue = "all") String availability,
-                 @RequestParam(defaultValue = "default") String sort, Model model) {
-        boolean searched = checkIn != null || checkOut != null || type != null || guests != 1;
+                 @RequestParam(defaultValue = "default") String sort,
+                 @RequestParam(required = false) String theme,
+                 @RequestParam(required = false) BigDecimal minPrice, @RequestParam(required = false) BigDecimal maxPrice,
+                 @RequestParam(required = false) Set<Amenity> amenity, Model model) {
+        boolean datesSpecified = checkIn != null || checkOut != null;
+        boolean searched = datesSpecified || type != null || guests != 1 || theme != null || minPrice != null
+            || maxPrice != null || amenity != null;
+        var selectedAmenities = amenity == null ? Set.<Amenity>of() : amenity;
         LocalDate tomorrow = LocalDate.now(clock).plusDays(1);
-        model.addAttribute("checkIn", searched ? checkIn : tomorrow);
-        model.addAttribute("checkOut", searched ? checkOut : tomorrow.plusDays(1));
+        model.addAttribute("checkIn", datesSpecified ? checkIn : tomorrow);
+        model.addAttribute("checkOut", datesSpecified ? checkOut : tomorrow.plusDays(1));
         model.addAttribute("type", type);
         model.addAttribute("guests", guests);
         model.addAttribute("roomTypes", RoomType.values());
         model.addAttribute("searched", searched);
+        var themes = rooms.themes();
+        model.addAttribute("themes", themes);
+        model.addAttribute("themesByCode", themes.stream().collect(java.util.stream.Collectors.toMap(RoomTheme::code, t -> t)));
+        model.addAttribute("filterTheme", theme);
+        model.addAttribute("amenityOptions", Amenity.values());
+        model.addAttribute("selectedAmenities", selectedAmenities);
+        model.addAttribute("minPrice", minPrice);
+        model.addAttribute("maxPrice", maxPrice);
         try {
-            StayDates dates = new StayDates(searched ? checkIn : tomorrow, searched ? checkOut : tomorrow.plusDays(1));
-            var offers = rooms.offers(new SearchCriteria(dates, type, guests));
+            StayDates dates = new StayDates(datesSpecified ? checkIn : tomorrow, datesSpecified ? checkOut : tomorrow.plusDays(1));
+            var offers = rooms.offers(new SearchCriteria(dates, type, guests),
+                new RoomFilter(theme, minPrice, maxPrice, selectedAmenities, sort));
             model.addAttribute("availableCount", offers.stream().filter(RoomOffer::available).count());
             model.addAttribute("offerCount", offers.size());
             model.addAttribute("nights", dates.nights());
             model.addAttribute("availability", availability);
             model.addAttribute("sort", sort);
             var visible = offers.stream().filter(o -> !"available".equals(availability) || o.available());
-            if ("price".equals(sort)) visible = visible.sorted(java.util.Comparator.comparing(o -> o.room().nightlyRate()));
-            else if ("capacity".equals(sort)) visible = visible.sorted(java.util.Comparator.comparingInt(o -> o.room().capacity()));
             model.addAttribute("offers", visible.toList());
         } catch (RuleViolation error) {
             model.addAttribute("error", error.getMessage());
         }
         return "rooms";
+    }
+
+    @GetMapping("/rooms/theme/{code}")
+    String theme(@PathVariable String code, Model model) {
+        model.addAttribute("theme", rooms.theme(code));
+        return "room-theme";
     }
 
     @GetMapping("/rooms/{id}")
@@ -92,6 +113,8 @@ public class PortalController {
         }
         RoomDetails details = rooms.details(id, new StayDates(checkIn, checkOut), principal, guests);
         model.addAttribute("details", details);
+        model.addAttribute("roomTheme", details.room().themeCode() == null ? null : rooms.theme(details.room().themeCode()));
+        model.addAttribute("amenities", rooms.amenities(id));
         model.addAttribute("type", type);
         model.addAttribute("availability", availability);
         model.addAttribute("sort", sort);

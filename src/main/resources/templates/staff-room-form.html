@@ -22,6 +22,15 @@
           <label>Nightly price in CNY (required)<input class="form-control" type="number" min="0" step="0.01" name="nightlyRate" th:value="${room.nightlyRate()}" required></label>
           <label>Capacity (required)<input class="form-control" type="number" min="1" name="capacity" th:value="${room.capacity()}" required></label>
         </div>
+        <input type="hidden" name="catalogueFields" value="true">
+        <label>Theme<select class="form-select" name="themeCode">
+          <option value="">No theme</option>
+          <option th:each="concept : ${themes}" th:value="${concept.code()}" th:text="${concept.name()}" th:selected="${concept.code() == room.themeCode()}"></option>
+        </select></label>
+        <fieldset class="catalogue-amenities"><legend>Searchable amenities</legend>
+          <label th:each="option : ${amenityOptions}"><input class="form-check-input" type="checkbox" name="amenity"
+            th:value="${option}" th:checked="${selectedAmenities.contains(option)}"> <span th:text="${option.label()}"></span></label>
+        </fieldset>
         <div><label for="facilities">Facilities</label><textarea id="facilities" class="form-control" name="facilities" rows="3" th:text="${room.facilities()}"></textarea></div>
         <div th:if="${room.id() == 0}"><label for="manual-status">Manual status (required)</label><select id="manual-status" class="form-select" name="status" required>
           <option th:each="option : ${statuses}" th:value="${option}" th:text="${#strings.replace(option.name(),'_',' ')}" th:selected="${option == room.status()}"></option>

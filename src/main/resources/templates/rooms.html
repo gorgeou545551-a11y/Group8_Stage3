@@ -20,7 +20,24 @@
       </select></div>
       <label>Guests (required)<input class="form-control" type="number" name="guests" min="1" th:value="${guests}" required></label>
       <button class="btn btn-primary" type="submit">Search</button>
-      <div class="search-secondary"><label>Availability<select class="form-select" name="availability"><option value="all" th:selected="${availability != 'available'}">All matching rooms</option><option value="available" th:selected="${availability == 'available'}">Available only</option></select></label><label>Sort by<select class="form-select" name="sort"><option value="default">Room number</option><option value="price" th:selected="${sort == 'price'}">Price: low to high</option><option value="capacity" th:selected="${sort == 'capacity'}">Capacity</option></select></label></div>
+      <div class="search-secondary"><label>Availability<select class="form-select" name="availability"><option value="all" th:selected="${availability != 'available'}">All matching rooms</option><option value="available" th:selected="${availability == 'available'}">Available only</option></select></label><label>Sort by<select class="form-select" name="sort"><option value="default">Room number</option><option value="price-desc" th:selected="${sort == 'price-desc'}">Price: high to low</option><option value="price" th:selected="${sort == 'price'}">Price: low to high</option><option value="capacity" th:selected="${sort == 'capacity'}">Capacity</option></select></label></div>
+      <details class="collection-filters" th:open="${(filterTheme != null and !filterTheme.isBlank()) or minPrice != null or maxPrice != null or !selectedAmenities.isEmpty()}">
+        <summary>Theme, price and amenities</summary>
+        <div class="field-pair">
+          <label>Theme<select class="form-select" name="theme">
+            <option value="">All themes</option>
+            <option th:each="concept : ${themes}" th:value="${concept.code()}" th:text="${concept.name()}" th:selected="${concept.code() == filterTheme}"></option>
+          </select></label>
+          <div class="field-pair">
+            <label>Min. CNY / night<input class="form-control" name="minPrice" type="number" min="0" step="0.01" th:value="${minPrice}"></label>
+            <label>Max. CNY / night<input class="form-control" name="maxPrice" type="number" min="0" step="0.01" th:value="${maxPrice}"></label>
+          </div>
+        </div>
+        <fieldset class="catalogue-amenities"><legend>Amenities</legend>
+          <label th:each="option : ${amenityOptions}"><input class="form-check-input" type="checkbox" name="amenity"
+            th:value="${option}" th:checked="${selectedAmenities.contains(option)}"> <span th:text="${option.label()}"></span></label>
+        </fieldset>
+      </details>
     </form>
     <a th:if="${availableCount != null and availableCount > 0}" class="text-link"
        th:href="@{/customer/bookings/group(checkIn=${checkIn},checkOut=${checkOut},guests=${guests})}">Reserve multiple rooms →</a>
@@ -31,12 +48,12 @@
     </div>
     <p th:if="${offers != null and offers.isEmpty()}" class="surface empty-state" role="status">No rooms match these filters. <a th:href="@{/rooms}">Reset search</a></p>
     <div th:if="${offers != null and !offers.isEmpty()}" class="room-grid collection-results">
-      <article th:each="offer : ${offers}" th:with="room=${offer.room()}" class="room-card" th:classappend="${offer.available() ? '' : 'room-unavailable'}" th:attr="data-room-state=${offer.availability()}">
+      <article th:each="offer : ${offers}" th:with="room=${offer.room()},concept=${room.themeCode() == null ? null : themesByCode.get(room.themeCode())}" class="room-card" th:classappend="${offer.available() ? '' : 'room-unavailable'}" th:attr="data-room-state=${offer.availability()}">
         <img alt="" width="1160" height="773" loading="lazy"
-             th:src="@{/webjars/group8-resort/{file}.webp(file=${#strings.toLowerCase(room.type().name())})}">
+             th:src="@{/webjars/group8-resort/{file}(file=${concept == null ? #strings.toLowerCase(room.type().name()) + '.webp' : concept.imageFile()})}">
         <div class="room-card-body">
           <p class="eyebrow" th:text="${#strings.capitalize(#strings.toLowerCase(room.type().name()))}"></p>
-          <h3><a th:href="@{/rooms/{id}(id=${room.id()},checkIn=${checkIn},checkOut=${checkOut},guests=${guests},type=${type},availability=${availability},sort=${sort})}" th:text="${'Room ' + room.number()}"></a></h3>
+          <h3><a th:href="@{/rooms/{id}(id=${room.id()},checkIn=${checkIn},checkOut=${checkOut},guests=${guests},type=${type},availability=${availability},sort=${sort})}" th:text="${concept == null ? 'Room ' + room.number() : concept.name() + ' · Room ' + room.number()}"></a></h3>
           <span class="status-chip room-state" th:attr="data-status=${offer.availability()}" th:text="${#strings.replace(offer.availability(),'_',' ')}"></span>
           <p class="room-facilities" th:text="${room.facilities()}"></p>
           <div class="room-card-meta"><span th:text="${'Up to ' + room.capacity() + (room.capacity() == 1 ? ' guest' : ' guests')}"></span>
@@ -48,6 +65,17 @@
       </article>
     </div>
     <p th:if="${offers != null and !offers.isEmpty()}" class="image-note">Room category images are illustrative.</p>
+  </section>
+  <section class="shell page-content theme-collection" aria-labelledby="theme-heading">
+    <h2 id="theme-heading">The themed collection</h2>
+    <p>Six original room concepts. AI-generated images illustrate each design.</p>
+    <div class="room-grid">
+      <article class="room-card" th:each="concept : ${themes}">
+        <img th:src="@{/webjars/group8-resort/{file}(file=${concept.imageFile()})}" width="1160" height="773" loading="lazy" alt="">
+        <div class="room-card-body"><h3><a th:href="@{/rooms/theme/{code}(code=${concept.code()})}" th:text="${concept.name()}"></a></h3>
+          <p th:text="${concept.description()}"></p></div>
+      </article>
+    </div>
   </section>
 </main>
 <footer th:replace="~{layout :: siteFooter}"></footer>
