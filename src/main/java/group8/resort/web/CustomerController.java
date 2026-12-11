@@ -15,6 +15,9 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 @RequestMapping("/customer")
 public class CustomerController {
+    private static final java.time.format.DateTimeFormatter HOLD_TIME =
+        java.time.format.DateTimeFormatter.ofPattern("dd MMM uuuu, HH:mm 'China time'", Locale.ENGLISH)
+            .withZone(group8.resort.ResortApplication.BUSINESS_ZONE);
     private final BookingService bookings;
     private final RoomService rooms;
     private final PaymentService payments;
@@ -39,7 +42,10 @@ public class CustomerController {
         model.addAttribute("customerName", accounts.customerName(user.id(), user.email()));
         model.addAttribute("bookingCount", history.size());
         model.addAttribute("nextStay", history.stream().filter(b -> b.status() == BookingStatus.CONFIRMED && b.dates().checkOut().isAfter(today)).min(java.util.Comparator.comparing(b -> b.dates().checkIn())).orElse(null));
-        model.addAttribute("pendingStay", history.stream().filter(b -> b.status() == BookingStatus.PENDING_PAYMENT && b.holdUntil().isAfter(now)).findFirst().orElse(null));
+        var pending = history.stream().filter(b -> b.status() == BookingStatus.PENDING_PAYMENT && b.holdUntil().isAfter(now))
+            .sorted(Comparator.comparing(Booking::holdUntil)).toList();
+        model.addAttribute("pendingStays", pending);
+        model.addAttribute("pendingRoomCounts", bookings.roomsFor(pending));
         return "customer";
     }
 
@@ -55,14 +61,14 @@ public class CustomerController {
     @GetMapping("/bookings/new")
     String newBooking(@AuthenticationPrincipal Principal user, @RequestParam long roomId,
                       @RequestParam LocalDate checkIn, @RequestParam LocalDate checkOut,
-                      @RequestParam(defaultValue = "1") int guests, Model model) {
+                      @RequestParam(defaultValue = "1") int guests, @RequestParam MultiValueMap<String, String> params, Model model) {
         RoomDetails details = rooms.details(roomId, new StayDates(checkIn, checkOut), user, guests);
         if (!"AVAILABLE".equals(details.availability())) {
-            return "redirect:/rooms/" + roomId + "?checkIn=" + checkIn + "&checkOut=" + checkOut + "&guests=" + guests;
+            return "redirect:" + CatalogueQuery.link("/rooms/" + roomId, CatalogueQuery.withStay(params, checkIn, checkOut, guests));
         }
         var form = new BookingRequest(roomId, details.dates(), accounts.customerName(user.id(), user.email()), guests, user.email(), "");
         model.addAttribute("requestToken", UUID.randomUUID());
-        return bookingForm(model, details.room(), form, user.id());
+        return bookingForm(model, details.room(), form, user.id(), params);
     }
 
     @PostMapping("/bookings")
@@ -70,7 +76,7 @@ public class CustomerController {
                 @RequestParam LocalDate checkIn, @RequestParam LocalDate checkOut,
                 @RequestParam String guestName, @RequestParam int guestCount,
                 @RequestParam String contactEmail, @RequestParam(required = false) String specialRequest,
-                @RequestParam(required = false) UUID requestToken, Model model) {
+                @RequestParam(required = false) UUID requestToken, @RequestParam MultiValueMap<String, String> params, Model model) {
         var form = new BookingRequest(roomId, new StayDates(checkIn, checkOut),
             guestName, guestCount, contactEmail, specialRequest);
         try {
@@ -79,23 +85,30 @@ public class CustomerController {
         } catch (RuleViolation error) {
             model.addAttribute("error", error.getMessage());
             model.addAttribute("requestToken", requestToken == null ? UUID.randomUUID() : requestToken);
-            return bookingForm(model, rooms.activeRoom(roomId), form, user.id());
+            return bookingForm(model, rooms.activeRoom(roomId), form, user.id(), params);
         }
     }
 
     @GetMapping("/bookings/group")
     String group(@AuthenticationPrincipal Principal user, @RequestParam LocalDate checkIn,
                  @RequestParam LocalDate checkOut, @RequestParam(defaultValue = "1") int guests,
-                 @RequestParam(required = false) Long roomId, Model model) {
+                 @RequestParam(required = false) Long roomId,
+                 @RequestParam(name = "selectedRoom", required = false) List<Long> selectedRooms,
+                 @RequestParam MultiValueMap<String, String> params, Model model) {
         var names = new org.springframework.util.LinkedMultiValueMap<String, String>();
-        model.addAttribute("defaultGuests", Math.max(1, guests));
-        var selected = roomId == null ? List.<Long>of() : List.of(roomId);
-        if (roomId != null) {
-            names.set("guestName-" + roomId, accounts.customerName(user.id(), user.email()));
-            names.set("guestCount-" + roomId, Integer.toString(guests));
+        var selection = new LinkedHashSet<Long>();
+        if (roomId != null) selection.add(roomId);
+        if (selectedRooms != null) selection.addAll(selectedRooms);
+        if (selection.size() > GroupBookingRequest.MAX_ROOMS) {
+            model.addAttribute("error", "Choose up to 20 rooms for one reservation.");
         }
+        var selected = selection.stream().limit(GroupBookingRequest.MAX_ROOMS).toList();
+        if (!selected.isEmpty()) {
+            names.set("guestName-" + selected.get(0), accounts.customerName(user.id(), user.email()));
+        }
+        model.addAttribute("defaultGuests", Math.max(1, guests));
         return groupForm(user, model, new StayDates(checkIn, checkOut), selected, names,
-            user.email(), "", "", UUID.randomUUID());
+            user.email(), "", "", UUID.randomUUID(), params);
     }
 
     @PostMapping("/bookings/group")
@@ -103,19 +116,21 @@ public class CustomerController {
                      @RequestParam LocalDate checkOut, @RequestParam(name = "selectedRoom", required = false) List<Long> selected,
                      @RequestParam String contactEmail, @RequestParam String contactPhone,
                      @RequestParam(defaultValue = "") String specialRequest,
+                     @RequestParam(defaultValue = "1") int guests,
                      @RequestParam UUID requestToken, @RequestParam MultiValueMap<String, String> fields, Model model) {
         var dates = new StayDates(checkIn, checkOut);
         var ids = selected == null ? List.<Long>of() : selected;
         try {
             if (ids.size() > GroupBookingRequest.MAX_ROOMS) throw new RuleViolation("Choose between 1 and 20 rooms.");
-            var guests = ids.stream().map(id -> new GroupBookingRequest.GuestRoom(id,
+            var guestRooms = ids.stream().map(id -> new GroupBookingRequest.GuestRoom(id,
                 fields.getFirst("guestName-" + id), parseGuests(fields.getFirst("guestCount-" + id)))).toList();
             var saved = bookings.createGroup(user.id(),
-                new GroupBookingRequest(dates, guests, contactEmail, contactPhone, specialRequest, requestToken));
+                new GroupBookingRequest(dates, guestRooms, contactEmail, contactPhone, specialRequest, requestToken));
             return "redirect:/customer/bookings/" + saved.booking().id();
         } catch (RuleViolation error) {
             model.addAttribute("error", error.getMessage());
-            return groupForm(user, model, dates, ids, fields, contactEmail, contactPhone, specialRequest, requestToken);
+            model.addAttribute("defaultGuests", Math.max(1, guests));
+            return groupForm(user, model, dates, ids, fields, contactEmail, contactPhone, specialRequest, requestToken, fields);
         }
     }
 
@@ -128,7 +143,8 @@ public class CustomerController {
     }
 
     private String groupForm(Principal user, Model model, StayDates dates, List<Long> selected,
-                             MultiValueMap<String, String> fields, String email, String phone, String note, UUID token) {
+                             MultiValueMap<String, String> fields, String email, String phone, String note, UUID token,
+                             MultiValueMap<String, String> params) {
         var choices = new ArrayList<Room>();
         try {
             choices.addAll(rooms.search(new SearchCriteria(dates, null, 1)).rooms());
@@ -138,6 +154,14 @@ public class CustomerController {
         model.addAttribute("choices", choices);
         model.addAttribute("themesByCode", rooms.themesByCode());
         if (!model.containsAttribute("defaultGuests")) model.addAttribute("defaultGuests", 1);
+        int defaultGuests = (int) model.getAttribute("defaultGuests");
+        var search = CatalogueQuery.withStay(params, dates.checkIn(), dates.checkOut(), defaultGuests);
+        model.addAttribute("filters", CatalogueQuery.filters(params));
+        model.addAttribute("catalogueBack", CatalogueQuery.link("/rooms", search));
+        var availableIds = choices.stream().map(Room::id).collect(java.util.stream.Collectors.toSet());
+        if (selected.stream().anyMatch(id -> !availableIds.contains(id))) {
+            model.addAttribute("selectionNotice", "Some selected rooms are unavailable for these dates. Choose a replacement below.");
+        }
         model.addAttribute("dates", dates);
         model.addAttribute("selected", new HashSet<>(selected));
         model.addAttribute("fields", fields);
@@ -149,10 +173,15 @@ public class CustomerController {
         return "group-book";
     }
 
-    private String bookingForm(Model model, Room room, BookingRequest form, long customerId) {
+    private String bookingForm(Model model, Room room, BookingRequest form, long customerId, MultiValueMap<String, String> params) {
         model.addAttribute("room", room);
         model.addAttribute("form", form);
         model.addAttribute("roomTheme", room.themeCode() == null ? null : rooms.theme(room.themeCode()));
+        var search = CatalogueQuery.withStay(params, form.dates().checkIn(), form.dates().checkOut(), form.guestCount());
+        model.addAttribute("roomBack", CatalogueQuery.link("/rooms/" + room.id(), search));
+        model.addAttribute("catalogueBack", CatalogueQuery.link("/rooms", search));
+        model.addAttribute("groupBookingLink", CatalogueQuery.link("/customer/bookings/group", search) + "&roomId=" + room.id());
+        model.addAttribute("filters", CatalogueQuery.filters(params));
         boolean activeMember = memberships.status(customerId).active();
         model.addAttribute("activeMember", activeMember);
         if (form.dates().checkIn() != null && form.dates().checkOut() != null) {
@@ -171,8 +200,7 @@ public class CustomerController {
 
     @GetMapping("/bookings/{id}")
     String booking(@AuthenticationPrincipal Principal user, @PathVariable int id, Model model) {
-        model.addAttribute("details", bookings.view(user.id(), id));
-        model.addAttribute("serverNow", bookings.now());
+        reservation(model, bookings.view(user.id(), id));
         return "booking-details";
     }
 
@@ -182,9 +210,15 @@ public class CustomerController {
         if (!detail.payable()) {
             return "redirect:/customer/bookings/" + id;
         }
-        model.addAttribute("details", detail);
-        model.addAttribute("serverNow", bookings.now());
+        reservation(model, detail);
         return "payment";
+    }
+
+    private void reservation(Model model, BookingDetails details) {
+        var booking = details.booking();
+        model.addAttribute("details", details);
+        model.addAttribute("serverNow", bookings.now());
+        model.addAttribute("holdTime", HOLD_TIME.format(booking.holdUntil()));
     }
 
     @PostMapping("/bookings/{id}/payment")

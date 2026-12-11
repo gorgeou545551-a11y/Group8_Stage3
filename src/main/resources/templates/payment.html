@@ -11,7 +11,7 @@
     <nav class="checkout-steps" aria-label="Reservation progress"><ol><li><span>01</span> Guest details</li><li aria-current="step"><span>02</span> Payment</li><li><span>03</span> Confirmation</li></ol></nav>
     <div class="split-layout checkout-layout">
       <form class="surface stack full-form" method="post" th:action="@{/customer/bookings/{id}/payment(id=${booking.id()})}">
-        <div th:if="${details.payable()}" class="hold-visual" th:attr="data-deadline=${booking.holdUntil()},data-server-now=${serverNow}"><p class="eyebrow">YOUR RESERVATION IS HELD</p><div class="hold-dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="dial-track"/><circle cx="60" cy="60" r="52" class="dial-progress"/></svg><strong data-hold-display>—</strong></div><p data-hold-message>Complete payment before the deadline.</p><small>Deadline (UTC): <span th:text="${booking.holdUntil()}"></span></small></div>
+        <div th:if="${details.payable()}" class="hold-visual" th:attr="data-deadline=${booking.holdUntil()},data-server-now=${serverNow}"><p class="eyebrow">YOUR RESERVATION IS HELD</p><div class="hold-dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="dial-track"/><circle cx="60" cy="60" r="52" class="dial-progress"/></svg><strong data-hold-display>—</strong></div><p data-hold-message>Complete payment before the deadline.</p><small>Hold expires <time th:datetime="${booking.holdUntil()}" th:text="${holdTime}"></time></small></div>
         <h2 class="form-title">Choose a payment method</h2>
         <p class="form-text m-0">This is a simulated payment. No charge is made and no payment credentials are required.</p>
         <input type="hidden" name="amount" th:value="${booking.quotedTotal().toPlainString()}">
@@ -22,8 +22,7 @@
       <aside class="surface reservation-panel">
         <img class="booking-photo" th:src="@{/webjars/group8-resort/{file}.webp(file=${#strings.toLowerCase(booking.roomType().name())})}" alt="Illustrative room interior" width="1160" height="773">
         <p class="eyebrow" th:text="${'Booking #' + booking.id()}"></p>
-        <h2 class="form-title">Amount due</h2>
-        <p class="display-price" th:text="${'CNY ' + booking.quotedTotal().toPlainString()}"></p>
+        <div th:replace="~{reservation :: total('Amount due', ${booking.quotedTotal()})}"></div>
         <dl class="key-values mb-0">
           <dt>Rooms</dt><dd th:text="${details.rooms().size()}"></dd>
           <dt th:if="${details.memberSavings().signum() > 0}">Member savings</dt>
@@ -31,9 +30,7 @@
           <dt>Check-in</dt><dd th:text="${booking.dates().checkIn()}"></dd>
           <dt>Check-out</dt><dd th:text="${booking.dates().checkOut()}"></dd>
         </dl>
-        <ul class="booking-unit-list" aria-label="Reserved rooms">
-          <li th:each="unit : ${details.rooms()}" th:text="${'Room ' + unit.number() + ' · ' + unit.guestName() + ' · ' + unit.guestCount() + ' guest(s)'}"></li>
-        </ul>
+        <ul th:replace="~{reservation :: roomList(${details.rooms()})}"></ul>
       </aside>
     </div>
   </section>

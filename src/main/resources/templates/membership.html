@@ -4,25 +4,111 @@
 <body>
 <header th:replace="~{layout :: siteHeader}"></header>
 <main id="main" class="resort-page membership-page">
-  <section class="shell page-content">
-    <a class="back-link" th:href="@{/customer}">← My account</a>
-    <p class="eyebrow">Group 8 Resort</p><h1>Membership</h1>
-    <div th:replace="~{layout :: error}"></div><div th:replace="~{layout :: success}"></div>
-    <div class="split-layout">
-      <div class="surface">
-        <h2 class="form-title">Membership status</h2>
-        <p th:if="${membership.active()}" class="alert alert-success" role="status" th:text="${'Active since ' + membership.startDate()}"></p>
-        <p th:unless="${membership.active()}" class="muted">Your membership is inactive.</p>
-        <p>Active members receive a 10% discount on room charges.</p><div class="member-comparison"><span>Example room charges</span><strong><s>CNY 1,000</s> → CNY 900</strong><small>Illustrative: CNY 100 saved. With a CNY 99 one-time fee, break-even is CNY 990 in eligible room charges.</small></div>
-        <form th:unless="${membership.active()}" class="stack membership-form" method="post" th:action="@{/customer/membership}">
-          <p class="fw-semibold mb-0" th:text="${'One-time fee CNY ' + fee.toPlainString()}"></p>
+  <section class="membership-hero" data-parallax aria-labelledby="membership-title">
+    <img class="membership-hero-photo" th:src="@{/webjars/group8-resort/facilities.webp}" width="1160" height="653" alt="" fetchpriority="high">
+    <div class="shell membership-hero-content">
+      <p class="eyebrow">Group 8 Resort Membership</p>
+      <h1 id="membership-title">The Retreat <em>Club.</em></h1>
+      <p>Make more of every return to Group 8 Resort.</p>
+      <a class="membership-hero-link" href="#membership-benefits">Explore member benefits <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <section class="membership-benefits-band" id="membership-benefits" aria-labelledby="benefits-title">
+    <div class="shell membership-benefits-content">
+      <figure data-reveal>
+        <img th:src="@{/webjars/group8-resort/deluxe.webp}" width="1160" height="773" alt="Illustrative resort guest room" loading="lazy">
+      </figure>
+      <div>
+        <p class="eyebrow">The Retreat Club</p>
+        <h2 id="benefits-title">A member rate for <em>every return.</em></h2>
+        <p>From a quiet weekend to a family holiday, joining the club gives you a lower room rate each time you make a new reservation with active membership.</p>
+        <ul class="membership-perks">
+          <li><strong>10% off room charges</strong><p>Your member rate applies to new bookings made after activation.</p></li>
+          <li><strong>Single-room and multi-room stays</strong><p>Use your member rate on a getaway for two or a stay with family and friends.</p></li>
+          <li><strong>One-time activation</strong><p>Join the Retreat Club once. View your status and activation date from your account.</p></li>
+        </ul>
+        <div th:replace="~{layout :: error}"></div>
+        <div th:replace="~{layout :: success}"></div>
+        <div th:if="${membership.active()}" class="membership-join-panel">
+          <h3>Membership active</h3>
+          <p th:text="${'Active since ' + membership.startDate()}"></p>
+          <p>Retreat Club Member · 10% off room charges</p>
+          <a th:href="@{/rooms}" class="btn btn-light-outline">Search rooms <span aria-hidden="true">→</span></a>
+        </div>
+        <form th:unless="${membership.active()}" class="stack membership-form membership-join-panel" method="post" th:action="@{/customer/membership}">
+          <div class="membership-fee">
+            <span>One-time membership fee</span>
+            <strong th:text="${'CNY ' + fee.toPlainString()}"></strong>
+          </div>
           <input type="hidden" name="amount" th:value="${fee.toPlainString()}">
           <div th:replace="~{layout :: methods}"></div>
           <button class="btn btn-primary">Pay membership fee</button>
         </form>
-        <a th:if="${membership.active()}" th:href="@{/rooms}" class="btn btn-primary">Search rooms</a>
       </div>
-      <aside class="membership-benefit" th:classappend="${membership.active() ? 'member-active' : 'member-inactive'}"><div class="member-brand"><span>GROUP 8 RESORT</span><span aria-hidden="true">✳</span></div><p class="member-title">The Retreat Club.</p><p class="member-card-state" th:text="${membership.active() ? 'ACTIVE MEMBER' : 'MEMBERSHIP PREVIEW'}"></p><p class="eyebrow">Member rate</p><p class="benefit-price">10% off</p><p>Applied to room charges when you create a booking with an active membership.</p></aside>
+    </div>
+  </section>
+  <section class="membership-tiers" data-membership-carousel aria-labelledby="membership-tiers-title">
+    <div class="shell membership-tier-content">
+      <header class="membership-tier-heading" data-reveal>
+        <h2 id="membership-tiers-title">Explore the <em>club cards.</em></h2>
+        <p>Compare the current Member rate with the proposed Silver and Gold tiers. The checkout currently applies the Member rate.</p>
+      </header>
+      <div class="membership-deck" data-membership-deck>
+        <div class="membership-card-picker" data-membership-picker>
+          <a class="membership-tier-card tier-member" href="#tier-member" data-tilt>
+            <span class="tier-card-brand">Group 8 Resort</span>
+            <span class="tier-card-mark" aria-hidden="true">8</span>
+            <span class="tier-card-title">Member</span>
+            <span class="tier-card-caption">10% off room charges</span>
+          </a>
+          <a class="membership-tier-card tier-silver" href="#tier-silver" data-tilt>
+            <span class="tier-card-brand">Group 8 Resort</span>
+            <span class="tier-card-mark" aria-hidden="true">8</span>
+            <span class="tier-card-title">Silver Elite</span>
+            <span class="tier-card-caption">Proposed · 10 paid nights · 15% off</span>
+          </a>
+          <a class="membership-tier-card tier-gold" href="#tier-gold" data-tilt>
+            <span class="tier-card-brand">Group 8 Resort</span>
+            <span class="tier-card-mark" aria-hidden="true">8</span>
+            <span class="tier-card-title">Gold Elite</span>
+            <span class="tier-card-caption">Proposed · 25 paid nights · 20% off</span>
+          </a>
+        </div>
+      </div>
+      <div class="membership-deck-controls" data-membership-controls hidden>
+        <button class="membership-deck-arrow" type="button" data-membership-step="-1" aria-label="Previous membership card">←</button>
+        <div class="membership-deck-dots" role="tablist" aria-label="Membership cards">
+          <button type="button" role="tab" id="card-member" aria-controls="tier-member" aria-label="Member"></button>
+          <button type="button" role="tab" id="card-silver" aria-controls="tier-silver" aria-label="Silver Elite"></button>
+          <button type="button" role="tab" id="card-gold" aria-controls="tier-gold" aria-label="Gold Elite"></button>
+        </div>
+        <button class="membership-deck-arrow" type="button" data-membership-step="1" aria-label="Next membership card">→</button>
+      </div>
+      <p class="visually-hidden" data-membership-announcement role="status"></p>
+      <section class="membership-tier-panel" id="tier-member" aria-labelledby="member-tier-title">
+        <h3 id="member-tier-title">Retreat Club Member</h3>
+        <dl>
+          <div><dt>Member room rate</dt><dd>Save 10% on new bookings with active membership. For example, CNY 1,000 in eligible room charges becomes CNY 900.</dd></div>
+          <div><dt>One-time activation</dt><dd th:text="${'Join for a single payment of CNY ' + fee.toPlainString() + '.'}"></dd></div>
+          <div><dt>Your account</dt><dd>Check your activation date and see the member rate when you start a reservation.</dd></div>
+        </dl>
+      </section>
+      <section class="membership-tier-panel" id="tier-silver" aria-labelledby="silver-tier-title">
+        <h3 id="silver-tier-title">Silver Elite · proposed benefits</h3>
+        <dl>
+          <div><dt>How to qualify</dt><dd>Activate Retreat Club membership and reach 10 paid nights to move up to Silver Elite.</dd></div>
+          <div><dt>15% off room charges</dt><dd>Save 15% on eligible room charges for new bookings at the Silver rate.</dd></div>
+          <div><dt>Priority for late checkout</dt><dd>Request extra time on departure day. Late checkout depends on room availability.</dd></div>
+        </dl>
+      </section>
+      <section class="membership-tier-panel" id="tier-gold" aria-labelledby="gold-tier-title">
+        <h3 id="gold-tier-title">Gold Elite · proposed benefits</h3>
+        <dl>
+          <div><dt>25 paid nights · 20% off</dt><dd>Reach 25 paid nights with active membership to qualify for Gold Elite and save 20% on eligible room charges for new bookings.</dd></div>
+          <div><dt>Room upgrades</dt><dd>Request an upgrade. The resort can confirm it when a higher room category is available.</dd></div>
+          <div><dt>2 PM late checkout</dt><dd>Request checkout as late as 2 PM on your departure day, subject to room availability.</dd></div>
+        </dl>
+      </section>
     </div>
   </section>
 </main>

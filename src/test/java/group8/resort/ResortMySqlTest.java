@@ -286,12 +286,13 @@ class ResortMySqlTest {
         mvc.perform(get("/experience"))
             .andExpect(status().isOk()).andExpect(view().name("experience"))
             .andExpect(content().string(org.hamcrest.Matchers.containsString("Every escape")));
-        mvc.perform(get("/"))
-            .andExpect(status().is3xxRedirection())
-            .andExpect(redirectedUrl("/webjars/group8-resort/motion-v2/story-full.html"));
+        String story = "/webjars/group8-resort/motion-v2/story-full.html";
+        mvc.perform(get("/")).andExpect(redirectedUrl(story));
+        mvc.perform(get("/").param("autoplay", "0")).andExpect(redirectedUrl(story + "?autoplay=0"));
         mvc.perform(get("/home"))
-            .andExpect(status().isOk())
-            .andExpect(content().string(org.hamcrest.Matchers.containsString("/webjars/group8-resort/motion-v2/story-full.html")));
+            .andExpect(status().isOk()).andExpect(view().name("home"))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("Check availability")))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString(story)));
         mvc.perform(get("/webjars/group8-resort/motion.css")).andExpect(status().isOk());
         mvc.perform(get("/webjars/group8-resort/motion.js")).andExpect(status().isOk());
     }
@@ -722,7 +723,8 @@ class ResortMySqlTest {
         MockHttpSession session = signIn("new@example.test");
         mvc.perform(get("/customer").session(session)).andExpect(status().isOk());
         mvc.perform(get("/customer/membership").session(session)).andExpect(status().isOk())
-            .andExpect(content().string(org.hamcrest.Matchers.containsString("One-time fee CNY 99.00")))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("One-time membership fee")))
+            .andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"amount\" value=\"99.00\"")))
             .andExpect(content().string(org.hamcrest.Matchers.containsString("for=\"payment-method\"")));
         mvc.perform(get("/rooms/" + room.id())).andExpect(status().isOk());
         mvc.perform(get("/customer/bookings/new").session(session).param("roomId",Long.toString(room.id()))
@@ -772,7 +774,7 @@ class ResortMySqlTest {
                         var result = client.send(request, java.net.http.HttpResponse.BodyHandlers.ofString());
                         durations[startIndex + i] = System.nanoTime() - started;
                         assertThat(result.statusCode()).isEqualTo(200);
-                        assertThat(result.body()).contains("Room BENCH-99", "Rooms available for your stay");
+                        assertThat(result.body()).contains("Room BENCH-99", "Available rooms");
                     }
                     return null;
                 }));

@@ -50,6 +50,7 @@
 /* Phase 6: editorial closing marquee; no fabricated customer testimony. */
 html,body{max-width:100%;overflow-x:clip}
 .journey-actions{display:flex;align-items:center;gap:18px;pointer-events:auto}
+.static-story .journey-actions{flex-wrap:wrap}
 [data-autoplay-toggle],[data-review-toggle]{border:1px solid currentColor;color:inherit;background:transparent;padding:7px 11px;font-size:11px;letter-spacing:.04em;border-radius:2px;white-space:nowrap}
 .finish{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.55fr);align-items:center;gap:0;overflow:hidden;padding:clamp(64px,8vw,130px) 0 clamp(64px,8vw,130px) max(6vw,24px);min-height:70vh}
 .finish>.finish-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px;position:relative;z-index:2;min-width:0;padding-right:20px}
@@ -88,3 +89,6 @@ html,body{max-width:100%;overflow-x:clip}
 .gallery-concept .gallery-body { grid-template-columns: 1fr; }
 .gallery-concept .gallery-body h3 { font-size: clamp(23px, 3vw, 43px); }
 .static-rooms { grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); }
+.story-book-link, .theme-story-link { text-decoration: underline; text-underline-offset: .2em; }
+.gallery[aria-hidden="false"] .theme-story-link { pointer-events: auto; }
+.gallery[aria-hidden="true"] .theme-story-link { visibility: hidden; }

@@ -7,6 +7,7 @@
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const stories = [...document.querySelectorAll('[data-story]')].map(track => ({track, scenes:[...track.querySelectorAll('[data-scene]')], stage:track.querySelector('.exp-stage'), counter:track.querySelector('[data-story-count]')}));
   const parallax = [...document.querySelectorAll('[data-parallax]')];
+  const opening = document.querySelector('[data-home-opening]');
   const progress = document.querySelector('.experience-progress span');
   let observer;
   let raf = 0;
@@ -46,6 +47,22 @@
       el.style.setProperty('--parallax', `${clamp(-rect.top * .12,-35,65)}px`);
       el.style.setProperty('--hero-scale','1.12');
     });
+    if (opening) {
+      if (reduced.matches) {
+        ['--opening-zoom', '--opening-first', '--opening-second'].forEach(prop => opening.style.removeProperty(prop));
+      } else {
+        const { top, height } = opening.getBoundingClientRect();
+        const progress = clamp(-top / Math.max(1, height));
+        const move = (start, end) => {
+          const t = clamp((progress - start) / (end - start));
+          return t * t * (3 - 2 * t);
+        };
+        // Match the story opening's photo push-in and staggered masked headline on the real Home page.
+        opening.style.setProperty('--opening-zoom', String(1 + .13 * move(0, .7)));
+        opening.style.setProperty('--opening-first', `${-105 * move(.05, .43)}%`);
+        opening.style.setProperty('--opening-second', `${-105 * move(.12, .53)}%`);
+      }
+    }
     if(progress) progress.style.transform = `scaleX(${clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
   };
   const schedule = () => {if(!raf) raf = requestAnimationFrame(refresh);};

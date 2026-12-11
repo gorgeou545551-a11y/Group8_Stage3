@@ -18,8 +18,19 @@
 (() => {
   'use strict';
   document.querySelector('.membership-page .membership-benefit')?.setAttribute('data-tilt','');
-  const nav=document.querySelector('.site-links');
-  if(nav&&['http:','https:'].includes(location.protocol)){const path=location.pathname;const active=[...nav.querySelectorAll('a:not(.nav-book)')].find(a=>{const u=new URL(a.href,location.href);return !u.hash&&u.pathname!=='/'&&(path===u.pathname||path.startsWith(u.pathname+'/'));});active?.setAttribute('aria-current','page');}
+  const nav = document.querySelector('.site-navigation');
+  if (nav && ['http:', 'https:'].includes(location.protocol)) {
+    const current = location.pathname;
+    const links = [...nav.querySelectorAll('.site-links a, .site-account a')];
+    const active = links.find(link => new URL(link.href).pathname === current)
+      || links.find(link => {
+        const destination = new URL(link.href).pathname;
+        if (destination.endsWith('/')) return current === destination + 'home';
+        return current.startsWith(destination + '/')
+          || (destination.endsWith('/rooms') && current === destination.replace(/\/rooms$/, '/experience'));
+      });
+    active?.setAttribute('aria-current', 'page');
+  }
   document.querySelectorAll('main .alert').forEach(el=>el.classList.add('resort-notice'));
   const pending=new Map();
   function clear(form){const old=pending.get(form);if(old){clearTimeout(old.timer);old.button.classList.remove('is-submitting');pending.delete(form);}}

@@ -5,37 +5,68 @@
 <header th:replace="~{layout :: siteHeader}"></header>
 <main id="main" class="resort-page checkout-page">
   <section class="shell page-content">
-    <a class="back-link" th:href="@{/rooms(checkIn=${dates.checkIn()},checkOut=${dates.checkOut()})}">← Change dates</a>
+    <a class="back-link" th:href="@{${catalogueBack}}">← Back to rooms</a>
     <p class="eyebrow">Reservation</p>
     <h1>Reserve multiple rooms</h1>
-    <p th:text="${dates.checkIn() + ' to ' + dates.checkOut()}"></p>
+    <p class="checkout-stay-dates" th:text="${dates.checkIn() + ' to ' + dates.checkOut()}"></p>
+    <details class="date-edit group-date-edit">
+      <summary>Change stay dates</summary>
+      <form class="field-pair" data-group-dates method="get" th:action="@{/customer/bookings/group}">
+        <th:block th:replace="~{layout :: queryFields(${filters})}"></th:block>
+        <input type="hidden" name="guests" th:value="${defaultGuests}">
+        <input th:each="id : ${selected}" type="hidden" name="selectedRoom" th:value="${id}">
+        <label>Check-in<input class="form-control" type="date" name="checkIn" th:value="${dates.checkIn()}" required></label>
+        <label>Check-out<input class="form-control" type="date" name="checkOut" th:value="${dates.checkOut()}" required></label>
+        <button type="submit" class="btn btn-outline-primary">Check selected rooms</button>
+      </form>
+      <p class="form-text">Your rooms will be checked again. Enter guest details after confirming the new dates.</p>
+    </details>
     <div th:replace="~{layout :: error}"></div>
+    <p th:if="${selectionNotice != null}" class="alert alert-warning" role="status" th:text="${selectionNotice}"></p>
     <p th:if="${choices.isEmpty()}">No rooms are available for these dates.</p>
     <div th:unless="${choices.isEmpty()}" class="split-layout checkout-layout group-layout">
     <form class="surface stack full-form" method="post" th:action="@{/customer/bookings/group}"
           data-group-book th:attr="data-nights=${dates.nights()},data-member=${activeMember}">
+      <th:block th:replace="~{layout :: queryFields(${filters})}"></th:block>
       <input type="hidden" name="checkIn" th:value="${dates.checkIn()}">
       <input type="hidden" name="checkOut" th:value="${dates.checkOut()}">
+      <input type="hidden" name="guests" th:value="${defaultGuests}">
       <input type="hidden" name="requestToken" th:value="${requestToken}">
-      <p>Select up to 20 rooms. Enter a guest name and guest count for each selection.</p>
-      <fieldset class="group-room" th:each="room : ${choices}"
-                th:with="concept=${room.themeCode() == null ? null : themesByCode.get(room.themeCode())}"
-                data-group-room th:attr="data-nightly=${room.nightlyRate().toPlainString()}">
-        <legend class="form-title" th:text="${concept == null ? 'Room ' + room.number() : concept.name() + ' · Room ' + room.number()}"></legend>
-        <label class="group-room-choice">
-          <input class="form-check-input" type="checkbox" name="selectedRoom" th:value="${room.id()}"
-                 th:checked="${selected.contains(room.id())}">
-          Select this room
-        </label>
-        <p th:text="${room.type() + ' · Up to ' + room.capacity() + ' guests · CNY ' + room.nightlyRate() + ' / night'}"></p>
-        <div class="field-pair group-room-fields">
-          <label>Guest name<input class="form-control" data-room-field th:name="${'guestName-' + room.id()}" maxlength="100"
-            th:value="${fields.getFirst('guestName-' + room.id())}"></label>
-          <label>Guest count<input class="form-control" type="number" min="1" th:max="${room.capacity()}"
-            data-room-field th:name="${'guestCount-' + room.id()}"
-            th:value="${fields.getFirst('guestCount-' + room.id()) ?: (defaultGuests <= room.capacity() ? defaultGuests : null)}"></label>
+      <section class="group-selection" aria-labelledby="choose-rooms">
+        <h2 class="form-title" id="choose-rooms">Choose rooms</h2>
+        <div class="group-quantity" data-group-quantity hidden>
+          <label>Room type<select class="form-select" data-room-category></select></label>
+          <label>Rooms<input class="form-control" type="number" min="0" step="1" data-room-quantity></label>
+          <button type="button" class="btn btn-outline-primary" data-apply-quantity>Set quantity</button>
         </div>
-      </fieldset>
+        <fieldset class="group-room-choice" th:each="room : ${choices}"
+                  th:with="concept=${room.themeCode() == null ? null : themesByCode.get(room.themeCode())},category=${concept == null ? #strings.capitalize(#strings.toLowerCase(room.type().name())) : concept.name()}"
+                  data-group-room th:attr="data-nightly=${room.nightlyRate().toPlainString()},data-category=${category}">
+          <legend class="visually-hidden" th:text="${category + ' · Room ' + room.number()}"></legend>
+          <label>
+            <input class="form-check-input" type="checkbox" name="selectedRoom" th:value="${room.id()}" th:checked="${selected.contains(room.id())}">
+            <span th:text="${category + ' · Room ' + room.number()}"></span>
+          </label>
+          <span th:text="${'Up to ' + room.capacity() + ' · CNY ' + room.nightlyRate().toPlainString() + ' / night'}"></span>
+        </fieldset>
+      </section>
+      <section class="group-guest-list" aria-labelledby="group-guests">
+        <h2 class="form-title" id="group-guests">Guest details</h2>
+        <p data-no-selected hidden>Select a room to enter its guest details.</p>
+        <noscript><p>Enter guest details for the rooms you selected above.</p></noscript>
+        <fieldset class="group-room" th:each="room : ${choices}" th:id="${'room-guests-' + room.id()}"
+                  th:with="concept=${room.themeCode() == null ? null : themesByCode.get(room.themeCode())}">
+          <legend class="form-title" th:text="${concept == null ? 'Room ' + room.number() : concept.name() + ' · Room ' + room.number()}"></legend>
+          <div class="field-pair group-room-fields">
+            <label>Guest name<input class="form-control" data-room-field th:name="${'guestName-' + room.id()}" maxlength="100"
+              th:value="${fields.getFirst('guestName-' + room.id())}"></label>
+            <label>Guest count<input class="form-control" type="number" min="1" th:max="${room.capacity()}"
+              data-room-field th:name="${'guestCount-' + room.id()}"
+              th:value="${fields.getFirst('guestCount-' + room.id()) ?: (defaultGuests <= room.capacity() ? defaultGuests : null)}"></label>
+          </div>
+        </fieldset>
+      </section>
+      <h2 class="form-title">Contact details</h2>
       <div class="field-pair">
         <label>Contact email<input class="form-control" type="email" name="contactEmail" th:value="${contactEmail}" maxlength="254" required></label>
         <label>Contact phone<input class="form-control" type="tel" name="contactPhone" th:value="${contactPhone}" maxlength="32" autocomplete="tel" required></label>
@@ -46,18 +77,23 @@
       <aside class="surface reservation-panel group-summary" aria-label="Reservation estimate">
         <h2 class="form-title">Your stay</h2>
         <p th:text="${dates.nights() + (dates.nights() == 1 ? ' night' : ' nights')}"></p>
-        <div data-group-estimate hidden role="status" aria-atomic="true">
+        <div data-group-estimate hidden>
           <dl class="key-values">
             <dt>Rooms selected</dt><dd data-group-count>0</dd>
             <dt>Room charges</dt><dd data-group-subtotal></dd>
             <dt th:if="${activeMember}">Member savings (10%)</dt><dd th:if="${activeMember}" data-group-saving></dd>
           </dl>
-          <div class="quote-total"><span>Estimated total</span><strong data-group-total></strong></div>
+          <div class="quote-total" role="status"><span>Estimated total</span><strong data-group-total></strong></div>
         </div>
         <p>Availability and the final total are checked when the hold is created.</p>
         <a th:unless="${activeMember}" class="text-link" th:href="@{/customer/membership}">Explore membership before booking</a>
       </aside>
     </div>
+    <details class="group-mobile-summary" data-group-mobile-summary hidden>
+      <summary data-group-mobile-total>Estimated total</summary>
+      <p data-group-mobile-breakdown></p>
+      <small>The server confirms prices and room availability when you place the hold.</small>
+    </details>
   </section>
 </main>
 <footer th:replace="~{layout :: siteFooter}"></footer>

@@ -19,7 +19,7 @@ See [Motion V1 notes and verification](docs/MOTION_V1_README.md). New public pag
 
 ## Motion V2 Phase 6 — entry and playback
 
-The default `/` redirects to the complete Experience (`/webjars/group8-resort/motion-v2/story-full.html`). The original booking portal remains at `/home`; `/rooms` is unchanged. The legacy `/experience` page is retained for compatibility. Normal sign-in returns to `/home` when no saved request exists. The story auto-plays unless reduced motion, a deep link, or `?autoplay=0` is requested; wheel/touch/key input interrupts. Fictional comments at the end are explicitly labelled. See `delivery/PHASE6_REPORT.md` for test status.
+The site entry and Home link at `/` open the original 11-scene Motion V3 story (`/webjars/group8-resort/motion-v2/story-full.html`). The story's Enter resort and Find a room links take you to `/home` and `/home#availability`. The legacy `/experience` remains available. Normal sign-in returns to `/home` when no saved request exists. The story auto-plays unless reduced motion, a deep link, or `?autoplay=0` is requested. Wheel, touch, and keyboard input interrupt playback. Fictional comments are labelled.
 
 ## First run on Windows
 

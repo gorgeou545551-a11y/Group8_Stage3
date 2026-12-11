@@ -32,28 +32,42 @@ public class StaffController {
     }
 
     @GetMapping("/rooms")
-    String rooms(@RequestParam(required = false) LocalDate date, Model model) {
+    String rooms(@RequestParam(required = false) LocalDate date,
+                 @RequestParam(required = false) LocalDate through, Model model) {
         LocalDate selected = date == null ? LocalDate.now(clock) : date;
+        LocalDate last = through == null ? selected.plusDays(6) : through;
+        if (last.isBefore(selected) || last.isAfter(selected.plusDays(29))) {
+            model.addAttribute("error", "Choose an inventory range from 1 to 30 days.");
+            last = selected.plusDays(6);
+        }
         model.addAttribute("date", selected);
+        model.addAttribute("through", last);
         var rooms = staff.rooms();
         model.addAttribute("rooms", rooms);
         var states = staff.roomStates(selected);
         model.addAttribute("roomStates", states);
         model.addAttribute("stateByRoom", states.stream().collect(
             java.util.stream.Collectors.toMap(o -> o.room().id(), RoomOffer::availability)));
-        var inventory = staff.inventory(selected);
+        var inventory = staff.inventory(selected, last);
         model.addAttribute("inventory", inventory);
+        model.addAttribute("inventoryDays", inventory.size());
         model.addAttribute("peakReserved", inventory.stream().mapToLong(StaffService.DailyInventory::reserved).max().orElse(0));
         return "staff-rooms";
     }
 
     @GetMapping("/rooms/new")
-    String newRoom(Model model) {
+    String newRoom(@RequestParam(required = false) LocalDate date,
+                   @RequestParam(required = false) LocalDate through, Model model) {
+        model.addAttribute("date", date);
+        model.addAttribute("through", through);
         return form(model, new Room(0,"",RoomType.STANDARD,BigDecimal.ZERO,1,"",RoomStatus.AVAILABLE,false));
     }
 
     @GetMapping("/rooms/{id}")
-    String editRoom(@PathVariable long id, Model model) {
+    String editRoom(@PathVariable long id, @RequestParam(required = false) LocalDate date,
+                    @RequestParam(required = false) LocalDate through, Model model) {
+        model.addAttribute("date", date);
+        model.addAttribute("through", through);
         return form(model, staff.room(id));
     }
 
@@ -64,6 +78,7 @@ public class StaffController {
                 @RequestParam(defaultValue = "AVAILABLE") RoomStatus status,
                 @RequestParam(defaultValue = "false") boolean catalogueFields,
                 @RequestParam(required = false) String themeCode, @RequestParam(required = false) Set<Amenity> amenity,
+                @RequestParam(required = false) LocalDate date, @RequestParam(required = false) LocalDate through,
                 Model model, RedirectAttributes redirect) {
         Set<Amenity> selected = catalogueFields ? (amenity == null ? Set.of() : amenity) : null;
         RoomCommand command = new RoomCommand(id, number, type, nightlyRate, capacity, facilities, status, themeCode, selected);
@@ -74,34 +89,46 @@ public class StaffController {
                 staff.editRoom(command);
             }
             redirect.addFlashAttribute("success", "Room saved.");
-            return "redirect:/staff/rooms";
+            return roomListRedirect(id, date, through, redirect);
         } catch (RuleViolation error) {
             model.addAttribute("error", error.getMessage());
+            model.addAttribute("date", date);
+            model.addAttribute("through", through);
             model.addAttribute("selectedAmenities", selected == null ? Set.of() : selected);
             return form(model, new Room(id, number, type, nightlyRate, capacity, facilities, status, false, themeCode));
         }
     }
 
+    private String roomListRedirect(long id, LocalDate date, LocalDate through, RedirectAttributes redirect) {
+        if (date == null && through == null) return "redirect:/staff/rooms";
+        if (date != null) redirect.addAttribute("date", date.toString());
+        if (through != null) redirect.addAttribute("through", through.toString());
+        return "redirect:/staff/rooms#" + (id == 0 ? "add-room" : "edit-room-" + id);
+    }
+
     @PostMapping("/rooms/{id}/status")
-    String status(@PathVariable long id, @RequestParam RoomStatus status, RedirectAttributes redirect) {
+    String status(@PathVariable long id, @RequestParam RoomStatus status,
+                  @RequestParam(required = false) LocalDate date, @RequestParam(required = false) LocalDate through,
+                  RedirectAttributes redirect) {
         try {
             staff.setRoomStatus(id, status);
             redirect.addFlashAttribute("success", "Room status updated.");
         } catch (RuleViolation error) {
             redirect.addFlashAttribute("error", error.getMessage());
         }
-        return "redirect:/staff/rooms";
+        return roomListRedirect(id, date, through, redirect);
     }
 
     @PostMapping("/rooms/{id}/delete")
-    String delete(@PathVariable long id, RedirectAttributes redirect) {
+    String delete(@PathVariable long id, @RequestParam(required = false) LocalDate date,
+                  @RequestParam(required = false) LocalDate through, RedirectAttributes redirect) {
         try {
             staff.deleteRoom(id);
             redirect.addFlashAttribute("success", "Room removed from the catalogue.");
         } catch (RuleViolation error) {
             redirect.addFlashAttribute("error", error.getMessage());
         }
-        return "redirect:/staff/rooms";
+        return roomListRedirect(0, date, through, redirect);
     }
 
     @GetMapping("/bookings")

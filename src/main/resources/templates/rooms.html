@@ -4,67 +4,133 @@
 <body>
 <header th:replace="~{layout :: siteHeader}"></header>
 <main id="main" class="listing-page collection-page">
-  <section class="page-banner collection-banner">
-    <div class="shell">
-      <p class="eyebrow">Rooms &amp; suites</p><h1>Find your room.</h1>
-      <p>Choose your dates and see which rooms fit your stay.</p>
-    </div>
-  </section>
   <section class="shell search-results">
+    <header class="catalogue-heading">
+      <h1>Rooms &amp; suites</h1>
+      <a class="text-link" href="#resort-experience">Discover the resort experience <span aria-hidden="true">↓</span></a>
+    </header>
     <div th:replace="~{layout :: error}"></div>
-    <form class="search-panel search-grid" method="get" th:action="@{/rooms}">
-      <label>Check-in (required)<input class="form-control" type="date" name="checkIn" th:value="${checkIn}" required></label>
-      <label>Check-out (required)<input class="form-control" type="date" name="checkOut" th:value="${checkOut}" required></label>
-      <div><label for="search-type">Room type</label><select id="search-type" class="form-select" name="type"><option value="">All types</option>
-        <option th:each="item : ${roomTypes}" th:value="${item}" th:text="${#strings.capitalize(#strings.toLowerCase(item.name()))}" th:selected="${item == type}"></option>
-      </select></div>
-      <label>Guests (required)<input class="form-control" type="number" name="guests" min="1" th:value="${guests}" required></label>
-      <button class="btn btn-primary" type="submit">Search</button>
-      <div class="search-secondary"><label>Availability<select class="form-select" name="availability"><option value="all" th:selected="${availability != 'available'}">All matching rooms</option><option value="available" th:selected="${availability == 'available'}">Available only</option></select></label><label>Sort by<select class="form-select" name="sort"><option value="default">Room number</option><option value="price-desc" th:selected="${sort == 'price-desc'}">Price: high to low</option><option value="price" th:selected="${sort == 'price'}">Price: low to high</option><option value="capacity" th:selected="${sort == 'capacity'}">Capacity</option></select></label></div>
-      <details class="collection-filters" th:open="${(filterTheme != null and !filterTheme.isBlank()) or minPrice != null or maxPrice != null or !selectedAmenities.isEmpty()}">
-        <summary>Theme, price and amenities</summary>
-        <div class="field-pair">
+    <form class="catalogue-search" method="get" th:action="@{/rooms}" data-catalogue-search>
+      <input type="hidden" name="sort" th:value="${sort}">
+      <fieldset class="catalogue-stay">
+        <legend class="visually-hidden">Dates</legend>
+        <div class="catalogue-stay-inputs">
+          <span class="catalogue-filter-label" aria-hidden="true">Dates</span>
+          <div class="catalogue-date-range">
+            <label>Check-in<input class="form-control" type="date" name="checkIn" th:value="${checkIn}" required></label>
+            <label>Check-out<input class="form-control" type="date" name="checkOut" th:value="${checkOut}" required></label>
+          </div>
+          <output class="catalogue-nights" data-catalogue-nights aria-live="polite"
+                  th:text="${nights == null ? '' : nights + (nights == 1 ? ' night' : ' nights')}"></output>
+          <label class="catalogue-guests">Guests per room<input class="form-control" type="number" name="guests" min="1" th:value="${guests}" required></label>
+        </div>
+      </fieldset>
+      <div class="catalogue-filter-panel">
+        <fieldset class="catalogue-filter-row">
+          <legend class="visually-hidden">Price per night</legend>
+          <div class="catalogue-filter-line">
+            <span class="catalogue-filter-label" aria-hidden="true">Price <small>per night</small></span>
+            <div class="catalogue-price-inputs">
+              <label>Min. CNY<input class="form-control" name="minPrice" type="number" min="0" step="0.01" th:value="${minPrice}" placeholder="Any"></label>
+              <label>Max. CNY<input class="form-control" name="maxPrice" type="number" min="0" step="0.01" th:value="${maxPrice}" placeholder="Any"></label>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="catalogue-filter-row">
+          <legend class="visually-hidden">Features</legend>
+          <div class="catalogue-filter-line">
+            <span class="catalogue-filter-label" aria-hidden="true">Features</span>
+            <div class="catalogue-amenities">
+              <label th:each="option : ${amenityOptions}"><input class="form-check-input" type="checkbox" name="amenity"
+                th:value="${option}" th:checked="${selectedAmenities.contains(option)}"> <span th:text="${option.label()}"></span></label>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="catalogue-filter-row">
+          <legend class="visually-hidden">Room type</legend>
+          <div class="catalogue-filter-line">
+            <span class="catalogue-filter-label" aria-hidden="true">Room type</span>
+            <div class="catalogue-type-options">
+              <label><input type="radio" name="type" value="" th:checked="${type == null}"><span>Any type</span></label>
+              <label th:each="item : ${roomTypes}">
+                <input type="radio" name="type" th:value="${item}" th:checked="${item == type}">
+                <span th:text="${#strings.capitalize(#strings.toLowerCase(item.name()))}"></span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+        <div class="catalogue-filter-actions">
           <label>Theme<select class="form-select" name="theme">
             <option value="">All themes</option>
             <option th:each="concept : ${themes}" th:value="${concept.code()}" th:text="${concept.name()}" th:selected="${concept.code() == filterTheme}"></option>
           </select></label>
-          <div class="field-pair">
-            <label>Min. CNY / night<input class="form-control" name="minPrice" type="number" min="0" step="0.01" th:value="${minPrice}"></label>
-            <label>Max. CNY / night<input class="form-control" name="maxPrice" type="number" min="0" step="0.01" th:value="${maxPrice}"></label>
-          </div>
+          <label>Availability<select class="form-select" name="availability"><option value="all" th:selected="${availability != 'available'}">All matching rooms</option><option value="available" th:selected="${availability == 'available'}">Available only</option></select></label>
+          <button class="btn btn-primary" type="submit">Search</button>
         </div>
-        <fieldset class="catalogue-amenities"><legend>Amenities</legend>
-          <label th:each="option : ${amenityOptions}"><input class="form-check-input" type="checkbox" name="amenity"
-            th:value="${option}" th:checked="${selectedAmenities.contains(option)}"> <span th:text="${option.label()}"></span></label>
-        </fieldset>
-      </details>
+      </div>
     </form>
-    <a th:if="${availableCount != null and availableCount > 0 and (viewer == null or viewer.role() == 'CUSTOMER')}" class="text-link"
-       th:href="@{/customer/bookings/group(checkIn=${checkIn},checkOut=${checkOut},guests=${guests})}">Reserve multiple rooms →</a>
-    <p class="form-text search-help">Check in tomorrow or later for a stay of 1 to 30 nights.</p>
-    <div th:if="${offers != null}" class="section-heading result-heading">
-      <h2 th:text="${searched ? 'Rooms available for your stay' : 'Room catalogue'}"></h2>
-      <p th:text="${availableCount + ' available · ' + offerCount + ' matching rooms'}"></p>
+    <ul th:unless="${filterChips.isEmpty()}" class="catalogue-chips" aria-label="Applied filters">
+      <li th:each="chip : ${filterChips}"><a th:href="@{${chip.href()}}" th:aria-label="${'Remove ' + chip.label()}"><span th:text="${chip.label()}"></span> <span aria-hidden="true">×</span></a></li>
+      <li><a th:href="@{${clearFilters}}">Clear filters</a></li>
+    </ul>
+    <div th:if="${offers != null}" class="catalogue-results-heading">
+      <h2>Available rooms</h2>
+      <p th:text="${availableCount + ' available · ' + offers.size() + ' shown'}"></p>
     </div>
-    <p th:if="${offers != null and offers.isEmpty()}" class="surface empty-state" role="status">No rooms match these filters. <a th:href="@{/rooms}">Reset search</a></p>
+    <form th:if="${offers != null}" class="catalogue-sort" method="get" th:action="@{/rooms}" aria-label="Sort rooms">
+      <th:block th:each="parameter : ${searchQuery}" th:if="${parameter.key != 'sort'}">
+        <input th:each="value : ${parameter.value}" type="hidden" th:name="${parameter.key}" th:value="${value}">
+      </th:block>
+      <span>Sort by</span>
+      <button name="sort" value="default" th:aria-pressed="${sort == 'default'}">Room number</button>
+      <button name="sort" value="price" th:aria-pressed="${sort == 'price'}" aria-label="Price: low to high">Price <span aria-hidden="true">↑</span></button>
+      <button name="sort" value="price-desc" th:aria-pressed="${sort == 'price-desc'}" aria-label="Price: high to low">Price <span aria-hidden="true">↓</span></button>
+      <button name="sort" value="capacity" th:aria-pressed="${sort == 'capacity'}">Capacity</button>
+    </form>
+    <p th:if="${offers != null and offers.isEmpty()}" class="surface empty-state" role="status">No rooms match these filters. <a th:href="@{${clearFilters}}">Clear filters</a></p>
+    <form id="room-selection" class="catalogue-selection" method="get" th:action="@{/customer/bookings/group}" data-room-selection
+          th:if="${offers != null and (viewer == null or viewer.role() == 'CUSTOMER')}">
+      <th:block th:replace="~{layout :: queryFields(${searchQuery})}"></th:block>
+      <p data-selection-count role="status" hidden></p>
+      <p class="image-note">Room images are illustrative.</p>
+      <button type="submit" class="btn btn-primary">Continue to guest details</button>
+      <button type="button" class="text-link" data-selection-clear hidden>Clear selection</button>
+    </form>
     <div th:if="${offers != null and !offers.isEmpty()}" class="room-grid collection-results">
-      <article th:each="offer : ${offers}" th:with="room=${offer.room()},concept=${room.themeCode() == null ? null : themesByCode.get(room.themeCode())}" class="room-card" th:classappend="${offer.available() ? '' : 'room-unavailable'}" th:attr="data-room-state=${offer.availability()}">
-        <img alt="" width="1160" height="773" loading="lazy"
-             th:src="@{/webjars/group8-resort/{file}(file=${concept == null ? #strings.toLowerCase(room.type().name()) + '.webp' : concept.imageFile()})}">
+      <article th:each="offer : ${offers}" th:with="room=${offer.room()},concept=${room.themeCode() == null ? null : themesByCode.get(room.themeCode())},typeName=${#strings.capitalize(#strings.toLowerCase(room.type().name()))}" class="room-card catalogue-card" th:classappend="${offer.available() ? '' : 'room-unavailable'}" th:attr="data-room-state=${offer.availability()}">
+        <a class="catalogue-photo" tabindex="-1" aria-hidden="true" th:href="@{${detailLinks.get(room.id())}}">
+          <img alt="" width="1160" height="773" loading="lazy"
+               th:src="@{/webjars/group8-resort/{file}(file=${concept == null ? #strings.toLowerCase(room.type().name()) + '.webp' : concept.imageFile()})}">
+        </a>
         <div class="room-card-body">
-          <p class="eyebrow" th:text="${#strings.capitalize(#strings.toLowerCase(room.type().name()))}"></p>
-          <h3><a th:href="@{/rooms/{id}(id=${room.id()},checkIn=${checkIn},checkOut=${checkOut},guests=${guests},type=${type},availability=${availability},sort=${sort})}" th:text="${concept == null ? 'Room ' + room.number() : concept.name() + ' · Room ' + room.number()}"></a></h3>
+          <h3><a th:href="@{${detailLinks.get(room.id())}}" th:text="${concept == null ? typeName + ' room' : concept.name()}"></a></h3>
           <span class="status-chip room-state" th:attr="data-status=${offer.availability()}" th:text="${#strings.replace(offer.availability(),'_',' ')}"></span>
-          <p class="room-facilities" th:text="${room.facilities()}"></p>
-          <div class="room-card-meta"><span th:text="${'Up to ' + room.capacity() + (room.capacity() == 1 ? ' guest' : ' guests')}"></span>
-            <span><strong th:text="${'CNY ' + room.nightlyRate().toPlainString()}"></strong> / night</span></div>
+          <p class="catalogue-room-facts" th:text="${'Room ' + room.number() + ' · Up to ' + room.capacity() + (room.capacity() == 1 ? ' guest' : ' guests')}"></p>
+          <p class="room-facilities" th:unless="${#strings.isEmpty(room.facilities())}" th:text="${room.facilities()}"></p>
+        </div>
+        <div class="catalogue-card-actions">
+          <p><strong th:text="${'CNY ' + room.nightlyRate().toPlainString()}"></strong> / night</p>
           <p class="estimate-line" th:text="${nights + ' night(s) · Est. CNY ' + #numbers.formatDecimal(room.nightlyRate() * nights,1,2)}"></p>
-          <p th:unless="${offer.available()}" class="unavailable-note">Not bookable for the selected dates. View details or change dates.</p>
-          <a class="text-link room-discover" th:href="@{/rooms/{id}(id=${room.id()},checkIn=${checkIn},checkOut=${checkOut},guests=${guests},type=${type},availability=${availability},sort=${sort})}">Explore room <span aria-hidden="true">→</span></a>
+          <div class="catalogue-card-controls">
+            <a class="text-link room-discover" th:href="@{${detailLinks.get(room.id())}}" th:aria-label="${'View details for room ' + room.number()}">View details</a>
+            <label class="catalogue-select" th:if="${offer.available() and (viewer == null or viewer.role() == 'CUSTOMER')}">
+              <input class="form-check-input" type="checkbox" form="room-selection" name="selectedRoom" th:value="${room.id()}"
+                     th:aria-label="${'Select room ' + room.number()}"> Select room
+            </label>
+          </div>
         </div>
       </article>
     </div>
-    <p th:if="${offers != null and !offers.isEmpty()}" class="image-note">Room category images are illustrative.</p>
+  </section>
+  <section id="resort-experience" class="shell explore-experience" aria-labelledby="resort-experience-title">
+    <div class="explore-experience-feature" data-reveal>
+      <img th:src="@{/webjars/group8-resort/facilities.webp}" width="1160" height="653" loading="lazy" alt="Illustrative open-air resort terrace">
+      <div>
+        <h2 id="resort-experience-title">From a dream to a <em>destination.</em></h2>
+        <p>See the resort and its rooms through an 11-chapter journey, from your first look to a confirmed stay.</p>
+        <a class="btn btn-light-outline" th:href="@{/webjars/group8-resort/motion-v2/story-full.html}">Explore the experience <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </section>
   <section class="shell page-content theme-collection" aria-labelledby="theme-heading">
     <h2 id="theme-heading">The themed collection</h2>
@@ -72,7 +138,7 @@
     <div class="room-grid">
       <article class="room-card" th:each="concept : ${themes}">
         <img th:src="@{/webjars/group8-resort/{file}(file=${concept.imageFile()})}" width="1160" height="773" loading="lazy" alt="">
-        <div class="room-card-body"><h3><a th:href="@{/rooms/theme/{code}(code=${concept.code()})}" th:text="${concept.name()}"></a></h3>
+        <div class="room-card-body"><h3><a th:href="@{${themeLinks.get(concept.code())}}" th:text="${concept.name()}"></a></h3>
           <p th:text="${concept.description()}"></p></div>
       </article>
     </div>

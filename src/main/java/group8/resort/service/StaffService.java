@@ -40,8 +40,12 @@ public class StaffService {
     }
 
     public List<DailyInventory> inventory(LocalDate first) {
+        return inventory(first, first.plusDays(6));
+    }
+
+    public List<DailyInventory> inventory(LocalDate first, LocalDate last) {
         var now = clock.instant();
-        return first.datesUntil(first.plusDays(7)).map(date -> {
+        return first.datesUntil(last.plusDays(1)).map(date -> {
             var states = rooms.offers(new SearchCriteria(new StayDates(date, date.plusDays(1)), null, 1), now);
             long available = states.stream().filter(RoomOffer::available).count();
             long held = states.stream().filter(o -> "HELD".equals(o.availability())).count();

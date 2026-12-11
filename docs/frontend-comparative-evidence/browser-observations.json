@@ -1,0 +1,1548 @@
+{
+  "browser": "158.0.4370.61",
+  "testDate": "2026-12-10",
+  "primaryStay": [
+    "2027-01-17",
+    "2027-01-19"
+  ],
+  "runtime": {
+    "engine": "Edge headless, Windows, Java 17, MySQL 8.4.9",
+    "flywayEnabled": false,
+    "sqlInitEnabled": false,
+    "scheduledJobsEnabled": false,
+    "payment": "simulated"
+  },
+  "viewports": {
+    "v3": {
+      "1920x1080": {
+        "01-home": {
+          "route": "/webjars/group8-resort/motion-v2/story-full.html",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            25662
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            7342
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/5",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            1613
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            3111
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "documentWidth": 1920
+        },
+        "06-summary": {
+          "route": "/customer/bookings/13",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            1611
+          ],
+          "brokenImages": []
+        },
+        "group": {
+          "route": "/customer/bookings/group",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            2199
+          ],
+          "brokenImages": []
+        }
+      },
+      "1440x900": {
+        "01-home": {
+          "route": "/webjars/group8-resort/motion-v2/story-full.html",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            21488
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            7002
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/5",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            1544
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            2969
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            1440,
+            900
+          ],
+          "documentWidth": 1440
+        },
+        "06-summary": {
+          "route": "/customer/bookings/13",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            1556
+          ],
+          "brokenImages": []
+        },
+        "group": {
+          "route": "/customer/bookings/group",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            2168
+          ],
+          "brokenImages": []
+        }
+      },
+      "1366x768": {
+        "01-home": {
+          "route": "/webjars/group8-resort/motion-v2/story-full.html",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            18428
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            6807
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/5",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            1497
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            2891
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            1366,
+            768
+          ],
+          "documentWidth": 1366
+        },
+        "06-summary": {
+          "route": "/customer/bookings/13",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            1526
+          ],
+          "brokenImages": []
+        },
+        "group": {
+          "route": "/customer/bookings/group",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            2156
+          ],
+          "brokenImages": []
+        }
+      },
+      "1024x768": {
+        "01-home": {
+          "route": "/webjars/group8-resort/motion-v2/story-full.html",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            18373
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            6101
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/5",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            1295
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            2538
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            1024,
+            768
+          ],
+          "documentWidth": 1024
+        },
+        "06-summary": {
+          "route": "/customer/bookings/13",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            1348
+          ],
+          "brokenImages": []
+        },
+        "group": {
+          "route": "/customer/bookings/group",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            2029
+          ],
+          "brokenImages": []
+        }
+      },
+      "768x1024": {
+        "01-home": {
+          "route": "/webjars/group8-resort/motion-v2/story-full.html",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            7566
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            5914
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/5",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            1267
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            2530
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            768,
+            1024
+          ],
+          "documentWidth": 768
+        },
+        "06-summary": {
+          "route": "/customer/bookings/13",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            1290
+          ],
+          "brokenImages": []
+        },
+        "group": {
+          "route": "/customer/bookings/group",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            2299
+          ],
+          "brokenImages": []
+        }
+      },
+      "390x844": {
+        "01-home": {
+          "route": "/webjars/group8-resort/motion-v2/story-full.html",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            8504
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            9196
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/5",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            2096
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            4381
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            390,
+            844
+          ],
+          "documentWidth": 390
+        },
+        "06-summary": {
+          "route": "/customer/bookings/13",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            1792
+          ],
+          "brokenImages": []
+        },
+        "group": {
+          "route": "/customer/bookings/group",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            2826
+          ],
+          "brokenImages": []
+        }
+      },
+      "320x640": {
+        "01-home": {
+          "route": "/webjars/group8-resort/motion-v2/story-full.html",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            8462
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            8892
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/5",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            2134
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            4473
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            320,
+            640
+          ],
+          "documentWidth": 320
+        },
+        "06-summary": {
+          "route": "/customer/bookings/13",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            1945
+          ],
+          "brokenImages": []
+        },
+        "group": {
+          "route": "/customer/bookings/group",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            2990
+          ],
+          "brokenImages": []
+        }
+      }
+    },
+    "ref": {
+      "1920x1080": {
+        "01-home": {
+          "route": "/",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            2045
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            2907
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/143",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            2391
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            2217
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            1299
+          ],
+          "brokenImages": []
+        },
+        "06-summary": {
+          "route": "/customer/bookings/34",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "document": [
+            1920,
+            1080
+          ],
+          "brokenImages": []
+        }
+      },
+      "1440x900": {
+        "01-home": {
+          "route": "/",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            1847
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            2905
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/143",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            2304
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            2215
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            1259
+          ],
+          "brokenImages": []
+        },
+        "06-summary": {
+          "route": "/customer/bookings/34",
+          "viewport": [
+            1440,
+            900
+          ],
+          "document": [
+            1440,
+            980
+          ],
+          "brokenImages": []
+        }
+      },
+      "1366x768": {
+        "01-home": {
+          "route": "/",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            1784
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            2902
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/143",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            2288
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            2212
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            1243
+          ],
+          "brokenImages": []
+        },
+        "06-summary": {
+          "route": "/customer/bookings/34",
+          "viewport": [
+            1366,
+            768
+          ],
+          "document": [
+            1366,
+            964
+          ],
+          "brokenImages": []
+        }
+      },
+      "1024x768": {
+        "01-home": {
+          "route": "/",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            1572
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            2868
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/143",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            2300
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            2178
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            1241
+          ],
+          "brokenImages": []
+        },
+        "06-summary": {
+          "route": "/customer/bookings/34",
+          "viewport": [
+            1024,
+            768
+          ],
+          "document": [
+            1024,
+            861
+          ],
+          "brokenImages": []
+        }
+      },
+      "768x1024": {
+        "01-home": {
+          "route": "/",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            1641
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            3015
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/143",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            2528
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            2285
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            1283
+          ],
+          "brokenImages": []
+        },
+        "06-summary": {
+          "route": "/customer/bookings/34",
+          "viewport": [
+            768,
+            1024
+          ],
+          "document": [
+            768,
+            1024
+          ],
+          "brokenImages": []
+        }
+      },
+      "390x844": {
+        "01-home": {
+          "route": "/",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            2540
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            3844
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/143",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            3368
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            2986
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            1946
+          ],
+          "brokenImages": []
+        },
+        "06-summary": {
+          "route": "/customer/bookings/34",
+          "viewport": [
+            390,
+            844
+          ],
+          "document": [
+            390,
+            1358
+          ],
+          "brokenImages": []
+        }
+      },
+      "320x640": {
+        "01-home": {
+          "route": "/",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            2458
+          ],
+          "brokenImages": []
+        },
+        "02-catalogue": {
+          "route": "/rooms",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            4755
+          ],
+          "brokenImages": []
+        },
+        "03-detail": {
+          "route": "/rooms/143",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            3582
+          ],
+          "brokenImages": []
+        },
+        "04-filter": {
+          "route": "/rooms",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            3593
+          ],
+          "brokenImages": []
+        },
+        "05-booking": {
+          "route": "/customer/bookings/new",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            2020
+          ],
+          "brokenImages": []
+        },
+        "06-summary": {
+          "route": "/customer/bookings/34",
+          "viewport": [
+            320,
+            640
+          ],
+          "document": [
+            320,
+            1439
+          ],
+          "brokenImages": []
+        }
+      }
+    }
+  },
+  "sites": {
+    "v3": {
+      "root": "/webjars/group8-resort/motion-v2/story-full.html",
+      "frontEndPageErrors": [],
+      "invalidDates": [
+        "Check-out must follow check-in by 1 to 30 nights."
+      ],
+      "filterResultNavigation": {
+        "headings": [
+          "Coral Sunrise · Room DEMO-T01",
+          "Coral Sunrise",
+          "Summer in Bloom",
+          "Woodland Hideaway",
+          "Starlight Retreat",
+          "Little Explorers",
+          "Moonlit Soak"
+        ],
+        "clicked": "/rooms/5?checkIn=2027-01-17&checkOut=2027-01-19&guests=2&type=&availability=all&sort=price-asc",
+        "back": "/rooms?checkIn=2027-01-17&checkOut=2027-01-19&guests=2&type=&availability=all&sort=price-asc"
+      },
+      "bookingForm": {
+        "guestCount": "2",
+        "dateInputs": "date",
+        "rooms": []
+      },
+      "groupOrQuantity": {
+        "roomCount": "2",
+        "price": "CNY 1,840.00"
+      },
+      "paymentConfirmed": true,
+      "keyboardAndReducedMotion": {
+        "keys": [
+          "A GROUP 8 RESORT",
+          "BUTTON Play journey",
+          "A Skip the story ↗",
+          "BUTTON Chapter 01: Escape",
+          "BUTTON Chapter 02: Identity",
+          "BUTTON Chapter 03: Search",
+          "BUTTON Chapter 04: Rooms",
+          "BUTTON Chapter 05: Inside",
+          "BUTTON Chapter 06: Details",
+          "BUTTON Chapter 07: Hold"
+        ],
+        "reduced": {
+          "match": true,
+          "staticArticles": 11,
+          "visibleAutoplay": false
+        }
+      },
+      "axe390x844AfterEntrance": {
+        "home": [],
+        "catalogue": [],
+        "detail": [],
+        "booking": [],
+        "staff": []
+      },
+      "singleRoomGuestCount": {
+        "requested": 2,
+        "formHasGuestCount": true,
+        "stored": 2
+      },
+      "themes": [
+        {
+          "theme": "coral-sunrise",
+          "image": {
+            "src": "/webjars/group8-resort/theme-coral.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "AI-generated concept for Coral Sunrise"
+          },
+          "headings": [
+            "Coral Sunrise"
+          ]
+        },
+        {
+          "theme": "summer-in-bloom",
+          "image": {
+            "src": "/webjars/group8-resort/theme-summer.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "AI-generated concept for Summer in Bloom"
+          },
+          "headings": [
+            "Summer in Bloom"
+          ]
+        },
+        {
+          "theme": "woodland-hideaway",
+          "image": {
+            "src": "/webjars/group8-resort/theme-woodland.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "AI-generated concept for Woodland Hideaway"
+          },
+          "headings": [
+            "Woodland Hideaway"
+          ]
+        },
+        {
+          "theme": "starlight-retreat",
+          "image": {
+            "src": "/webjars/group8-resort/theme-starlight.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "AI-generated concept for Starlight Retreat"
+          },
+          "headings": [
+            "Starlight Retreat"
+          ]
+        },
+        {
+          "theme": "little-explorers",
+          "image": {
+            "src": "/webjars/group8-resort/theme-explorers.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "AI-generated concept for Little Explorers"
+          },
+          "headings": [
+            "Little Explorers"
+          ]
+        },
+        {
+          "theme": "moonlit-soak",
+          "image": {
+            "src": "/webjars/group8-resort/theme-moonlit.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "AI-generated concept for Moonlit Soak"
+          },
+          "headings": [
+            "Moonlit Soak"
+          ]
+        }
+      ],
+      "storyControls": {
+        "chapters": 11,
+        "gsap": "3.13.0",
+        "hasToggle": true,
+        "buttons": [
+          "Pause autoplay",
+          "Pause autoplay"
+        ],
+        "afterWheel": "Play journey",
+        "gallery": {
+          "scrollY": 6219
+        }
+      },
+      "flywayHistoryRowsBeforeAndAfter": [
+        4,
+        4
+      ]
+    },
+    "ref": {
+      "root": "/",
+      "frontEndPageErrors": [],
+      "invalidDates": [
+        "Check-out must follow check-in by 1 to 30 nights."
+      ],
+      "filterResultNavigation": {
+        "headings": [
+          "Summer in Bloom",
+          "Woodland Hideaway",
+          "Coral Sunrise",
+          "Starlight Retreat",
+          "Little Explorers",
+          "Moonlit Soak"
+        ],
+        "clicked": "/rooms/143?checkIn=2027-01-17&checkOut=2027-01-19&guests=2",
+        "back": "/rooms?checkIn=2027-01-17&checkOut=2027-01-19&guests=2"
+      },
+      "bookingForm": {
+        "guestCount": null,
+        "dateInputs": "text",
+        "rooms": [
+          "1 room",
+          "2 rooms",
+          "3 rooms"
+        ]
+      },
+      "groupOrQuantity": {
+        "quantity": "2",
+        "guestNames": 2,
+        "price": "CNY 1,120.00"
+      },
+      "paymentConfirmed": true,
+      "keyboardAndReducedMotion": {
+        "keys": [
+          "A Skip to content",
+          "A ∞Möbius Resort",
+          "A Home",
+          "A Book a Stay",
+          "A Membership",
+          "A Register",
+          "A Sign in",
+          "INPUT ",
+          "INPUT ",
+          "SELECT All typesStandardDeluxeDoubleThemed"
+        ],
+        "reduced": {
+          "match": true,
+          "staticArticles": 0,
+          "visibleAutoplay": false
+        }
+      },
+      "axe390x844AfterEntrance": {
+        "home": [],
+        "catalogue": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  ".room-sort-bar > span"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.4 (foreground color: #fffefa, background color: #98703d, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  "button[value=\"price-asc\"] > span:nth-child(1)"
+                ],
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.4 (foreground color: #fffefa, background color: #98703d, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "detail": [],
+        "booking": [],
+        "staff": []
+      },
+      "singleRoomGuestCount": {
+        "requested": 2,
+        "formHasGuestCount": false,
+        "stored": 1
+      },
+      "themes": [
+        {
+          "theme": "coral-sunrise",
+          "image": {
+            "src": "/webjars/group8-resort/theme-coral.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "Illustrative room category interior"
+          },
+          "headings": [
+            "Coral Sunrise",
+            "Room overview",
+            "Booking information"
+          ]
+        },
+        {
+          "theme": "summer-in-bloom",
+          "image": {
+            "src": "/webjars/group8-resort/theme-summer.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "Illustrative room category interior"
+          },
+          "headings": [
+            "Summer in Bloom",
+            "Room overview",
+            "Booking information"
+          ]
+        },
+        {
+          "theme": "woodland-hideaway",
+          "image": {
+            "src": "/webjars/group8-resort/theme-woodland.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "Illustrative room category interior"
+          },
+          "headings": [
+            "Woodland Hideaway",
+            "Room overview",
+            "Booking information"
+          ]
+        },
+        {
+          "theme": "starlight-retreat",
+          "image": {
+            "src": "/webjars/group8-resort/theme-starlight.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "Illustrative room category interior"
+          },
+          "headings": [
+            "Starlight Retreat",
+            "Room overview",
+            "Booking information"
+          ]
+        },
+        {
+          "theme": "little-explorers",
+          "image": {
+            "src": "/webjars/group8-resort/theme-explorers.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "Illustrative room category interior"
+          },
+          "headings": [
+            "Little Explorers",
+            "Room overview",
+            "Booking information"
+          ]
+        },
+        {
+          "theme": "moonlit-soak",
+          "image": {
+            "src": "/webjars/group8-resort/theme-moonlit.webp",
+            "loaded": true,
+            "width": 1440,
+            "height": 960,
+            "alt": "Illustrative room category interior"
+          },
+          "headings": [
+            "Moonlit Soak",
+            "Room overview",
+            "Booking information"
+          ]
+        }
+      ],
+      "calendarKeyboard": {
+        "viaEnter": true,
+        "active": "2027-01-17",
+        "next": "2027-01-18",
+        "closed": true,
+        "restored": true
+      },
+      "flywayHistoryRowsBeforeAndAfter": [
+        7,
+        7
+      ]
+    }
+  },
+  "touch": {
+    "v3": {
+      "320": {
+        "home": {
+          "width": 320,
+          "doc": 320,
+          "heading": "Somewhere,your next escapeawaits."
+        },
+        "catalogue": {
+          "width": 320,
+          "doc": 320,
+          "firstCardTop": 1065,
+          "menuOpen": "true",
+          "escape": "false"
+        }
+      },
+      "390": {
+        "home": {
+          "width": 390,
+          "doc": 390,
+          "heading": "Somewhere,your next escapeawaits."
+        },
+        "catalogue": {
+          "width": 390,
+          "doc": 390,
+          "firstCardTop": 953,
+          "menuOpen": "true",
+          "escape": "false"
+        }
+      }
+    },
+    "ref": {
+      "320": {
+        "home": {
+          "width": 320,
+          "doc": 320,
+          "heading": "A little closer\nto nature."
+        },
+        "catalogue": {
+          "width": 320,
+          "doc": 320,
+          "firstCardTop": 1041
+        }
+      },
+      "390": {
+        "home": {
+          "width": 390,
+          "doc": 390,
+          "heading": "A little closer\nto nature."
+        },
+        "catalogue": {
+          "width": 390,
+          "doc": 390,
+          "firstCardTop": 1007
+        }
+      }
+    }
+  },
+  "assetHashesSha256": {
+    "hero.webp": {
+      "v3": "0a10a68dcad13c901e92a1e3393225d5aec40cea06622fb91d796033c8feeb7c",
+      "ref": "0a10a68dcad13c901e92a1e3393225d5aec40cea06622fb91d796033c8feeb7c"
+    },
+    "theme-coral.webp": {
+      "v3": "585de45089f9b70bcb977e31ebca9ab07ae1f81551bea1f4cea0869f7e4e3bfd",
+      "ref": "585de45089f9b70bcb977e31ebca9ab07ae1f81551bea1f4cea0869f7e4e3bfd"
+    },
+    "theme-summer.webp": {
+      "v3": "0c501872d7f43be3f78e90429bd898bd7f972faabb6304da2b2419896f48c872",
+      "ref": "0c501872d7f43be3f78e90429bd898bd7f972faabb6304da2b2419896f48c872"
+    },
+    "theme-woodland.webp": {
+      "v3": "28357fe680a246bfa74e8705cf55988da2011874584ba5e81d8a10007d87c43a",
+      "ref": "28357fe680a246bfa74e8705cf55988da2011874584ba5e81d8a10007d87c43a"
+    },
+    "theme-starlight.webp": {
+      "v3": "86879df3a5dc51a798147d9a17264b0f205f775767afe9cfea3f81f936f11939",
+      "ref": "86879df3a5dc51a798147d9a17264b0f205f775767afe9cfea3f81f936f11939"
+    },
+    "theme-explorers.webp": {
+      "v3": "0d31dce4db0c80e4a05079a2537d06c43d2359cc055532638c990520a7152bde",
+      "ref": "0d31dce4db0c80e4a05079a2537d06c43d2359cc055532638c990520a7152bde"
+    },
+    "theme-moonlit.webp": {
+      "v3": "ecaa3552bd02b37377977d0de7584442b8a231d90c33c13d0c143c396d2bc1fa",
+      "ref": "ecaa3552bd02b37377977d0de7584442b8a231d90c33c13d0c143c396d2bc1fa"
+    }
+  }
+}

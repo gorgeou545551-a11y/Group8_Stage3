@@ -22,11 +22,12 @@
 <header class="site-header" th:fragment="siteHeader">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="shell site-navigation" aria-label="Main navigation">
-    <a class="wordmark" th:href="@{/home}"><span class="brand-mark" aria-hidden="true">8</span><span>Group 8 Resort</span></a>
+    <a class="wordmark" th:href="@{/}"><span class="brand-mark" aria-hidden="true">8</span><span>Group 8 Resort</span></a>
     <button type="button" class="resort-menu" aria-expanded="false" aria-controls="resort-links resort-account" hidden>Menu <span aria-hidden="true">☰</span></button>
     <div class="site-links" id="resort-links">
-      <a th:href="@{/rooms}">Rooms</a><a th:href="@{/webjars/group8-resort/motion-v2/story-full.html}">Experience</a>
-      <a th:href="@{/home#facilities}">Facilities</a><a class="nav-book" th:href="@{/rooms}">Book your stay ↗</a>
+      <a th:href="@{/}">Home</a>
+      <a th:href="@{/rooms}">Room</a>
+      <a th:if="${viewer == null or viewer.role() == 'CUSTOMER'}" th:href="@{/customer/membership}">Membership</a>
     </div>
     <div class="site-account" id="resort-account">
       <a th:if="${viewer != null and viewer.role() == 'CUSTOMER'}" th:href="@{/customer}">My account</a>
@@ -41,10 +42,13 @@
 </header>
 <footer class="site-footer" th:fragment="siteFooter">
   <div class="shell footer-inner">
-    <a class="wordmark" th:href="@{/home}"><span class="brand-mark" aria-hidden="true">8</span><span>Group 8 Resort</span></a>
+    <a class="wordmark" th:href="@{/}"><span class="brand-mark" aria-hidden="true">8</span><span>Group 8 Resort</span></a>
     <p class="footer-note">A place to slow down.</p>
     <nav aria-label="Footer navigation">
-      <a th:href="@{/rooms}">Rooms</a><a th:href="@{/webjars/group8-resort/motion-v2/story-full.html}">Experience</a><a th:href="@{/home#facilities}">Facilities</a>
+      <a th:href="@{/}">Home</a>
+      <a th:href="@{/rooms}">Room</a>
+      <a th:if="${viewer == null or viewer.role() == 'CUSTOMER'}" th:href="@{/customer/membership}">Membership</a>
+      <a th:href="@{/home#facilities}">Facilities</a>
     </nav>
   </div>
 </footer>
@@ -61,12 +65,15 @@
     <a th:href="@{/staff/requests}" th:attr="aria-current=${active == 'requests' ? 'page' : null}">Special requests</a>
   </nav>
   <div class="staff-sidebar-actions">
-    <a th:href="@{/home}">Visit resort site <span aria-hidden="true">↗</span></a>
+    <a th:href="@{/}">Visit resort site <span aria-hidden="true">↗</span></a>
     <form method="post" th:action="@{/logout}"><button type="submit" class="nav-action">Sign out</button></form>
   </div>
 </aside>
 <div th:fragment="error" th:if="${error != null}" class="alert alert-danger" role="alert" th:text="${error}"></div>
 <div th:fragment="success" th:if="${success != null}" class="alert alert-success" role="status" th:text="${success}"></div>
+<th:block th:fragment="queryFields(query)" th:each="parameter : ${query}">
+  <input th:each="value : ${parameter.value}" type="hidden" th:name="${parameter.key}" th:value="${value}">
+</th:block>
 <div th:fragment="methods">
   <label for="payment-method" class="form-label">Payment method (required)</label>
   <div class="method-tiles" data-method-tiles hidden>

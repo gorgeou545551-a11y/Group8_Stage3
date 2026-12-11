@@ -7,15 +7,26 @@
   <section class="shell page-content">
     <p class="eyebrow">Your stay</p><h1>My account</h1><p class="account-welcome" th:text="${'Welcome back, ' + customerName + '.'}"></p>
     <div th:replace="~{layout :: error}"></div>
-    <div th:if="${pendingStay != null}" class="surface pending-account"><strong>Complete your reservation</strong><p th:text="${'Room ' + pendingStay.roomNumber() + ' · CNY ' + pendingStay.quotedTotal().toPlainString()}"></p><a class="text-link" th:href="@{/customer/bookings/{id}/payment(id=${pendingStay.id()})}">Continue payment →</a></div>
-    <div class="account-feature">
-      <div>
-        <h2>Your reservations</h2>
-        <p th:text="${bookingCount + ' reservation(s) · Booking history, receipts and special requests'}"></p><div th:if="${nextStay != null}"><p class="eyebrow">YOUR NEXT STAY</p><h3 th:text="${'Room ' + nextStay.roomNumber()}"></h3><p th:text="${nextStay.dates().checkIn() + ' to ' + nextStay.dates().checkOut()}"></p><a class="text-link" th:href="@{/customer/bookings/{id}(id=${nextStay.id()})}">View next stay →</a></div>
-        <a class="btn btn-light-outline" th:href="@{/customer/bookings}">Booking history and special requests</a>
+    <section class="surface account-reservations" th:unless="${pendingStays.isEmpty()}" aria-labelledby="account-unpaid">
+      <h2 id="account-unpaid">Reservations awaiting payment</h2>
+      <ul class="account-reservation-list">
+        <li th:each="stay : ${pendingStays}" th:with="roomCount=${pendingRoomCounts.get(stay.id()).size()}">
+          <div><strong th:text="${'Booking #' + stay.id()}"></strong>
+            <p th:text="${stay.dates().checkIn() + ' to ' + stay.dates().checkOut() + ' · ' + roomCount + (roomCount == 1 ? ' room' : ' rooms') + ' · CNY ' + stay.quotedTotal().toPlainString()}"></p></div>
+          <a class="btn btn-primary" th:href="@{/customer/bookings/{id}/payment(id=${stay.id()})}">Continue payment</a>
+        </li>
+      </ul>
+    </section>
+    <section class="surface account-reservations" aria-labelledby="account-reservations">
+      <h2 id="account-reservations">Your reservations</h2>
+      <div th:if="${nextStay != null}">
+        <h3 class="form-title">Next stay</h3>
+        <p th:text="${nextStay.dates().checkIn() + ' to ' + nextStay.dates().checkOut()}"></p>
+        <a class="text-link" th:href="@{/customer/bookings/{id}(id=${nextStay.id()})}">View stay and receipt →</a>
       </div>
-      <img th:src="@{/webjars/group8-resort/{file}.webp(file=${nextStay == null ? 'deluxe' : #strings.toLowerCase(nextStay.roomType().name())})}" alt="Illustrative guest room" width="1160" height="773">
-    </div>
+      <p th:if="${bookingCount == 0}">You have no bookings yet.</p>
+      <a class="text-link" th:href="@{/customer/bookings}">Booking history and special requests →</a>
+    </section>
     <div class="account-grid">
       <article class="surface">
         <h2 class="form-title">Membership</h2>

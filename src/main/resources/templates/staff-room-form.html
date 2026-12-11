@@ -12,6 +12,8 @@
     <div th:replace="~{layout :: error}"></div>
     <div class="staff-panel editor-page">
       <form class="stack full-form" data-room-editor method="post" th:action="@{/staff/rooms/{id}(id=${room.id()})}">
+        <input th:if="${date != null}" type="hidden" name="date" th:value="${date}">
+        <input th:if="${through != null}" type="hidden" name="through" th:value="${through}">
         <div class="field-pair">
           <label>Room number (required)<input class="form-control" name="number" maxlength="30" th:value="${room.number()}" required></label>
           <div><label for="room-type">Room type (required)</label><select id="room-type" class="form-select" name="type" required>
@@ -38,7 +40,7 @@
         <button class="btn btn-primary">Save room</button>
       </form>
     </div>
-    <p class="staff-return"><a th:href="@{/staff/rooms}">Back to room management</a></p>
+    <p class="staff-return"><a th:href="@{/staff/rooms(date=${date},through=${through})}">Back to room management</a></p>
   </main>
 </div>
 </body>

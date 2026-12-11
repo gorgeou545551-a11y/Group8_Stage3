@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="total(label, amount)" class="reservation-total">
+  <h2 class="form-title" th:text="${label}"></h2>
+  <p class="display-price" th:text="${'CNY ' + amount.toPlainString()}"></p>
+</div>
+<ul th:fragment="roomList(units)" class="booking-unit-list" aria-label="Reserved rooms">
+  <li th:each="unit : ${units}">
+    <strong th:text="${'Room ' + unit.number() + ' · ' + #strings.capitalize(#strings.toLowerCase(unit.type().name()))}"></strong>
+    <span th:text="${unit.guestName() + ' · ' + unit.guestCount() + ' guest(s)'}"></span>
+  </li>
+</ul>
+</body>
+</html>

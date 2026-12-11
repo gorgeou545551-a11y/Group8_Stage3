@@ -20,12 +20,7 @@
             <div><dt>Contact email</dt><dd th:text="${booking.contactEmail()}"></dd></div>
             <div th:if="${details.contactPhone() != null}"><dt>Contact phone</dt><dd th:text="${details.contactPhone()}"></dd></div>
           </dl>
-          <ul class="booking-unit-list" aria-label="Reserved rooms">
-            <li th:each="unit : ${details.rooms()}">
-              <strong th:text="${'Room ' + unit.number() + ' · ' + #strings.capitalize(#strings.toLowerCase(unit.type().name()))}"></strong>
-              <span th:text="${unit.guestName() + ' · ' + unit.guestCount() + ' guest(s)'}"></span>
-            </li>
-          </ul>
+          <ul th:replace="~{reservation :: roomList(${details.rooms()})}"></ul>
         </section>
         <section class="surface" id="special-request">
           <h2 class="form-title">Special request</h2>
@@ -35,19 +30,19 @@
         </section>
       </div>
       <aside class="surface reservation-panel">
-        <p class="eyebrow">Total</p>
-        <p class="display-price" th:text="${'CNY ' + booking.quotedTotal().toPlainString()}"></p>
+        <div th:replace="~{reservation :: total(${receipt != null ? 'Paid total' : 'Locked total'}, ${booking.quotedTotal()})}"></div>
         <dl class="key-values payment-facts">
           <dt th:if="${details.memberSavings().signum() > 0}">Member savings</dt>
           <dd th:if="${details.memberSavings().signum() > 0}" th:text="${'CNY ' + details.memberSavings()}"></dd>
           <dt>Booking status</dt><dd><span class="status-chip" th:attr="data-status=${booking.status()}" th:text="${booking.status()}"></span></dd>
           <dt>Payment status</dt><dd th:text="${receipt == null ? 'Unpaid' : 'Paid'}"></dd>
-          <dt th:if="${details.payable()}">Hold expires (UTC)</dt>
-          <dd th:if="${details.payable()}" class="hold-expiry"><span th:text="${booking.holdUntil()}"></span><strong class="hold-countdown" data-hold-display></strong></dd>
+          <dt th:if="${details.payable()}">Hold expires</dt>
+          <dd th:if="${details.payable()}" class="hold-expiry"><time th:datetime="${booking.holdUntil()}" th:text="${holdTime}"></time><strong class="hold-countdown" data-hold-display></strong></dd>
         </dl>
         <p th:if="${booking.status().name() == 'PENDING_PAYMENT' and !details.payable()}" class="alert alert-warning">The hold has elapsed.</p>
         <a th:if="${details.payable()}" data-pay-action th:attr="data-deadline=${booking.holdUntil()},data-server-now=${serverNow}" class="btn btn-primary w-100" th:href="@{/customer/bookings/{id}/payment(id=${booking.id()})}">Make payment</a>
-        <a th:if="${booking.status().name() == 'EXPIRED' or (booking.status().name() == 'PENDING_PAYMENT' and !details.payable())}" class="text-link" th:href="@{/rooms}">Search again →</a><a data-expired-action hidden class="text-link" th:href="@{/rooms}">Find another room →</a>
+        <a th:if="${booking.status().name() == 'EXPIRED' or (booking.status().name() == 'PENDING_PAYMENT' and !details.payable())}" class="text-link" th:href="@{/rooms(checkIn=${booking.dates().checkIn()},checkOut=${booking.dates().checkOut()},guests=${booking.guestCount()})}">Search again →</a>
+        <a data-expired-action hidden class="text-link" th:href="@{/rooms(checkIn=${booking.dates().checkIn()},checkOut=${booking.dates().checkOut()},guests=${booking.guestCount()})}">Find another room →</a>
         <section th:if="${receipt != null}" class="receipt">
           <h2 class="form-title">Payment receipt (simulated)</h2>
           <p th:text="${'Booking #' + receipt.bookingId() + ' · CNY ' + receipt.amount().toPlainString() + ' · ' + receipt.method()}"></p>

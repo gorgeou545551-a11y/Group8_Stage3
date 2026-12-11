@@ -38,15 +38,18 @@ function wireRoomEditor(dialog) {
   const content = dialog.querySelector('[data-editor-content]');
   const title = dialog.querySelector('#room-editor-title');
   let request;
+  let opener;
   dialog.addEventListener('close', () => {
     request?.abort();
     content.replaceChildren();
+    opener?.focus({ preventScroll: true });
   });
 
   document.querySelectorAll('[data-room-editor-link]').forEach(link => {
     link.addEventListener('click', async event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      opener = link;
       const controller = new AbortController();
       request = controller;
       title.textContent = link.textContent.trim() === 'Add room' ? 'Add room' : 'Edit room';
@@ -71,6 +74,10 @@ function wireRoomEditor(dialog) {
       }
     });
   });
+}
+
+if (/^#(?:add-room|edit-room-\d+)$/.test(location.hash)) {
+  document.getElementById(location.hash.slice(1))?.focus();
 }
 
 function wireRoomRemoval(dialog) {
