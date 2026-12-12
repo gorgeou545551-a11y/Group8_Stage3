@@ -1,0 +1,10 @@
+Group 8 final document verification
+Source baseline: 4a3e4a6a3d449b648763bd89ef90ff09d896f22f
+
+Final_Project_Report.docx opened in the local word processor and exported to Group8-Stage4.pdf.
+Group8-Stage4.pdf: 18 A4 pages including cover and evidence appendix; Q1–Q8 and the RS/DS/TR updates present; 16 figure or screenshot frames; 11 pt document text. All pages inspected for clipping and missing images.
+Final_Presentation.pptx: 12 slides opened and rendered to 1600 × 900 in PowerPoint. All slide objects within canvas; zero textbox overflow checks; embedded speaker notes present on each slide.
+Presentation_Notes.docx: three pages in local render, covering the 12-slide rehearsal plan.
+Appendix_5_Peer_Review_Blank.pdf: one page copied from page 10 of the original course PDF.
+Q6 standalone probe: five case groups passed; see q6-probe.txt. This is separate from application regression testing.
+All relative links in the submission Markdown documents resolved in the workspace.

@@ -1,0 +1,5 @@
+IMPORTANT — COURSE POLICY
+
+The official CS1530 Group Project assignment states: “The use of generative AI is not permitted.”
+
+Do not use Codex, ChatGPT, or another generative-AI system to draft, rewrite, paraphrase, or generate report/presentation content unless the instructor/TA has explicitly authorized an exception in writing. The included Codex prompt is limited to read-only internal evidence inventory and consistency auditing.

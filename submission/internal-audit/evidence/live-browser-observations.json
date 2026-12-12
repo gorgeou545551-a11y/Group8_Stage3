@@ -1,0 +1,81 @@
+{
+  "auditedAtUtc": "2026-12-11T19:05:50.032Z",
+  "sourceCommit": "4a3e4a6a3d449b648763bd89ef90ff09d896f22f",
+  "scope": "GET only, existing local isolated demo app, Microsoft Edge",
+  "assets": {
+    "motion-v3.css": "85ccdabd4a0d10c301919bf6ba4f3cf1935ffde6e0ffee737724e30762bd2930",
+    "motion-v3.js": "f29303fa9e4b64c9305f4d7643c64e9dd19b5bcae0ec2d37dafa751710a20117",
+    "motion-v2/story-full.html": "c031de7f3cf682dbbf889f529e37c8d1b671f64fbba78de11b34098065625dba",
+    "motion-v2/story-full.js": "a84aa4f325131abf785b08434d0e0dbc21993f5a4f2f78580a53fe516e5612e4"
+  },
+  "screens": [
+    {
+      "file": "01-opening-desktop.png",
+      "path": "/webjars/group8-resort/motion-v2/story-full.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "02-deluxe-catalogue-desktop.png",
+      "path": "/rooms",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "03-room-201-detail-desktop.png",
+      "path": "/rooms/2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "file": "04-empty-price-filter-mobile.png",
+      "path": "/rooms",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "GSAP 11 scene entry and link into real search",
+      "result": "pass",
+      "motionVersions": [
+        "3.13.0",
+        "3.13.0",
+        "3.13.0",
+        "3.13.0"
+      ]
+    },
+    {
+      "name": "Room 201 public detail and axe A/AA sample",
+      "result": "pass",
+      "heading": "Deluxe room",
+      "rate": "CNY 420.00",
+      "violations": []
+    },
+    {
+      "name": "Anonymous access to /customer/membership",
+      "result": "302 login redirect"
+    },
+    {
+      "name": "Anonymous access to /customer/bookings",
+      "result": "302 login redirect"
+    },
+    {
+      "name": "Anonymous access to /staff/rooms",
+      "result": "302 login redirect"
+    },
+    {
+      "name": "390px reduced-motion 11 chapters and empty filtered catalogue",
+      "result": "pass"
+    }
+  ],
+  "browserVersion": "158.0.4370.61"
+}

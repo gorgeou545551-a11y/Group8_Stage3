@@ -1,0 +1,12 @@
+Group 8 internal verification — 2026-12-12 Asia/Shanghai
+Commit: 4a3e4a6a3d449b648763bd89ef90ff09d896f22f
+Archive inputs: src and pom.xml from the committed Git tree
+Command: mvn -B -o -DskipTests package
+Workspace: %TEMP%/Group8SubmissionBuild-20261212030501631/project
+
+[INFO] Tests are skipped.
+[INFO] BUILD SUCCESS
+SHA-256 of target/resort-1.0.0.jar:
+59a9e47bf8de961adbb1b3cbb4c9dadfb881297a7e0b75a02b8de1060b456790
+
+This is a fresh packaging check. The repository target directory was not used as the build destination. No application startup, database migration or JUnit execution was part of this command.

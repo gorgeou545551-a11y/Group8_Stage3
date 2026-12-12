@@ -1,0 +1,8 @@
+﻿Group 8 — isolated Q6 course-template probe
+Source baseline: 4a3e4a6a3d449b648763bd89ef90ff09d896f22f
+Scope: standalone javac/java, local lookup and simulator doubles; no database.
+PASS amount mismatch: exception, flag false, no simulator call
+PASS invalid method: six variants, exception, flag false, no simulator call
+PASS non-finite amount: exception and flag false
+PASS valid labels: both accepted; a repeated call on each instance reused success
+PASS decline then retry: flag stays false on decline and true after success
